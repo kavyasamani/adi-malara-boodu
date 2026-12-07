@@ -351,6 +351,22 @@ document.addEventListener('DOMContentLoaded', function () {
   const ADMIN_EMAIL = 'kavyasamani1@gmail.com';
   const contactForm = document.querySelector('.contact-form form');
   const inquiryStatus = document.getElementById('inquiry-status');
+  const nextUrlInput = document.getElementById('form-next-url');
+
+  if (nextUrlInput && window.location.protocol.startsWith('http')) {
+    nextUrlInput.value = window.location.href.split('?')[0] + '?sent=1';
+  }
+
+  if (inquiryStatus && new URLSearchParams(window.location.search).get('sent') === '1') {
+    const lang = getSavedLang();
+    inquiryStatus.innerHTML =
+      lang === 'kn'
+        ? `ನಿಮ್ಮ ವಿಚಾರಣೆಯನ್ನು <strong>${ADMIN_EMAIL}</strong> ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ ✓`
+        : lang === 'hi'
+        ? `आपकी पूछताछ <strong>${ADMIN_EMAIL}</strong> पर भेज दी गई है ✓`
+        : `Your inquiry has been sent to <strong>${ADMIN_EMAIL}</strong> ✓`;
+    inquiryStatus.classList.add('visible');
+  }
 
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
@@ -375,8 +391,10 @@ document.addEventListener('DOMContentLoaded', function () {
         inquiryStatus.classList.remove('visible');
       }
 
-      const mailtoBody = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nEmail: ${emailVal || 'Not provided'}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
-      const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent('Adi Malara Boodu Inquiry - ' + typeVal)}&body=${encodeURIComponent(mailtoBody)}`;
+      const subject = `Adi Malara Boodu Inquiry - ${typeVal}`;
+      const bodyText = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nEmail: ${emailVal || 'Not provided'}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
+      const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ADMIN_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
 
       try {
         const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
@@ -393,24 +411,34 @@ document.addEventListener('DOMContentLoaded', function () {
           if (inquiryStatus) {
             inquiryStatus.innerHTML =
               lang === 'kn'
-                ? `ನಿಮ್ಮ ವಿಚಾರಣೆಯನ್ನು <strong>${ADMIN_EMAIL}</strong> ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.`
+                ? `ನಿಮ್ಮ ವಿಚಾರಣೆಯನ್ನು <strong>${ADMIN_EMAIL}</strong> ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ ✓`
                 : lang === 'hi'
-                ? `आपकी पूछताछ <strong>${ADMIN_EMAIL}</strong> पर भेज दी गई है।`
-                : `Your inquiry has been sent to <strong>${ADMIN_EMAIL}</strong>.`;
+                ? `आपकी पूछताछ <strong>${ADMIN_EMAIL}</strong> पर भेज दी गई है ✓`
+                : `Your inquiry has been sent to <strong>${ADMIN_EMAIL}</strong> ✓`;
             inquiryStatus.classList.add('visible');
           }
           contactForm.reset();
+        } else if (result && result.message && /activat|confirm/i.test(result.message)) {
+          if (inquiryStatus) {
+            inquiryStatus.innerHTML =
+              `One-time activation email sent to <strong>${ADMIN_EMAIL}</strong>! Please open Gmail and click <strong>Activate Form</strong>, then submit again.`;
+            inquiryStatus.classList.add('visible');
+          }
+        } else if (window.location.protocol.startsWith('http')) {
+          // Fall back to direct FormSubmit HTML POST (avoids CORS / browser AJAX blocks)
+          HTMLFormElement.prototype.submit.call(contactForm);
+          return;
         } else {
-          throw new Error(result.message || 'Submission failed');
+          throw new Error((result && result.message) || 'Submission failed');
         }
       } catch (err) {
+        if (window.location.protocol.startsWith('http')) {
+          HTMLFormElement.prototype.submit.call(contactForm);
+          return;
+        }
         if (inquiryStatus) {
           inquiryStatus.innerHTML =
-            lang === 'kn'
-              ? `ದಯವಿಟ್ಟು ಇಮೇಲ್ ಮೂಲಕ ನೇರವಾಗಿ ಕಳುಹಿಸಿ: <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">${ADMIN_EMAIL}</a>`
-              : lang === 'hi'
-              ? `कृपया सीधे ईमेल द्वारा भेजें: <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">${ADMIN_EMAIL}</a>`
-              : `Could not auto-send from this browser session. <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">Click here to send via your Email App (${ADMIN_EMAIL})</a>.`;
+            `Please send directly via <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail Web</a> or <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">Email App (${ADMIN_EMAIL})</a>.`;
           inquiryStatus.classList.add('visible');
         }
       } finally {
