@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pooja timings, daily rituals, and seva details of Adi Malara Boodu – Adhi Malaraya Daivasthana, Malarabeedu, Tulunadu, Karnataka." />
+  <title>Pooja Timings & Seva | Adi Malara Boodu – Adhi Malaraya Daivasthana</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=6" />
+  <style>
+    .pooja-page { padding: var(--section-pad) 0; }
+
+    .full-timings-table {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 3rem;
+    }
+
+    .timings-header-row {
+      background: linear-gradient(135deg, var(--maroon-primary), var(--maroon-deep));
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1.8fr 0.7fr;
+      padding: 1rem 1.75rem;
+      gap: 1rem;
+    }
+
+    .timings-header-row span {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+    }
+
+    .timings-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1.8fr 0.7fr;
+      padding: 1rem 1.75rem;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(201, 158, 44, 0.14);
+      align-items: center;
+      transition: background var(--transition);
+    }
+
+    .timings-row:last-child { border-bottom: none; }
+    .timings-row:hover { background: rgba(201, 158, 44, 0.06); }
+
+    .timings-row .t-time {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--maroon-primary);
+    }
+
+    .timings-row .t-name strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      color: var(--maroon-deep);
+    }
+
+    .timings-row .t-name .kannada {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .timings-row .t-desc {
+      font-size: 0.92rem;
+      color: var(--text-medium);
+      line-height: 1.55;
+    }
+
+    .t-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .t-status.open { background: rgba(45, 122, 58, 0.14); color: #22662e; }
+    .t-status.closed { background: rgba(110, 14, 26, 0.12); color: var(--maroon-primary); }
+
+    .seva-section { padding: var(--section-pad) 0; background: var(--maroon-deep); }
+    .seva-section .section-title h2 { color: var(--gold-light); }
+    .seva-section .section-title .title-top { color: var(--sandalwood); }
+    .seva-section .section-title p { color: rgba(252, 249, 242, 0.88); }
+
+    .seva-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .seva-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(201, 158, 44, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem 1.5rem;
+      text-align: center;
+      transition: all var(--transition);
+    }
+
+    .seva-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--gold-primary);
+    }
+
+    .seva-card .icon { font-size: 1.9rem; margin-bottom: 0.8rem; display: block; }
+    .seva-card h4 { color: var(--gold-light); margin-bottom: 0.25rem; }
+    .seva-card .kannada-small {
+      font-family: var(--font-kannada);
+      font-size: 0.82rem;
+      color: var(--sandalwood);
+      display: block;
+      margin-bottom: 0.65rem;
+    }
+    .seva-card p {
+      font-size: 0.92rem;
+      color: rgba(252, 249, 242, 0.85);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .devotee-info {
+      padding: var(--section-pad) 0;
+      background: var(--cream-dark);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h4 {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .info-card h4 i { color: var(--gold-deep); }
+
+    .info-card ul { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .info-card ul li {
+      font-size: 0.94rem;
+      color: var(--text-medium);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .info-card ul li::before {
+      content: '✦';
+      color: var(--gold-primary);
+      font-size: 0.7rem;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .seva-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .timings-header-row,
+      .timings-row { grid-template-columns: 1fr 1.2fr; }
+      .timings-header-row span:nth-child(3),
+      .timings-header-row span:nth-child(4),
+      .timings-row .t-desc,
+      .timings-row .t-status { display: none; }
+      .seva-grid, .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-overlay"></div>
+
+  <nav class="navbar">
+    <div class="navbar-top">
+      <span class="kannada" data-en="॥ Sri Adi Malara Boodu – Adhi Malaraya Daivasthana ॥" data-kn="॥ ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ ॥" data-hi="॥ श्री आदि मलार बूड़ू – आदि मलराय दैवस्थान ॥">॥ Sri Adi Malara Boodu – Adhi Malaraya Daivasthana ॥</span>
+    </div>
+    <div class="navbar-main">
+      <div class="navbar-inner">
+        <a href="../index.html" class="navbar-brand">
+          <div class="brand-emblem"><img src="../images/logo.png" alt="Adhi Malaraya Daivasthana Logo" /></div>
+          <div class="brand-text">
+            <span class="brand-name">ADI MALARA BOODU</span>
+            <span class="brand-sub" data-en="Adhi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adhi Malaraya Daivasthana</span>
+          </div>
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="../index.html" class="nav-link" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="history.html" class="nav-link"><span data-en="Our Heritage" data-kn="ಇತಿಹಾಸ" data-hi="हमारी विरासत">Our Heritage</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="history.html" class="dropdown-item" data-en="History" data-kn="ಕ್ಷೇತ್ರದ ಇತಿಹಾಸ" data-hi="इतिहास">History</a></li>
+              <li><a href="history.html#daiva" class="dropdown-item" data-en="Adhi Malaraya Daiva" data-kn="ಆದಿ ಮಲರಾಯ ದೈವ" data-hi="आदि मलराय दैव">Adhi Malaraya Daiva</a></li>
+              <li><a href="history.html#traditions" class="dropdown-item" data-en="Traditions & Culture" data-kn="ಪರಂಪರೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ" data-hi="परंपरा और संस्कृति">Traditions &amp; Culture</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="pooja.html" class="nav-link active"><span data-en="Worship" data-kn="ಆರಾಧನೆ" data-hi="पूजा और सेवा">Worship</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="pooja.html" class="dropdown-item" data-en="Pooja Timings" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा का समय">Pooja Timings</a></li>
+              <li><a href="occasions.html" class="dropdown-item" data-en="Annual Occasions" data-kn="ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು" data-hi="वार्षिक उत्सव">Annual Occasions</a></li>
+              <li><a href="pooja.html#services" class="dropdown-item" data-en="Seva & Services" data-kn="ಸೇವೆಗಳು" data-hi="सेवाएँ">Seva &amp; Services</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="jeernodhara.html" class="nav-link" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link" data-en="Contact" data-kn="ಸಂಪರ್ಕಿಸಿ" data-hi="संपर्क">Contact</a></li>
+        </ul>
+        <div class="nav-right-controls">
+          <div class="lang-switcher">
+            <button type="button" class="lang-switch-btn" data-lang-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Select Language">
+              <i class="fas fa-globe"></i>
+              <span data-en="Languages" data-kn="ಭಾಷೆ" data-hi="भाषाएँ">Languages</span>:
+              <strong class="lang-label">English</strong>
+              <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i>
+            </button>
+            <div class="lang-dropdown" role="menu">
+              <button type="button" class="lang-option active" data-set-lang="en" role="menuitem"><span>English</span><i class="fas fa-check lang-check"></i></button>
+              <button type="button" class="lang-option" data-set-lang="kn" role="menuitem"><span data-en="Kannada" data-kn="ಕನ್ನಡ" data-hi="कन्नड़">Kannada</span><i class="fas fa-check lang-check"></i></button>
+              <button type="button" class="lang-option" data-set-lang="hi" role="menuitem"><span data-en="Hindi" data-kn="ಹಿಂದಿ" data-hi="हिन्दी">Hindi</span><i class="fas fa-check lang-check"></i></button>
+            </div>
+          </div>
+          <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="page-header-ornament kannada" data-en="Pooja Schedule & Seva" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ಸೇವೆ" data-hi="पूजा समय-सारणी एवं सेवा">Pooja Schedule &amp; Seva</span>
+    <h1 data-en="Pooja Timings & Seva" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ಸೇವೆಗಳು" data-hi="पूजा समय एवं सेवाएँ">Pooja Timings &amp; Seva</h1>
+    <p data-en="Adi Malara Boodu is open only on Tuesdays for Darshan, with sacred pooja performed at 12:00 PM (afternoon) following traditional Tulu customs." data-kn="ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು ದೈವಸ್ಥಾನವು ಪ್ರತಿ ಮಂಗಳವಾರ ಮಾತ್ರ ದರ್ಶನಕ್ಕೆ ತೆರೆದಿದ್ದು, ಮಧ್ಯಾಹ್ನ 12:00 ಗಂಟೆಗೆ ಸಾಂಪ್ರದಾಯಿಕ ಪೂಜೆ ನಡೆಯುತ್ತದೆ." data-hi="श्री आदि मलार बूड़ू दैवस्थान केवल मंगलवार को दर्शन के लिए खुलता है और दोपहर 12:00 बजे पारंपरिक पूजा संपन्न होती है।">Adi Malara Boodu is open only on Tuesdays for Darshan, with sacred pooja performed at 12:00 PM (afternoon) following traditional Tulu customs.</p>
+    <div class="breadcrumb">
+      <a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a>
+      <span>›</span>
+      <span data-en="Pooja Timings" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा समय">Pooja Timings</span>
+    </div>
+  </div>
+
+  <section class="pooja-page" style="background:var(--cream);">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="title-top kannada" data-en="Pooja Schedule" data-kn="ಪೂಜಾ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा समय-सारणी">Pooja Schedule</span>
+        <h2 data-en="Tuesday Darshan & Pooja Schedule" data-kn="ಮಂಗಳವಾರದ ದರ್ಶನ ಮತ್ತು ಪೂಜಾ ವೇಳಾಪಟ್ಟಿ" data-hi="मंगलवार दर्शन एवं पूजा समय-सारणी">Tuesday Darshan &amp; Pooja Schedule</h2>
+        <p data-en="The Daivasthana is open exclusively on Tuesdays for Darshan, with sacred pooja at 12:00 PM (afternoon). Devotees are welcome to visit on Tuesdays." data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನವು ಪ್ರತಿ ಮಂಗಳವಾರ ಮಾತ್ರ ದರ್ಶನಕ್ಕೆ ತೆರೆದಿದ್ದು, ಮಧ್ಯಾಹ್ನ 12:00 ಗಂಟೆಗೆ ಪೂಜೆ ನೆರವೇರುತ್ತದೆ. ಭಕ್ತರು ಮಂಗಳವಾರ ದರ್ಶನಕ್ಕೆ ಆಗಮಿಸಬಹುದು." data-hi="श्री आदि मलराय दैवस्थान केवल मंगलवार को दर्शन हेतु खुलता है और दोपहर 12:00 बजे पूजा होती है।">The Daivasthana is open exclusively on Tuesdays for Darshan, with sacred pooja at 12:00 PM (afternoon). Devotees are welcome to visit on Tuesdays.</p>
+      </div>
+
+      <div style="text-align:center; margin-bottom:2rem;">
+        <div class="darshan-status-strip" style="background:var(--maroon-deep);" aria-live="polite">
+          <span class="status-dot closed" id="darshan-status-dot"></span>
+          <span id="darshan-status-text">Open Only on Tuesdays for Darshan · Pooja at 12:00 PM (Afternoon)</span>
+        </div>
+      </div>
+
+      <div style="background:var(--white); border:1px solid var(--border-gold); border-radius:var(--radius-md); padding:1.15rem 1.5rem; margin-bottom:2rem; display:flex; align-items:center; gap:1rem; box-shadow:var(--shadow-sm);" class="reveal">
+        <i class="fas fa-info-circle" style="color:var(--gold-deep); font-size:1.25rem; flex-shrink:0;"></i>
+        <p style="margin:0; font-size:0.94rem; color:var(--text-medium);" data-en="Note: The Daivasthana is open only on Tuesdays for Darshan, with pooja at 12:00 PM (afternoon). Special schedules during annual Kola, Nema, or Jeernoddhara Pratishtha will be announced by the Daivasthana administration." data-kn="ಸೂಚನೆ: ಶ್ರೀ ಕ್ಷೇತ್ರವು ಪ್ರತಿ ಮಂಗಳವಾರ ಮಾತ್ರ ದರ್ಶನಕ್ಕೆ ತೆರೆದಿದ್ದು, ಮಧ್ಯಾಹ್ನ 12:00 ಗಂಟೆಗೆ ಪೂಜೆ ನಡೆಯುತ್ತದೆ. ವಾರ್ಷಿಕ ಕೋಲ, ನೇಮ ಅಥವಾ ಜೀರ್ಣೋದ್ಧಾರ ಪ್ರತಿಷ್ಠಾ ದಿನಗಳ ವೇಳಾಪಟ್ಟಿಯನ್ನು ಆಡಳಿತ ಮಂಡಳಿ ಪ್ರಕಟಿಸಲಿದೆ." data-hi="सूचना: दैवस्थान केवल मंगलवार को दर्शन के लिए खुलता है और दोपहर 12:00 बजे पूजा होती है। वार्षिक कोला, नेमा या जीर्णोद्धार प्रतिष्ठा के विशेष कार्यक्रम प्रशासन द्वारा घोषित किए जाएंगे।">
+          <strong>Note:</strong> The Daivasthana is open only on Tuesdays for Darshan, with pooja at 12:00 PM (afternoon). Special schedules during annual Kola, Nema, or Jeernoddhara Pratishtha will be announced by the Daivasthana administration.
+        </p>
+      </div>
+
+      <div class="full-timings-table reveal">
+        <div class="timings-header-row">
+          <span data-en="Day / Time" data-kn="ದಿನ / ಸಮಯ" data-hi="दिन / समय">Day / Time</span>
+          <span data-en="Ritual / Pooja" data-kn="ಪೂಜೆ / ವಿಧಿ" data-hi="पूजा / अनुष्ठान">Ritual / Pooja</span>
+          <span data-en="Description" data-kn="ವಿವರಣೆ" data-hi="विवरण">Description</span>
+          <span data-en="Schedule" data-kn="ವೇಳಾಪಟ್ಟಿ" data-hi="स्थिति">Schedule</span>
+        </div>
+
+        <div class="timings-row" style="background:rgba(201,158,44,0.08);">
+          <div class="t-time" data-en="Tuesday · 12:00 PM" data-kn="ಮಂಗಳವಾರ · ಮಧ್ಯಾಹ್ನ 12:00" data-hi="मंगलवार · दोपहर 12:00">Tuesday · 12:00 PM</div>
+          <div class="t-name"><strong data-en="Tuesday Darshan & Pooja" data-kn="ಮಂಗಳವಾರ ದರ್ಶನ ಮತ್ತು ಪೂಜೆ" data-hi="मंगलवार दर्शन एवं पूजा">Tuesday Darshan &amp; Pooja</strong><span class="kannada kn-only">ಮಂಗಳವಾರ ದರ್ಶನ · ಮಧ್ಯಾಹ್ನ 12:00 ಪೂಜೆ</span></div>
+          <div class="t-desc" data-en="The Daivasthana is open on Tuesdays for Darshan, with sacred weekly pooja and Naivedya offering at 12:00 PM (afternoon)." data-kn="ಪ್ರತಿ ಮಂಗಳವಾರ ದರ್ಶನಕ್ಕೆ ತೆರೆದಿದ್ದು, ಮಧ್ಯಾಹ್ನ 12:00 ಗಂಟೆಗೆ ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಕ್ಕೆ ನಿಯಮಿತ ಪೂಜೆ ಹಾಗೂ ನೈವೇದ್ಯ ಸಮರ್ಪಣೆ ನಡೆಯುತ್ತದೆ." data-hi="प्रत्येक मंगलवार दर्शन हेतु खुला रहता है तथा दोपहर 12:00 बजे श्री आदि मलराय दैव की पूजा एवं नैवेद्य अर्पण होता है।">The Daivasthana is open on Tuesdays for Darshan, with sacred weekly pooja and Naivedya offering at 12:00 PM (afternoon).</div>
+          <span class="t-status open" data-en="Open (Tuesday)" data-kn="ತೆರೆದಿದೆ (ಮಂಗಳವಾರ)" data-hi="खुला (मंगलवार)">Open (Tuesday)</span>
+        </div>
+
+        <div class="timings-row" style="background:rgba(110,14,26,0.03);">
+          <div class="t-time" data-en="Mon, Wed – Sun" data-kn="ಸೋಮ, ಬುಧ – ಭಾನು" data-hi="सोम, बुध – रवि">Mon, Wed – Sun</div>
+          <div class="t-name"><strong data-en="Other Days" data-kn="ಇತರ ದಿನಗಳು" data-hi="अन्य दिन">Other Days</strong><span class="kannada kn-only">ದರ್ಶನ ಮತ್ತು ಪೂಜೆಗೆ ಮುಚ್ಚಲಾಗಿದೆ</span></div>
+          <div class="t-desc" data-en="The Daivasthana is closed for regular Darshan and Pooja on all other days of the week unless announced for special festivals." data-kn="ವಿಶೇಷ ಉತ್ಸವ ಅಥವಾ ಆಡಳಿತ ಮಂಡಳಿ ಪ್ರಕಟಿಸಿದ ದಿನಗಳನ್ನು ಹೊರತುಪಡಿಸಿ ವಾರದ ಉಳಿದ ದಿನಗಳಲ್ಲಿ ದರ್ಶನ ಮತ್ತು ಪೂಜೆ ಇರುವುದಿಲ್ಲ." data-hi="विशेष उत्सवों को छोड़कर सप्ताह के अन्य दिनों में दर्शन एवं पूजा बंद रहती है।">The Daivasthana is closed for regular Darshan and Pooja on all other days of the week unless announced for special festivals.</div>
+          <span class="t-status closed" data-en="Closed" data-kn="ಮುಚ್ಚಲಾಗಿದೆ" data-hi="बंद">Closed</span>
+        </div>
+
+        <div class="timings-row">
+          <div class="t-time" data-en="As Announced" data-kn="ಪ್ರಕಟಿಸಿದಂತೆ" data-hi="घोषणा अनुसार">As Announced</div>
+          <div class="t-name"><strong data-en="Kola & Nema Ceremonies" data-kn="ವಾರ್ಷಿಕ ಕೋಲ ಮತ್ತು ನೇಮ" data-hi="वार्षिक कोला एवं नेमा">Kola &amp; Nema Ceremonies</strong><span class="kannada kn-only">ವಾರ್ಷಿಕ ಕೋಲ ಮತ್ತು ನೇಮೋತ್ಸವ</span></div>
+          <div class="t-desc" data-en="Annual Kola, Nema Utsava, and Jeernoddhara Pratishtha rituals observed as per dates confirmed by the Daivasthana administration." data-kn="ದೈವಸ್ಥಾನದ ಆಡಳಿತ ಮಂಡಳಿಯು ನಿಗದಿಪಡಿಸುವ ದಿನಾಂಕಗಳಲ್ಲಿ ವಾರ್ಷಿಕ ಕೋಲ, ನೇಮ ಮತ್ತು ವಿಶೇಷ ಉತ್ಸವಗಳು ನಡೆಯುತ್ತವೆ." data-hi="दैवस्थान प्रशासन द्वारा निर्धारित तिथियों पर वार्षिक कोला, नेमा उत्सव और विशेष समारोह संपन्न होते हैं।">Annual Kola, Nema Utsava, and Jeernoddhara Pratishtha rituals observed as per dates confirmed by the Daivasthana administration.</div>
+          <span class="t-status open" data-en="Annual" data-kn="ವಾರ್ಷಿಕ" data-hi="वार्षिक">Annual</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seva-section section-pad" id="services">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="title-top kannada" data-en="Seva & Offerings" data-kn="ಸೇವೆ ಮತ್ತು ಅರ್ಪಣೆ" data-hi="सेवा एवं अर्पण">Seva &amp; Offerings</span>
+        <h2 data-en="Seva & Services" data-kn="ಸೇವೆಗಳು ಮತ್ತು ಅರ್ಪಣೆ" data-hi="सेवाएँ एवं अर्पण">Seva &amp; Services</h2>
+        <p data-en="Devotees may participate in and support the Daivasthana through various forms of seva and offerings." data-kn="ಭಕ್ತರು ವಿವಿಧ ಸೇವೆಗಳ ಮೂಲಕ ಶ್ರೀ ದೈವಕ್ಕೆ ಭಕ್ತಿ ಸಮರ್ಪಿಸಬಹುದು.">Devotees may participate in and support the Daivasthana through various forms of seva and offerings.</p>
+      </div>
+
+      <div class="seva-grid">
+        <div class="seva-card reveal delay-1">
+          <span class="icon">🌸</span>
+          <h4>Pushparchana</h4>
+          <span class="kannada-small kn-only">ಪುಷ್ಪಾರ್ಚನ</span>
+          <p>Offer flowers to Adhi Malaraya with devotion. Fresh flowers specially arranged for the Daiva.</p>
+        </div>
+        <div class="seva-card reveal delay-2">
+          <span class="icon">🥥</span>
+          <h4>Naivedya Seva</h4>
+          <span class="kannada-small kn-only">ನೈವೇದ್ಯ ಸೇವೆ</span>
+          <p>Sponsor a sacred food offering (Naivedya) in your family's name or on special occasions.</p>
+        </div>
+        <div class="seva-card reveal delay-3">
+          <span class="icon">🕯️</span>
+          <h4>Deepa Seva</h4>
+          <span class="kannada-small kn-only">ದೀಪ ಸೇವೆ</span>
+          <p>Light sacred lamps (deepas) as an offering to the Daiva — symbolising light and divine blessings.</p>
+        </div>
+        <div class="seva-card reveal delay-4">
+          <span class="icon">📿</span>
+          <h4>Archana</h4>
+          <span class="kannada-small kn-only">ಅರ್ಚನ</span>
+          <p>Personal archana in the name of family members for blessings, prosperity, and well-being.</p>
+        </div>
+        <div class="seva-card reveal delay-5">
+          <span class="icon">🥁</span>
+          <h4>Kola Sponsorship</h4>
+          <span class="kannada-small kn-only">ಕೋಲ ಪ್ರಾಯೋಜನ</span>
+          <p>Support the annual Kola ceremony — sponsorship for the elaborate ritual preparations and performers.</p>
+        </div>
+        <div class="seva-card reveal delay-1">
+          <span class="icon">🏗️</span>
+          <h4>Jeernoddhara Contribution</h4>
+          <span class="kannada-small kn-only">ಜೀರ್ಣೋದ್ಧಾರ ಸಹಾಯ</span>
+          <p>Contribute to the sacred Jeernoddhara renovation. Your donation helps restore this sacred heritage.</p>
+        </div>
+      </div>
+
+      <div class="text-center" style="margin-top:2.25rem;">
+        <a href="contact.html" class="btn btn-gold">
+          <i class="fas fa-phone-alt"></i> <span data-en="Contact for Seva Bookings" data-kn="ಸೇವಾ ನೋಂದಣಿಗೆ ಸಂಪರ್ಕಿಸಿ">Contact for Seva Bookings</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="devotee-info section-pad">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="title-top kannada" data-en="Devotee Information" data-kn="ಭಕ್ತರಿಗೆ ಮಾಹಿತಿ" data-hi="भक्तों के लिए जानकारी">Devotee Information</span>
+        <h2 data-en="Information for Devotees" data-kn="ಭಕ್ತರಿಗೆ ಮಾರ್ಗಸೂಚಿ" data-hi="भक्तों के लिए मार्गदर्शन">Information for Devotees</h2>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card reveal delay-1">
+          <h4><i class="fas fa-tshirt"></i> <span data-en="Dress Code" data-kn="ವಸ್ತ್ರ ಸಂಹಿತೆ" data-hi="वस्त्र संहिता">Dress Code</span></h4>
+          <ul>
+            <li>Traditional and modest attire is respectfully requested.</li>
+            <li>Men: Dhoti or formal traditional clothing preferred.</li>
+            <li>Women: Traditional sari, salwar or modest attire.</li>
+            <li>Footwear must be removed before entering the sacred compound.</li>
+          </ul>
+        </div>
+        <div class="info-card reveal delay-2">
+          <h4><i class="fas fa-hands-praying"></i> <span data-en="Conduct & Etiquette" data-kn="ನಿಯಮಗಳು ಮತ್ತು ಶಿಸ್ತು" data-hi="नियम एवं शिष्टाचार">Conduct &amp; Etiquette</span></h4>
+          <ul>
+            <li>Maintain silence and reverence within the Daivasthana premises.</li>
+            <li>Photography during active rituals requires permission.</li>
+            <li>Mobile phones should be on silent mode or switched off.</li>
+            <li>Devotees are requested to follow the instructions of the Pujanari.</li>
+          </ul>
+        </div>
+        <div class="info-card reveal delay-3">
+          <h4><i class="fas fa-car"></i> <span data-en="How to Reach" data-kn="ತಲುಪುವ ಮಾರ್ಗ" data-hi="कैसे पहुँचें">How to Reach</span></h4>
+          <ul>
+            <li>The Daivasthana is located in Malarabeedu, Salethoor village, Tulunadu.</li>
+            <li>Nearest town: To be updated by administration.</li>
+            <li>Road directions: To be updated with GPS coordinates.</li>
+            <li>Public transport: Contact temple administration for guidance.</li>
+          </ul>
+        </div>
+        <div class="info-card reveal delay-4">
+          <h4><i class="fas fa-gifts"></i> <span data-en="Accepted Offerings" data-kn="ಸಮರ್ಪಣಾ ವಸ್ತುಗಳು" data-hi="स्वीकृत भेंट">Accepted Offerings</span></h4>
+          <ul>
+            <li>Fresh flowers — especially jasmine, marigold, and hibiscus.</li>
+            <li>Coconut, bananas, and traditional fruits.</li>
+            <li>Incense sticks and camphor (as directed).</li>
+            <li>Traditional Tulu food items as Naivedya (as specified).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <button class="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+  <div class="mobile-bottom-bar">
+    <div class="mobile-bottom-actions">
+      <a href="../index.html" class="mobile-action-item"><i class="fas fa-home"></i><span data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</span></a>
+      <a href="pooja.html" class="mobile-action-item"><i class="fas fa-clock"></i><span data-en="Timings" data-kn="ಪೂಜೆ" data-hi="समय">Timings</span></a>
+      <a href="gallery.html" class="mobile-action-item"><i class="fas fa-images"></i><span data-en="Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Gallery</span></a>
+      <a href="contact.html" class="mobile-action-item"><i class="fas fa-map-marker-alt"></i><span data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</span></a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="brand-logo">
+              <div class="brand-emblem"><img src="../images/logo.png" alt="Adhi Malaraya Daivasthana Logo" /></div>
+              <div>
+                <span class="footer-brand-name">ADI MALARA BOODU</span>
+                <span class="footer-brand-sub" data-en="Adhi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adhi Malaraya Daivasthana</span>
+              </div>
+            </a>
+            <p>The official website of Adhi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu.</p>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Quick Links" data-kn="ತ್ವರಿತ ಕೊಂಡಿಗಳು" data-hi="त्वरित लिंक">Quick Links</h4>
+            <ul>
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="history.html">Our History</a></li>
+              <li><a href="gallery.html">Photo Gallery</a></li>
+              <li><a href="pooja.html">Pooja Timings</a></li>
+              <li><a href="occasions.html">Annual Occasions</a></li>
+              <li><a href="jeernodhara.html">Jeernoddhara</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Worship" data-kn="ಆರಾಧನೆ" data-hi="पूजा और सेवा">Worship</h4>
+            <ul>
+              <li><a href="pooja.html" data-en="Tuesday Pooja Schedule" data-kn="ಮಂಗಳವಾರ ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="मंगलवार पूजा समय">Tuesday Pooja Schedule</a></li>
+              <li><a href="pooja.html#services">Seva &amp; Services</a></li>
+              <li><a href="occasions.html">Annual Occasions</a></li>
+              <li><a href="contact.html">Seva Bookings</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</h4>
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Adi Malara Boodu, Malarabeedu,<br/>Salethoor, Tulunadu, Karnataka</span></div>
+            <div class="footer-contact-item"><i class="fas fa-clock"></i><span data-en="Open Only Tuesdays (Pooja at 12:00 PM)" data-kn="ಮಂಗಳವಾರ ಮಾತ್ರ ತೆರೆದಿರುತ್ತದೆ (ಮಧ್ಯಾಹ್ನ 12:00 ಪೂಜೆ)" data-hi="केवल मंगलवार खुला (दोपहर 12:00 बजे पूजा)">Open Only Tuesdays (Pooja at 12:00 PM)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p>© <span class="footer-year"></span> Adhi Malaraya Daivasthana, Malarabeedu. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="contact.html">Contact</a></div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Photo and Video Gallery of Adi Malara Boodu – Adhi Malaraya Daivasthana. View old temple photographs, Jeernoddhara renovation progress, festivals, and video darshan." />
+  <title>Photo Gallery | Adi Malara Boodu – Adhi Malaraya Daivasthana</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=6" />
+  <style>
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1.5px solid var(--maroon-primary);
+      color: var(--maroon-primary);
+      background: transparent;
+      transition: all var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--maroon-primary);
+      color: var(--gold-pale);
+    }
+
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .masonry-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: radial-gradient(circle at center, #30060b 0%, #140204 100%);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-sm);
+      aspect-ratio: 4 / 3;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .masonry-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold-primary);
+    }
+
+    .masonry-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform var(--transition-slow);
+    }
+
+    .masonry-item.media-contain img {
+      object-fit: contain;
+      padding: 0.85rem;
+    }
+
+    .masonry-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .masonry-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(22, 3, 5, 0.92) 100%);
+      opacity: 0.94;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1rem 1.15rem;
+    }
+
+    .masonry-zoom {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      background: rgba(201, 158, 44, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brown-deep);
+      font-size: 0.85rem;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .masonry-item:hover .masonry-zoom {
+      opacity: 1;
+    }
+
+    .masonry-caption {
+      font-family: var(--font-kannada);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--gold-pale);
+      margin: 0;
+    }
+
+    .masonry-item.video-tile {
+      aspect-ratio: 16 / 9;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      background: #0d0203;
+    }
+
+    .masonry-item.video-tile video {
+      width: 100%;
+      flex: 1;
+      object-fit: cover;
+    }
+
+    .upload-invite {
+      background: var(--white);
+      border: 1.5px dashed var(--gold-primary);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .upload-invite i {
+      font-size: 2.2rem;
+      color: var(--gold-deep);
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+
+    .upload-invite h3 {
+      margin-bottom: 0.65rem;
+    }
+
+    .upload-invite p {
+      color: var(--text-light);
+      margin: 0 auto 1.35rem;
+      max-width: 58ch;
+    }
+
+    @media (max-width: 900px) {
+      .masonry-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .masonry-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-overlay"></div>
+
+  <nav class="navbar">
+    <div class="navbar-top">
+      <span class="kannada" data-en="॥ Sri Adi Malara Boodu – Adhi Malaraya Daivasthana ॥" data-kn="॥ ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ ॥" data-hi="॥ श्री आदि मलार बूड़ू – आदि मलराय दैवस्थान ॥">॥ Sri Adi Malara Boodu – Adhi Malaraya Daivasthana ॥</span>
+    </div>
+    <div class="navbar-main">
+      <div class="navbar-inner">
+        <a href="../index.html" class="navbar-brand">
+          <div class="brand-emblem"><img src="../images/logo.png" alt="Adhi Malaraya Daivasthana Logo" /></div>
+          <div class="brand-text">
+            <span class="brand-name">ADI MALARA BOODU</span>
+            <span class="brand-sub" data-en="Adhi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adhi Malaraya Daivasthana</span>
+          </div>
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="../index.html" class="nav-link" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="history.html" class="nav-link"><span data-en="Our Heritage" data-kn="ಇತಿಹಾಸ" data-hi="हमारी विरासत">Our Heritage</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="history.html" class="dropdown-item" data-en="History" data-kn="ಕ್ಷೇತ್ರದ ಇತಿಹಾಸ" data-hi="इतिहास">History</a></li>
+              <li><a href="history.html#daiva" class="dropdown-item" data-en="Adhi Malaraya Daiva" data-kn="ಆದಿ ಮಲರಾಯ ದೈವ" data-hi="आदि मलराय दैव">Adhi Malaraya Daiva</a></li>
+              <li><a href="history.html#traditions" class="dropdown-item" data-en="Traditions & Culture" data-kn="ಪರಂಪರೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ" data-hi="परंपरा और संस्कृति">Traditions &amp; Culture</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link active" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="pooja.html" class="nav-link"><span data-en="Worship" data-kn="ಆರಾಧನೆ" data-hi="पूजा और सेवा">Worship</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="pooja.html" class="dropdown-item" data-en="Pooja Timings" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा का समय">Pooja Timings</a></li>
+              <li><a href="occasions.html" class="dropdown-item" data-en="Annual Occasions" data-kn="ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು" data-hi="वार्षिक उत्सव">Annual Occasions</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="jeernodhara.html" class="nav-link" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link" data-en="Contact" data-kn="ಸಂಪರ್ಕಿಸಿ" data-hi="संपर्क">Contact</a></li>
+        </ul>
+        <div class="nav-right-controls">
+          <div class="lang-switcher">
+            <button type="button" class="lang-switch-btn" data-lang-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Select Language">
+              <i class="fas fa-globe"></i>
+              <span data-en="Languages" data-kn="ಭಾಷೆ" data-hi="भाषाएँ">Languages</span>:
+              <strong class="lang-label">English</strong>
+              <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i>
+            </button>
+            <div class="lang-dropdown" role="menu">
+              <button type="button" class="lang-option active" data-set-lang="en" role="menuitem"><span>English</span><i class="fas fa-check lang-check"></i></button>
+              <button type="button" class="lang-option" data-set-lang="kn" role="menuitem"><span data-en="Kannada" data-kn="ಕನ್ನಡ" data-hi="कन्नड़">Kannada</span><i class="fas fa-check lang-check"></i></button>
+              <button type="button" class="lang-option" data-set-lang="hi" role="menuitem"><span data-en="Hindi" data-kn="ಹಿಂದಿ" data-hi="हिन्दी">Hindi</span><i class="fas fa-check lang-check"></i></button>
+            </div>
+          </div>
+          <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="page-header-ornament kannada" data-en="Photo & Video Gallery" data-kn="ಛಾಯಾಚಿತ್ರ ಮತ್ತು ವೀಡಿಯೊ ಗ್ಯಾಲರಿ" data-hi="फोटो एवं वीडियो गैलरी">Photo &amp; Video Gallery</span>
+    <h1 data-en="Photo & Video Gallery" data-kn="ಛಾಯಾಚಿತ್ರ ಮತ್ತು ವೀಡಿಯೊ ಗ್ಯಾಲರಿ" data-hi="फोटो एवं वीडियो गैलरी">Photo &amp; Video Gallery</h1>
+    <p data-en="A visual archive of the ancient Daivasthana, sacred rituals, Jeernoddhara restoration, and village gatherings." data-kn="ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು ದೈವಸ್ಥಾನದ ಹಳೆಯ ಛಾಯಾಚಿತ್ರಗಳು, ಜೀರ್ಣೋದ್ಧಾರ ಕಾರ್ಯ ಮತ್ತು ಉತ್ಸವಗಳ ದೃಶ್ಯ ಸಂಗ್ರಹ." data-hi="प्राचीन दैवस्थान, पवित्र अनुष्ठान, जीर्णोद्धार कार्य और ग्राम उत्सवों का दृश्य संग्रह।">A visual archive of the ancient Daivasthana, sacred rituals, Jeernoddhara restoration, and village gatherings.</p>
+    <div class="breadcrumb">
+      <a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a>
+      <span>›</span>
+      <span data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</span>
+    </div>
+  </div>
+
+  <!-- GALLERY SECTION -->
+  <section class="section-pad" style="background: var(--cream);">
+    <div class="container">
+
+      <div style="background: var(--white); border: 1px solid var(--border-gold); border-radius:var(--radius-md); padding:1.15rem 1.5rem; margin-bottom:2rem; display:flex; align-items:center; gap:1rem; box-shadow:var(--shadow-sm);">
+        <i class="fas fa-om" style="color:var(--gold-deep); font-size:1.35rem; flex-shrink:0;"></i>
+        <p style="margin:0; font-size:0.96rem; color:var(--text-medium);" class="kannada" data-en="Sacred Photo & Video Collection: Authentic documentation of Sri Adi Malara Boodu – Adhi Malaraya Daivasthana sanctum, silver Mukhavarna, old premises, devotees, and Jeernoddhara restoration." data-kn="ಪವಿತ್ರ ಛಾಯಾಚಿತ್ರ ಮತ್ತು ವೀಡಿಯೊ ಸಂಗ್ರಹ: ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನದ ಗರ್ಭಗುಡಿ ದರ್ಶನ, ರಜತ ಮುಖವರ್ಣ, ಹಳೆಯ ಪರಿಸರ, ಭಕ್ತ ಸಮೂಹ ಮತ್ತು ಜೀರ್ಣೋದ್ಧಾರ ಕಾರ್ಯಗಳ ನೈಜ ದಾಖಲೀಕರಣ." data-hi="पावन फोटो एवं वीडियो संग्रह: श्री आदि मलार बूड़ू – आदि मलराय दैवस्थान के गर्भगृह, रजत मुखवर्ण, प्राचीन परिसर, भक्तगण एवं जीर्णोद्धार कार्यों का प्रामाणिक संग्रह।">
+          Sacred Photo &amp; Video Collection: Authentic documentation of Sri Adi Malara Boodu – Adhi Malaraya Daivasthana sanctum, silver Mukhavarna, old premises, devotees, and Jeernoddhara restoration.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all" data-en="All Media" data-kn="ಎಲ್ಲಾ ಸಂಗ್ರಹ" data-hi="सभी मीडिया">All Media</button>
+        <button class="filter-btn" data-filter="temple-old" data-en="Old Temple & Sanctum" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ" data-hi="प्राचीन मंदिर एवं गर्भगृह">Old Temple &amp; Sanctum</button>
+        <button class="filter-btn" data-filter="jeernoddhara" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</button>
+        <button class="filter-btn" data-filter="festivals" data-en="Festivals & Community" data-kn="ಉತ್ಸವ ಮತ್ತು ಭಕ್ತರು" data-hi="उत्सव एवं भक्तगण">Festivals &amp; Community</button>
+      </div>
+
+      <div class="masonry-grid reveal">
+        <div class="masonry-item media-contain" data-cat="temple-old" data-src="../images/temple-old/logo.png" data-caption-en="Sacred Silver Mukhavarna (Bimba) of Sri Adhi Malaraya Daiva" data-caption-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವದ ರಜತ ಮುಖವರ್ಣ / ಬಿಂಬ" data-caption-hi="श्री आदि मलराय दैव का पवित्र रजत मुखवर्ण (बिंब)">
+          <span class="gallery-tag" data-en="Silver Bimba" data-kn="ರಜತ ಬಿಂಬ" data-hi="रजत बिंब">Silver Bimba</span>
+          <img src="../images/temple-old/logo.png" alt="Sri Adhi Malaraya Silver Mukhavarna" loading="lazy" />
+          <div class="masonry-overlay">
+            <div class="masonry-zoom"><i class="fas fa-expand"></i></div>
+            <p class="masonry-caption" data-en="Sacred Silver Mukhavarna (Bimba)" data-kn="ಪವಿತ್ರ ರಜತ ಮುಖವರ್ಣ (ಬಿಂಬ)" data-hi="पवित्र रजत मुखवर्ण (बिंब)">Sacred Silver Mukhavarna (Bimba)</p>
+          </div>
+        </div>
+
+        <div class="masonry-item" data-cat="temple-old" data-src="../images/temple-old/image.jpeg" data-caption-en="Sri Adi Malara Boodu – Old Daivasthana Premises and Sanctum" data-caption-kn="ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಹಳೆಯ ದೈವಸ್ಥಾನ ಪರಿಸರ ಮತ್ತು ಗರ್ಭಗುಡಿ" data-caption-hi="श्री आदि मलार बूड़ू – प्राचीन दैवस्थान परिसर एवं गर्भगृह">
+          <span class="gallery-tag" data-en="Old Temple" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ" data-hi="प्राचीन मंदिर">Old Temple</span>
+          <img src="../images/temple-old/image.jpeg" alt="Daivasthana Premises" loading="lazy" />
+          <div class="masonry-overlay">
+            <div class="masonry-zoom"><i class="fas fa-expand"></i></div>
+            <p class="masonry-caption" data-en="Daivasthana Premises & Sanctum" data-kn="ದೈವಸ್ಥಾನ ಪರಿಸರ ಹಾಗೂ ಗರ್ಭಗುಡಿ" data-hi="दैवस्थान परिसर एवं गर्भगृह">Daivasthana Premises &amp; Sanctum</p>
+          </div>
+        </div>
+
+        <div class="masonry-item" data-cat="jeernoddhara" data-src="../images/jeernoddhara/sanctum-restoration.jpeg" data-caption-en="Jeernoddhara – Sanctum and Courtyard Restoration" data-caption-kn="ಜೀರ್ಣೋದ್ಧಾರ – ಗರ್ಭಗುಡಿ ಹಾಗೂ ಪ್ರಾಂಗಣ ಪುನರ್ ನಿರ್ಮಾಣ" data-caption-hi="जीर्णोद्धार – गर्भगृह एवं प्रांगण पुनर्निर्माण">
+          <span class="gallery-tag" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</span>
+          <img src="../images/jeernoddhara/sanctum-restoration.jpeg" alt="Jeernoddhara Premises" loading="lazy" />
+          <div class="masonry-overlay">
+            <div class="masonry-zoom"><i class="fas fa-expand"></i></div>
+            <p class="masonry-caption" data-en="Jeernoddhara & Sanctum Premises" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಹಾಗೂ ಗರ್ಭಗುಡಿ ಪರಿಸರ" data-hi="जीर्णोद्धार एवं गर्भगृह परिसर">Jeernoddhara &amp; Sanctum Premises</p>
+          </div>
+        </div>
+
+        <div class="masonry-item" data-cat="festivals" data-src="../images/festivals/family.jpeg" data-caption-en="Gathering of Family Members and Devotees at the Daivasthana" data-caption-kn="ದೈವಸ್ಥಾನದಲ್ಲಿ ಕುಟುಂಬಸ್ಥರು ಮತ್ತು ಭಕ್ತರ ಸಮಾಗಮ" data-caption-hi="दैवस्थान में परिवारजन एवं भक्तगण का समागम">
+          <span class="gallery-tag" data-en="Community" data-kn="ಭಕ್ತ ಸಮೂಹ" data-hi="भक्तगण">Community</span>
+          <img src="../images/festivals/family.jpeg" alt="Devotees and Family" loading="lazy" />
+          <div class="masonry-overlay">
+            <div class="masonry-zoom"><i class="fas fa-expand"></i></div>
+            <p class="masonry-caption" data-en="Devotees & Family Gathering" data-kn="ಭಕ್ತ ಸಮೂಹ ಮತ್ತು ಕುಟುಂಬಸ್ಥರು" data-hi="भक्त समूह एवं परिवारजन">Devotees &amp; Family Gathering</p>
+          </div>
+        </div>
+
+        <div class="masonry-item" data-cat="festivals" data-src="../images/festivals/cousins.jpeg" data-caption-en="Villagers and Family Members Serving at the Daivasthana" data-caption-kn="ಶ್ರೀ ಕ್ಷೇತ್ರದ ಸೇವೆಯಲ್ಲಿ ತೊಡಗಿರುವ ಗ್ರಾಮಸ್ಥರು ಹಾಗೂ ಸದಸ್ಯರು" data-caption-hi="श्री क्षेत्र की सेवा में ग्रामवासी एवं सदस्यगण">
+          <span class="gallery-tag" data-en="Seva" data-kn="ಸೇವೆ" data-hi="सेवा">Seva</span>
+          <img src="../images/festivals/cousins.jpeg" alt="Villagers and Family Members" loading="lazy" />
+          <div class="masonry-overlay">
+            <div class="masonry-zoom"><i class="fas fa-expand"></i></div>
+            <p class="masonry-caption" data-en="Villagers & Family Members" data-kn="ಗ್ರಾಮಸ್ಥರು ಮತ್ತು ಕುಟುಂಬದ ಸದಸ್ಯರು" data-hi="ग्रामवासी एवं परिवार के सदस्य">Villagers &amp; Family Members</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video & YouTube Section -->
+      <div id="youtube" style="margin-top:3.5rem;">
+        <div class="section-title reveal">
+          <span class="title-top kannada" data-en="Video Darshan & YouTube" data-kn="ವೀಡಿಯೊ ದರ್ಶನ ಮತ್ತು ಯೂಟ್ಯೂಬ್" data-hi="वीडियो दर्शन एवं यूट्यूब">Video Darshan &amp; YouTube</span>
+          <h2 data-en="Video Darshan & YouTube" data-kn="ವೀಡಿಯೊ ದರ್ಶನ ಮತ್ತು ಯೂಟ್ಯೂಬ್" data-hi="वीडियो दर्शन एवं यूट्यूब">Video Darshan &amp; YouTube</h2>
+          <p data-en="Watch sacred recordings from the Daivasthana and ongoing Jeernoddhara works." data-kn="ಶ್ರೀ ಕ್ಷೇತ್ರ ದರ್ಶನ ಮತ್ತು ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿಯ ನೈಜ ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಿ." data-hi="दैवस्थान और जीर्णोद्धार कार्यों के पावन वीडियो देखें।">Watch sacred recordings from the Daivasthana and ongoing Jeernoddhara works.</p>
+        </div>
+
+        <div class="video-showcase-grid reveal">
+          <div class="video-showcase-card">
+            <div class="video-frame-16x9">
+              <video controls preload="metadata" poster="../images/temple-old/image.jpeg">
+                <source src="../images/festivals/video.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="video-card-footer">
+              <span><i class="fas fa-play-circle text-gold"></i> <span data-en="Darshan & Ritual Video" data-kn="ಕ್ಷೇತ್ರ ದರ್ಶನ ವೀಡಿಯೊ" data-hi="क्षेत्र दर्शन वीडियो">Darshan &amp; Ritual Video</span></span>
+              <span class="kannada" data-en="Sacred Darshan" data-kn="ಕ್ಷೇತ್ರ ದರ್ಶನ" data-hi="क्षेत्र दर्शन">Sacred Darshan</span>
+            </div>
+          </div>
+
+          <div class="video-showcase-card">
+            <div class="video-frame-16x9">
+              <video controls preload="metadata" poster="../images/jeernoddhara/sanctum-restoration.jpeg">
+                <source src="../images/jeernoddhara/VIDEO.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="video-card-footer">
+              <span><i class="fas fa-hammer text-gold"></i> <span data-en="Jeernoddhara Renovation Video" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ವೀಡಿಯೊ" data-hi="जीर्णोद्धार वीडियो">Jeernoddhara Renovation Video</span></span>
+              <span class="kannada" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="youtube-banner reveal">
+          <div class="youtube-banner-info">
+            <i class="fab fa-youtube"></i>
+            <div>
+              <h4 style="margin-bottom:2px;" data-en="Official YouTube Channel Updates" data-kn="ಅಧಿಕೃತ ಯೂಟ್ಯೂಬ್ ವಾಹಿನಿ ಮಾಹಿತಿ">Official YouTube Channel Updates</h4>
+              <p style="margin:0; font-size:0.9rem; color:var(--text-light);" data-en="YouTube embeds for annual Kola, Nema, and Pratishtha Mahotsava videos will be added here once published by the temple committee." data-kn="ವಾರ್ಷಿಕ ಕೋಲ, ನೇಮ ಮತ್ತು ಪ್ರತಿಷ್ಠಾ ಮಹೋತ್ಸವದ ಯೂಟ್ಯೂಬ್ ವೀಡಿಯೊಗಳನ್ನು ಆಡಳಿತ ಸಮಿತಿಯಿಂದ ಪ್ರಕಟಿಸಿದ ನಂತರ ಇಲ್ಲಿ ಜೋಡಿಸಲಾಗುವುದು.">YouTube embeds for annual Kola, Nema, and Pratishtha Mahotsava videos will be added here once published by the temple committee.</p>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> <span data-en="Share Video Links" data-kn="ವೀಡಿಯೊ ಹಂಚಿಕೊಳ್ಳಿ">Share Video Links</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="upload-invite reveal">
+        <i class="fas fa-camera"></i>
+        <h3 data-en="Share Your Old Photographs" data-kn="ನಿಮ್ಮ ಬಳಿಯಿರುವ ಹಳೆಯ ಚಿತ್ರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ">Share Your Old Photographs</h3>
+        <p data-en="Do you have old or recent photographs of Adi Malara Boodu, Kola ceremonies, or Malarabeedu village? We warmly invite you to share them for preservation in this heritage archive." data-kn="ಆದಿ ಮಲಾರ ಬೂಡು ದೈವಸ್ಥಾನ, ಹಳೆಯ ಕೋಲ ಆಚರಣೆಗಳು ಅಥವಾ ಮಲಾರಬೀಡು ಗ್ರಾಮದ ಅಪರೂಪದ ಛಾಯಾಚಿತ್ರಗಳು ನಿಮ್ಮ ಬಳಿ ಇದ್ದರೆ ದಯವಿಟ್ಟು ನಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.">
+          Do you have old or recent photographs of Adi Malara Boodu, the Daivasthana,
+          Kola ceremonies, or Malarabeedu village? We warmly invite you to share them
+          for preservation in this heritage archive.
+        </p>
+        <a href="contact.html" class="btn btn-primary">
+          <i class="fas fa-paper-plane"></i> <span data-en="Share Photographs" data-kn="ಚಿತ್ರಗಳನ್ನು ಕಳುಹಿಸಿ">Share Photographs</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+      <img src="" alt="Gallery" />
+      <p class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <button class="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+  <div class="mobile-bottom-bar">
+    <div class="mobile-bottom-actions">
+      <a href="../index.html" class="mobile-action-item"><i class="fas fa-home"></i><span data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</span></a>
+      <a href="pooja.html" class="mobile-action-item"><i class="fas fa-clock"></i><span data-en="Timings" data-kn="ಪೂಜೆ" data-hi="समय">Timings</span></a>
+      <a href="gallery.html" class="mobile-action-item"><i class="fas fa-images"></i><span data-en="Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Gallery</span></a>
+      <a href="contact.html" class="mobile-action-item"><i class="fas fa-map-marker-alt"></i><span data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</span></a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="brand-logo">
+              <div class="brand-emblem"><img src="../images/logo.png" alt="Adhi Malaraya Daivasthana Logo" /></div>
+              <div>
+                <span class="footer-brand-name">ADI MALARA BOODU</span>
+                <span class="footer-brand-sub" data-en="Adhi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adhi Malaraya Daivasthana</span>
+              </div>
+            </a>
+            <p data-en="The official website of Adhi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu." data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ, ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು, ತುಳುನಾಡು.">The official website of Adhi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu.</p>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Quick Links" data-kn="ತ್ವರಿತ ಕೊಂಡಿಗಳು" data-hi="त्वरित लिंक">Quick Links</h4>
+            <ul>
+              <li><a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a></li>
+              <li><a href="history.html" data-en="Our History" data-kn="ಇತಿಹಾಸ" data-hi="हमारा इतिहास">Our History</a></li>
+              <li><a href="gallery.html" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a></li>
+              <li><a href="pooja.html" data-en="Pooja Timings" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा का समय">Pooja Timings</a></li>
+              <li><a href="jeernodhara.html" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Categories" data-kn="ವಿಭಾಗಗಳು">Categories</h4>
+            <ul>
+              <li><a href="gallery.html" data-en="Old Temple" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ">Old Temple</a></li>
+              <li><a href="jeernodhara.html" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</a></li>
+              <li><a href="occasions.html" data-en="Festivals & Kola" data-kn="ಉತ್ಸವ ಮತ್ತು ಕೋಲ">Festivals &amp; Kola</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</h4>
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Adi Malara Boodu, Malarabeedu,<br/>Salethoor, Tulunadu, Karnataka</span></div>
+            <div class="footer-contact-item"><i class="fas fa-clock"></i><span data-en="Open Only Tuesdays (Pooja at 12:00 PM)" data-kn="ಮಂಗಳವಾರ ಮಾತ್ರ ತೆರೆದಿರುತ್ತದೆ (ಮಧ್ಯಾಹ್ನ 12:00 ಪೂಜೆ)" data-hi="केवल मंगलवार खुला (दोपहर 12:00 बजे पूजा)">Open Only Tuesdays (Pooja at 12:00 PM)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p>© <span class="footer-year"></span> Adhi Malaraya Daivasthana, Malarabeedu. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="contact.html" data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</a></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=7"></script>
+</body>
+</html>

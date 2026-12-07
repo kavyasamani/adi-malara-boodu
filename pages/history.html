@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="History and heritage of Adi Malara Boodu – Adhi Malaraya Daivasthana. Discover the origin, significance, traditions, and cultural legacy of this sacred Daivasthana in Malarabeedu, Tulunadu, Karnataka." />
+  <title>Our History | Adi Malara Boodu – Adhi Malaraya Daivasthana</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=6" />
+  <style>
+    .history-section {
+      padding: var(--section-pad) 0;
+      background: var(--cream);
+    }
+
+    .history-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .history-article {
+      max-width: 780px;
+    }
+
+    .history-lead {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--text-dark);
+      border-left: 4px solid var(--gold-primary);
+      padding: 1rem 1.35rem;
+      margin: 1.75rem 0;
+      background: rgba(201, 158, 44, 0.08);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      line-height: 1.8;
+    }
+
+    .history-body p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text-medium);
+      margin-bottom: 1.15rem;
+    }
+
+    .history-body h3 {
+      font-family: var(--font-heading);
+      color: var(--maroon-deep);
+      font-size: 1.28rem;
+      margin: 2.25rem 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .history-body h3::before {
+      content: '✦';
+      color: var(--gold-primary);
+      font-size: 0.9rem;
+    }
+
+    .history-image-block {
+      margin: 2rem 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-md);
+      background: radial-gradient(circle at center, #30060b 0%, #140204 100%);
+    }
+
+    .history-image-block img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .history-image-block.contain img {
+      object-fit: contain;
+      padding: 1.25rem;
+    }
+
+    .image-caption {
+      background: var(--maroon-deep);
+      padding: 11px 18px;
+      font-family: var(--font-kannada);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--gold-pale);
+      text-align: center;
+    }
+
+    .history-highlight-box {
+      background: linear-gradient(135deg, var(--maroon-deep), var(--brown-deep));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin: 2rem 0;
+      color: var(--cream);
+    }
+
+    .history-highlight-box h4 {
+      color: var(--gold-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .history-highlight-box p {
+      font-size: 0.98rem;
+      color: rgba(252, 249, 242, 0.9);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .traditions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+
+    .tradition-card {
+      background: var(--white);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .tradition-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold-primary);
+    }
+
+    .tradition-card .icon {
+      font-size: 1.85rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .tradition-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .tradition-card .kannada-tag {
+      font-family: var(--font-kannada);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-deep);
+      display: block;
+      margin-bottom: 0.65rem;
+    }
+
+    .tradition-card p {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: linear-gradient(135deg, var(--maroon-primary), var(--maroon-deep));
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      border: 1px solid var(--border-gold);
+    }
+
+    .fact-item {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-right: 1px solid rgba(201, 158, 44, 0.25);
+    }
+
+    .fact-item:last-child { border-right: none; }
+
+    .fact-number {
+      font-size: 1.9rem;
+      display: block;
+      margin-bottom: 0.45rem;
+    }
+
+    .fact-label {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-pale);
+      line-height: 1.4;
+    }
+
+    .history-toc {
+      position: sticky;
+      top: 112px;
+      background: var(--white);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .history-toc h4 {
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--gold-primary);
+    }
+
+    .toc-list { display: flex; flex-direction: column; gap: 0.35rem; }
+
+    .toc-list a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-medium);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition);
+      border-left: 2px solid transparent;
+    }
+
+    .toc-list a::before {
+      content: '›';
+      color: var(--gold-primary);
+      font-size: 1.05rem;
+    }
+
+    .toc-list a:hover {
+      color: var(--maroon-primary);
+      border-left-color: var(--gold-primary);
+      background: rgba(201, 158, 44, 0.08);
+      padding-left: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .history-layout { grid-template-columns: 1fr; }
+      .history-toc { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .traditions-grid,
+      .fact-strip { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 440px) {
+      .traditions-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-overlay"></div>
+
+  <nav class="navbar">
+    <div class="navbar-top">
+      <span class="kannada" data-en="॥ Sri Adi Malara Boodu – Adhi Malaraya Daivasthana ॥" data-kn="॥ ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ ॥" data-hi="॥ श्री आदि मलार बूड़ू – आदि मलराय दैवस्थान ॥">॥ Sri Adi Malara Boodu – Adhi Malaraya Daivasthana ॥</span>
+    </div>
+    <div class="navbar-main">
+      <div class="navbar-inner">
+        <a href="../index.html" class="navbar-brand">
+          <div class="brand-emblem"><img src="../images/logo.png" alt="Adhi Malaraya Daivasthana Logo" /></div>
+          <div class="brand-text">
+            <span class="brand-name">ADI MALARA BOODU</span>
+            <span class="brand-sub" data-en="Adhi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adhi Malaraya Daivasthana</span>
+          </div>
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="../index.html" class="nav-link" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="history.html" class="nav-link active"><span data-en="Our Heritage" data-kn="ಇತಿಹಾಸ" data-hi="हमारी विरासत">Our Heritage</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="history.html" class="dropdown-item" data-en="History" data-kn="ಕ್ಷೇತ್ರದ ಇತಿಹಾಸ" data-hi="इतिहास">History</a></li>
+              <li><a href="history.html#daiva" class="dropdown-item" data-en="Adhi Malaraya Daiva" data-kn="ಆದಿ ಮಲರಾಯ ದೈವ" data-hi="आदि मलराय दैव">Adhi Malaraya Daiva</a></li>
+              <li><a href="history.html#traditions" class="dropdown-item" data-en="Traditions & Culture" data-kn="ಪರಂಪರೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ" data-hi="परंपरा और संस्कृति">Traditions &amp; Culture</a></li>
+              <li><a href="history.html#location" class="dropdown-item" data-en="Malarabeedu Village" data-kn="ಮಲಾರಬೀಡು ಗ್ರಾಮ" data-hi="मलारबीडु ग्राम">Malarabeedu Village</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="pooja.html" class="nav-link"><span data-en="Worship" data-kn="ಆರಾಧನೆ" data-hi="पूजा और सेवा">Worship</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="pooja.html" class="dropdown-item" data-en="Pooja Timings" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा का समय">Pooja Timings</a></li>
+              <li><a href="occasions.html" class="dropdown-item" data-en="Annual Occasions" data-kn="ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು" data-hi="वार्षिक उत्सव">Annual Occasions</a></li>
+              <li><a href="pooja.html#services" class="dropdown-item" data-en="Seva & Services" data-kn="ಸೇವೆಗಳು" data-hi="सेवाएँ">Seva &amp; Services</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="jeernodhara.html" class="nav-link" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link" data-en="Contact" data-kn="ಸಂಪರ್ಕಿಸಿ" data-hi="संपर्क">Contact</a></li>
+        </ul>
+        <div class="nav-right-controls">
+          <div class="lang-switcher">
+            <button type="button" class="lang-switch-btn" data-lang-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Select Language">
+              <i class="fas fa-globe"></i>
+              <span data-en="Languages" data-kn="ಭಾಷೆ" data-hi="भाषाएँ">Languages</span>:
+              <strong class="lang-label">English</strong>
+              <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i>
+            </button>
+            <div class="lang-dropdown" role="menu">
+              <button type="button" class="lang-option active" data-set-lang="en" role="menuitem"><span>English</span><i class="fas fa-check lang-check"></i></button>
+              <button type="button" class="lang-option" data-set-lang="kn" role="menuitem"><span data-en="Kannada" data-kn="ಕನ್ನಡ" data-hi="कन्नड़">Kannada</span><i class="fas fa-check lang-check"></i></button>
+              <button type="button" class="lang-option" data-set-lang="hi" role="menuitem"><span data-en="Hindi" data-kn="ಹಿಂದಿ" data-hi="हिन्दी">Hindi</span><i class="fas fa-check lang-check"></i></button>
+            </div>
+          </div>
+          <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="page-header-ornament kannada" data-en="History & Heritage" data-kn="ಇತಿಹಾಸ ಮತ್ತು ಪರಂಪರೆ" data-hi="इतिहास एवं परंपरा">History &amp; Heritage</span>
+    <h1 data-en="Our History & Heritage" data-kn="ಇತಿಹಾಸ ಮತ್ತು ಪರಂಪರೆ" data-hi="हमारा इतिहास एवं विरासत">Our History &amp; Heritage</h1>
+    <p data-en="The sacred story of Adi Malara Boodu — Adhi Malaraya Daivasthana — passed down through generations in the heart of Tulunadu." data-kn="ತುಳುನಾಡಿನ ಹೃದಯ ಭಾಗದಲ್ಲಿ ತಲೆತಲಾಂತರಗಳಿಂದ ಹರಿದು ಬಂದಿರುವ ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನದ ಪವಿತ್ರ ಇತಿಹಾಸ." data-hi="तुलुनाडु के हृदय में पीढ़ियों से चली आ रही श्री आदि मलार बूड़ू – आदि मलराय दैवस्थान की पावन गाथा।">The sacred story of Adi Malara Boodu — Adhi Malaraya Daivasthana — passed down through generations in the heart of Tulunadu.</p>
+    <div class="breadcrumb">
+      <a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a>
+      <span>›</span>
+      <span data-en="Our History" data-kn="ಇತಿಹಾಸ" data-hi="हमारा इतिहास">Our History</span>
+    </div>
+  </div>
+
+  <section class="history-section" id="origin">
+    <div class="container">
+      <div class="history-layout">
+        <div class="history-article">
+          <div class="fact-strip reveal">
+            <div class="fact-item">
+              <span class="fact-number">🛕</span>
+              <span class="fact-label" data-en="Sacred Daivasthana of Tulunadu" data-kn="ತುಳುನಾಡಿನ ಪವಿತ್ರ ದೈವಸ್ಥಾನ">Sacred Daivasthana<br/>of Tulunadu</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-number">🌺</span>
+              <span class="fact-label" data-en="Adhi Malaraya Daiva Tradition" data-kn="ಆದಿ ಮಲರಾಯ ದೈವ ಪರಂಪರೆ">Adhi Malaraya<br/>Daiva Tradition</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-number">🥁</span>
+              <span class="fact-label" data-en="Kola & Nema Ceremonies" data-kn="ಕೋಲ ಮತ್ತು ನೇಮ ಉತ್ಸವ">Kola &amp; Nema<br/>Ceremonies</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-number">🏔️</span>
+              <span class="fact-label" data-en="Malarabeedu Salethoor Village" data-kn="ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು ಗ್ರಾಮ">Malarabeedu<br/>Salethoor Village</span>
+            </div>
+          </div>
+
+          <div class="section-title text-left" style="text-align:left; margin-bottom:1.5rem;">
+            <span class="title-top kannada" data-en="Origin & History" data-kn="ಮೂಲ ಮತ್ತು ಇತಿಹಾಸ" data-hi="उत्पत्ति एवं इतिहास">Origin &amp; History</span>
+            <h2 style="display:inline-block;" data-en="Origin of the Daivasthana" data-kn="ದೈವಸ್ಥಾನದ ಮೂಲ ಮತ್ತು ಐತಿಹ್ಯ">Origin of the Daivasthana</h2>
+          </div>
+
+          <div class="history-lead reveal" data-en="Adi Malara Boodu — Adhi Malaraya Daivasthana — stands as one of the revered sacred sites in the Tulunadu region of coastal Karnataka, a place where the ancient Daiva tradition of the Tulu people has been honoured through generations of devoted worship and living ritual." data-kn="ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನವು ಕರಾವಳಿ ಕರ್ನಾಟಕದ ತುಳುನಾಡಿನಲ್ಲಿ ಅತ್ಯಂತ ಪವಿತ್ರವಾದ ಆರಾಧನಾ ಕೇಂದ್ರವಾಗಿದ್ದು, ತಲೆತಲಾಂತರಗಳಿಂದ ಭಕ್ತರು ಪ್ರಾಚೀನ ದೈವಾರಾಧನೆಯನ್ನು ಶ್ರದ್ಧಾಭಕ್ತಿಯಿಂದ ಆಚರಿಸಿಕೊಂಡು ಬರುತ್ತಿದ್ದಾರೆ.">
+            Adi Malara Boodu — Adhi Malaraya Daivasthana — stands as one of the revered sacred sites in the Tulunadu region of coastal Karnataka, a place where the ancient Daiva (spirit deity) tradition of the Tulu people has been honoured through generations of devoted worship and living ritual.
+          </div>
+
+          <div class="history-body reveal">
+            <p data-en="The Daivasthana is located in Malarabeedu, a village in Salethoor, in the culturally rich heartland of Tulunadu — the traditional homeland of the Tulu-speaking people of coastal Karnataka and Kerala. This sacred place is believed to have ancient origins, rooted in the deep spiritual traditions that have shaped Tulu culture for centuries." data-kn="ಈ ಪವಿತ್ರ ದೈವಸ್ಥಾನವು ಸಾಲೆತ್ತೂರು ಗ್ರಾಮದ ಮಲಾರಬೀಡಿನಲ್ಲಿ ನೆಲೆಗೊಂಡಿದೆ. ತುಳುನಾಡಿನ ಶ್ರೀಮಂತ ಸಾಂಸ್ಕೃತಿಕ ನೆಲೆವೀಡಿನಲ್ಲಿ ಈ ಕ್ಷೇತ್ರವು ಶತಮಾನಗಳಿಂದ ಆಧ್ಯಾತ್ಮಿಕ ಮತ್ತು ಸಾಮಾಜಿಕ ಶಕ್ತಿಯ ಕೇಂದ್ರವಾಗಿ ಪೂಜಿಸಲ್ಪಡುತ್ತಿದೆ.">
+              The Daivasthana is located in Malarabeedu, a village in Salethoor, in the culturally rich heartland of Tulunadu — the traditional homeland of the Tulu-speaking people of coastal Karnataka and Kerala. This sacred place is believed to have ancient origins, rooted in the deep spiritual traditions that have shaped Tulu culture for centuries.
+            </p>
+            <p data-en="Adhi Malaraya is worshipped here as the presiding Daiva — a term in the Tulu tradition referring to sacred spirit deities who are believed to be protectors of the land, the community, the fields, and the family. The Daiva tradition is unique to Tulunadu, and represents a living spiritual heritage." data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯನು ಇಲ್ಲಿ ಪ್ರಧಾನ ದೈವವಾಗಿ ಆರಾಧಿಸಲ್ಪಡುತ್ತಾನೆ. ತುಳು ಸಂಪ್ರದಾಯದಲ್ಲಿ ದೈವಗಳು ಭೂಮಿ, ಕುಟುಂಬ, ಕೃಷಿ ಮತ್ತು ಗ್ರಾಮದ ರಕ್ಷಕರಾಗಿ ಪೂಜಿಸಲ್ಪಡುತ್ತಾರೆ.">
+              Adhi Malaraya is worshipped here as the presiding Daiva — a term in the Tulu tradition referring to a class of sacred spirit deities who are believed to be protectors of the land, the community, the fields, and the family. The Daiva tradition is unique to Tulunadu, and represents a living spiritual heritage distinct from mainstream Hindu temple traditions, though harmoniously coexisting with it.
+            </p>
+            <p data-en="The name Adi Malara Boodu itself holds significance — Adi refers to the ancient and primordial nature of the Daiva, Malara connects to flowers and beauty, and Boodu is a Tulu term indicating a sacred grove or consecrated abode." data-kn="ಆದಿ ಮಲಾರ ಬೂಡು ಎಂಬ ಹೆಸರಿಗೆ ವಿಶೇಷ ಅರ್ಥವಿದೆ — 'ಆದಿ' ಎಂದರೆ ಪ್ರಾಚೀನ ಮೂಲ ಶಕ್ತಿ, 'ಮಲಾರ' ಎಂದರೆ ಹೂವು ಮತ್ತು ಸೌಂದರ್ಯ, ಹಾಗೂ 'ಬೂಡು' ಎಂದರೆ ದೈವ ನೆಲೆಸಿರುವ ಪವಿತ್ರ ಸ್ಥಳ ಅಥವಾ ಮನೆ ಎಂಬುದನ್ನು ಸೂಚಿಸುತ್ತದೆ.">
+              The name "Adi Malara Boodu" itself holds significance — <em>Adi</em> refers to the ancient and primordial nature of the Daiva, <em>Malara</em> connects to flowers and beauty, and <em>Boodu</em> is a Tulu term indicating a sacred grove or consecrated abode. Together, it evokes a primordial sacred grove where the Daiva resides.
+            </p>
+          </div>
+
+          <div class="history-image-block contain reveal">
+            <img src="../images/temple-old/logo.png" alt="Sri Adhi Malaraya Daiva Mukhavarna / Bimba" />
+            <div class="image-caption kannada" data-en="Sri Adhi Malaraya Daiva — Sacred Bimba / Mukhavarna, Adi Malara Boodu, Malarabeedu" data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವ — ಪವಿತ್ರ ಬಿಂಬ / ಮುಖವರ್ಣ, ಆದಿ ಮಲಾರ ಬೂಡು, ಮಲಾರಬೀಡು" data-hi="श्री आदि मलराय दैव — पवित्र बिंब / मुखवर्ण, आदि मलार बूड़ू, मलारबीडु">Sri Adhi Malaraya Daiva — Sacred Bimba / Mukhavarna, Adi Malara Boodu, Malarabeedu</div>
+          </div>
+
+          <div class="history-body reveal">
+            <h3 id="daiva" data-en="Significance of Adhi Malaraya Daiva" data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವದ ಮಹತ್ವ">Significance of Adhi Malaraya Daiva</h3>
+            <p data-en="Adhi Malaraya is among the powerful Daivas of the Tulu tradition, believed to possess divine protective energy that safeguards the community and its members. Adhi Malaraya is revered as an ancestral protector — one whose blessings bring health, agricultural prosperity, family welfare, and community harmony." data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವವು ಭಕ್ತರ ಕುಟುಂಬ, ಕೃಷಿ ಮತ್ತು ಗ್ರಾಮವನ್ನು ಸದಾ ರಕ್ಷಿಸುವ ಶಕ್ತಿ ದೈವವಾಗಿದೆ. ದೈವದ ಅನುಗ್ರಹದಿಂದ ಆರೋಗ್ಯ, ಸಮೃದ್ಧಿ ಮತ್ತು ಗ್ರಾಮದಲ್ಲಿ ಶಾಂತಿ ನೆಮ್ಮದಿ ನೆಲೆಸುತ್ತದೆ.">
+              Adhi Malaraya is among the powerful Daivas of the Tulu tradition, believed to possess divine protective energy that safeguards the community and its members. As with many Daivas in Tulunadu, Adhi Malaraya is thought to be an ancestral protector — one whose blessings bring health, agricultural prosperity, family welfare, and community harmony.
+            </p>
+
+            <div class="history-highlight-box">
+              <h4 data-en="🌺 About the Daiva Tradition in Tulunadu" data-kn="🌺 ತುಳುನಾಡಿನ ದೈವಾರಾಧನೆ ಪರಂಪರೆ">🌺 About the Daiva Tradition in Tulunadu</h4>
+              <p data-en="The Daiva tradition (also known as Bhuta Kola or Daiva Nrutya) is a unique living heritage of Tulunadu — a spiritual and ritual system where community members experience the presence of the Daiva through elaborate ceremonies. These Daivas are revered as protectors and are central to the social, spiritual, and cultural life of the Tulu community." data-kn="ತುಳುನಾಡಿನ ದೈವಾರಾಧನೆ (ಭೂತ ಕೋಲ / ದೈವ ನರ್ತನ) ವಿಶ್ವದಲ್ಲೇ ವಿಶಿಷ್ಟವಾದ ಜೀವಂತ ಸಂಸ್ಕೃತಿಯಾಗಿದೆ. ಸಾಂಪ್ರದಾಯಿಕ ವಿಧಿವಿಧಾನಗಳು, ಪಾಡ್ದನ ಮತ್ತು ವಾದ್ಯಗಳೊಂದಿಗೆ ನಡೆಯುವ ಕೋಲದಲ್ಲಿ ಭಕ್ತರು ದೈವದ ಅಭಯ ಮತ್ತು ಆಶೀರ್ವಾದವನ್ನು ಪಡೆಯುತ್ತಾರೆ.">
+                The Daiva tradition (also known as Bhuta Kola or Daiva Nrutya) is a unique living heritage of Tulunadu — a sophisticated spiritual and ritual system where community members become channels for the Daiva through elaborate ceremonies. These Daivas are revered as protectors and are central to the social, spiritual, and cultural life of the Tulu community.
+              </p>
+            </div>
+
+            <h3 id="kola" data-en="The Kola and Nema Ritual Tradition" data-kn="ಕೋಲ ಮತ್ತು ನೇಮ ಆಚರಣೆ">The Kola and Nema Ritual Tradition</h3>
+            <p>
+              The most significant religious events at Adi Malara Boodu are the Kola and Nema ceremonies — elaborate traditional ritual performances where the Daiva is invoked and the sacred presence is manifested.
+            </p>
+            <p>
+              During Kola, a specially trained Patri (ritual performer) adorns the traditional costume and accessories of Adhi Malaraya — including the distinctive headgear, face painting, ornaments, and sacred implements — and performs the ritual invocation through rhythmic dance and chants to the accompaniment of traditional Tulu percussion instruments such as the Tembr (chende drum) and Kolkiri.
+            </p>
+            <p>
+              The ceremony is attended by the entire community and involves the recitation of Paddanas (traditional Tulu oral poems), the offering of Naivedya (sacred food offerings), the burning of torches, and the ritual consultation where devotees may seek blessings and guidance from the invoked Daiva.
+            </p>
+          </div>
+
+          <div class="history-image-block reveal">
+            <img src="../images/festivals/family.jpeg" alt="Family members and devotees visiting the Daivasthana" />
+            <div class="image-caption kannada" data-en="Worship and Devotee Gathering at Sri Kshetra Adi Malara Boodu" data-kn="ಶ್ರೀ ಕ್ಷೇತ್ರ ಆದಿ ಮಲಾರ ಬೂಡಿನಲ್ಲಿ ಆರಾಧನೆ ಮತ್ತು ಭಕ್ತರ ಸಮಾಗಮ" data-hi="श्री क्षेत्र आदि मलार बूड़ू में आराधना एवं भक्तों का समागम">Worship and Devotee Gathering at Sri Kshetra Adi Malara Boodu</div>
+          </div>
+
+          <div class="history-body reveal" id="traditions">
+            <h3 data-en="Traditions & Cultural Heritage" data-kn="ಪರಂಪರೆ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ಆಚರಣೆಗಳು">Traditions &amp; Cultural Heritage</h3>
+            <p>The Daivasthana is not just a place of worship — it is the living cultural heart of the Malarabeedu community:</p>
+          </div>
+
+          <div class="traditions-grid reveal">
+            <div class="tradition-card">
+              <span class="icon">📿</span>
+              <h4>Paddana Recitation</h4>
+              <span class="kannada-tag" data-en="Tulu Oral Literature" data-kn="ಪಾಡ್ದನ – ತುಳು ಮೌಖಿಕ ಸಾಹಿತ್ಯ" data-hi="पाड्डना – तुलु मौखिक साहित्य">Tulu Oral Literature</span>
+              <p>Sacred Paddanas — ancient Tulu oral poems narrating the legends of Adhi Malaraya — are recited during ceremonies.</p>
+            </div>
+            <div class="tradition-card">
+              <span class="icon">🌿</span>
+              <h4>Naivedya Offerings</h4>
+              <span class="kannada-tag" data-en="Sacred Offerings" data-kn="ನೈವೇದ್ಯ – ಪವಿತ್ರ ಅರ್ಪಣೆ" data-hi="नैवेद्य – पवित्र अर्पण">Sacred Offerings</span>
+              <p>Traditional food offerings prepared according to ancient ritual recipes are offered to the Daiva during ceremonies.</p>
+            </div>
+            <div class="tradition-card">
+              <span class="icon">🎭</span>
+              <h4>Traditional Costumes</h4>
+              <span class="kannada-tag" data-en="Sacred Ornamentation" data-kn="ಅಲಂಕಾರ – ಪವಿತ್ರ ವೇಷಭೂಷಣ" data-hi="अलंकार – पारंपरिक वेशभूषा">Sacred Ornamentation</span>
+              <p>The ritual costumes of Adhi Malaraya — ornate headgear, face painting, and sacred ornaments — are crafted with traditional expertise.</p>
+            </div>
+            <div class="tradition-card">
+              <span class="icon">🪘</span>
+              <h4>Tulu Music &amp; Drums</h4>
+              <span class="kannada-tag" data-en="Sacred Percussion" data-kn="ತಾಳ ಮದ್ದಳೆ – ಪವಿತ್ರ ವಾದ್ಯ" data-hi="ताल वाद्य – पवित्र संगीत">Sacred Percussion</span>
+              <p>The ceremony is accompanied by traditional Tulu percussion instruments — the rhythmic beats of Tembr drums.</p>
+            </div>
+            <div class="tradition-card">
+              <span class="icon">🔥</span>
+              <h4>Sacred Fire &amp; Torches</h4>
+              <span class="kannada-tag" data-en="Divine Light" data-kn="ದೀಪ – ದಿವ್ಯ ಜ್ಯೋತಿ" data-hi="दीप – दिव्य ज्योति">Divine Light</span>
+              <p>Sacred torches (agni) are lit during Kola, symbolising the divine presence and purifying energy of the Daiva.</p>
+            </div>
+            <div class="tradition-card">
+              <span class="icon">🌾</span>
+              <h4>Agricultural Blessings</h4>
+              <span class="kannada-tag" data-en="Harvest Blessings" data-kn="ಕ್ಷೇತ್ರ ಆಶೀರ್ವಾದ – ಬೆಳೆ ಆಶೀರ್ವಾದ" data-hi="क्षेत्र आशीर्वाद – फसल समृद्धि">Harvest Blessings</span>
+              <p>Communities seek blessings of Adhi Malaraya for good harvests, cattle welfare, and agricultural prosperity.</p>
+            </div>
+          </div>
+
+          <div class="history-body reveal" id="location">
+            <h3 id="tulunadu" data-en="Malarabeedu Village & Tulunadu" data-kn="ಮಲಾರಬೀಡು ಗ್ರಾಮ ಮತ್ತು ತುಳುನಾಡು">Malarabeedu Village &amp; Tulunadu</h3>
+            <p>
+              Malarabeedu is a village in Salethoor, nestled in the landscape of Tulunadu — the cultural region encompassing the coastal districts of Karnataka (Dakshina Kannada and Udupi) and the Kasaragod district of Kerala.
+            </p>
+            <p>
+              The community of Malarabeedu and surrounding villages shares ancestral ties to the Daivasthana, with families considering themselves under the protection of Adhi Malaraya through hereditary connection (Budakattu or ancestral claim).
+            </p>
+          </div>
+
+          <div class="history-highlight-box reveal">
+            <h4 data-en="📢 Note to Community Members" data-kn="📢 ಭಕ್ತರಿಗೆ ಮತ್ತು ಗ್ರಾಮಸ್ಥರಿಗೆ ಸೂಚನೆ">📢 Note to Community Members</h4>
+            <p data-en="This historical account has been compiled based on oral traditions and community knowledge. If you have additional historical records or old photographs of Adi Malara Boodu, please contact us to enrich this documentation." data-kn="ಈ ಐತಿಹಾಸಿಕ ಮಾಹಿತಿಯನ್ನು ಮೌಖಿಕ ಪರಂಪರೆ ಮತ್ತು ಗ್ರಾಮಸ್ಥರ ಜ್ಞಾನದ ಆಧಾರದ ಮೇಲೆ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಬಳಿ ಇನ್ನೂ ಹೆಚ್ಚಿನ ದಾಖಲೆಗಳು ಅಥವಾ ಹಳೆಯ ಛಾಯಾಚಿತ್ರಗಳು ಇದ್ದರೆ ದಯವಿಟ್ಟು ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ.">
+              This historical account has been compiled based on oral traditions and community knowledge.
+              If you have additional historical information, old photographs, or records related to
+              Adi Malara Boodu — Adhi Malaraya Daivasthana, we warmly invite you to
+              <a href="contact.html" style="color:var(--gold-light); text-decoration:underline;">contact us</a>
+              to help enrich and verify this documentation for future generations.
+            </p>
+          </div>
+
+          <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+            <a href="gallery.html" class="btn btn-primary"><i class="fas fa-images"></i> <span data-en="Photo Gallery" data-kn="ಛಾಯಾಚಿತ್ರ ಗ್ಯಾಲರಿ">Photo Gallery</span></a>
+            <a href="jeernodhara.html" class="btn btn-outline"><i class="fas fa-hard-hat"></i> <span data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</span></a>
+          </div>
+        </div>
+
+        <aside class="history-toc">
+          <h4 data-en="Contents" data-kn="ವಿಷಯ ಸೂಚಿ">Contents</h4>
+          <nav class="toc-list">
+            <a href="#origin" data-en="Origin of the Daivasthana" data-kn="ದೈವಸ್ಥಾನದ ಮೂಲ">Origin of the Daivasthana</a>
+            <a href="#daiva" data-en="Adhi Malaraya Daiva" data-kn="ಆದಿ ಮಲರಾಯ ದೈವ" data-hi="आदि मलराय दैव">Adhi Malaraya Daiva</a>
+            <a href="#kola" data-en="Kola & Nema Tradition" data-kn="ಕೋಲ ಮತ್ತು ನೇಮ">Kola &amp; Nema Tradition</a>
+            <a href="#traditions" data-en="Traditions & Culture" data-kn="ಪರಂಪರೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ" data-hi="परंपरा और संस्कृति">Traditions &amp; Culture</a>
+            <a href="#location" data-en="Malarabeedu & Tulunadu" data-kn="ಮಲಾರಬೀಡು ಮತ್ತು ತುಳುನಾಡು">Malarabeedu &amp; Tulunadu</a>
+          </nav>
+
+          <div style="margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border-gold);">
+            <h4 data-en="Quick Links" data-kn="ತ್ವರಿತ ಕೊಂಡಿಗಳು" data-hi="त्वरित लिंक">Quick Links</h4>
+            <nav class="toc-list">
+              <a href="gallery.html" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a>
+              <a href="pooja.html" data-en="Pooja Timings" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा का समय">Pooja Timings</a>
+              <a href="occasions.html" data-en="Annual Occasions" data-kn="ವಾರ್ಷಿಕ ಉತ್ಸವ" data-hi="वार्षिक उत्सव">Annual Occasions</a>
+              <a href="jeernodhara.html" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</a>
+              <a href="contact.html" data-en="Contact Us" data-kn="ಸಂಪರ್ಕಿಸಿ" data-hi="संपर्क करें">Contact Us</a>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <button class="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+  <div class="mobile-bottom-bar">
+    <div class="mobile-bottom-actions">
+      <a href="../index.html" class="mobile-action-item"><i class="fas fa-home"></i><span data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</span></a>
+      <a href="pooja.html" class="mobile-action-item"><i class="fas fa-clock"></i><span data-en="Timings" data-kn="ಪೂಜೆ" data-hi="समय">Timings</span></a>
+      <a href="gallery.html" class="mobile-action-item"><i class="fas fa-images"></i><span data-en="Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Gallery</span></a>
+      <a href="contact.html" class="mobile-action-item"><i class="fas fa-map-marker-alt"></i><span data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</span></a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="brand-logo">
+              <div class="brand-emblem"><img src="../images/logo.png" alt="Adhi Malaraya Daivasthana Logo" /></div>
+              <div>
+                <span class="footer-brand-name">ADI MALARA BOODU</span>
+                <span class="footer-brand-sub" data-en="Adhi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adhi Malaraya Daivasthana</span>
+              </div>
+            </a>
+            <p>The official website of Adhi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu — preserving sacred heritage for future generations.</p>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Quick Links" data-kn="ತ್ವರಿತ ಕೊಂಡಿಗಳು" data-hi="त्वरित लिंक">Quick Links</h4>
+            <ul>
+              <li><a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a></li>
+              <li><a href="history.html" data-en="Our History" data-kn="ಇತಿಹಾಸ" data-hi="हमारा इतिहास">Our History</a></li>
+              <li><a href="gallery.html" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a></li>
+              <li><a href="pooja.html" data-en="Pooja Timings" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा का समय">Pooja Timings</a></li>
+              <li><a href="occasions.html" data-en="Annual Occasions" data-kn="ವಾರ್ಷಿಕ ಉತ್ಸವ" data-hi="वार्षिक उत्सव">Annual Occasions</a></li>
+              <li><a href="jeernodhara.html" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Heritage" data-kn="ಪರಂಪರೆ" data-hi="विरासत">Heritage</h4>
+            <ul>
+              <li><a href="history.html#daiva">Adhi Malaraya Daiva</a></li>
+              <li><a href="history.html#traditions">Tulu Traditions</a></li>
+              <li><a href="history.html#kola">Kola &amp; Nema</a></li>
+              <li><a href="history.html#location">Malarabeedu Village</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Contact Info" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact Info</h4>
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Adi Malara Boodu, Malarabeedu,<br/>Salethoor, Tulunadu, Karnataka</span></div>
+            <div class="footer-contact-item"><i class="fas fa-clock"></i><span data-en="Open Only Tuesdays (Pooja at 12:00 PM)" data-kn="ಮಂಗಳವಾರ ಮಾತ್ರ ತೆರೆದಿರುತ್ತದೆ (ಮಧ್ಯಾಹ್ನ 12:00 ಪೂಜೆ)" data-hi="केवल मंगलवार खुला (दोपहर 12:00 बजे पूजा)">Open Only Tuesdays (Pooja at 12:00 PM)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p>© <span class="footer-year"></span> Adhi Malaraya Daivasthana, Malarabeedu. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="contact.html" data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</a></div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=7"></script>
+</body>
+</html>

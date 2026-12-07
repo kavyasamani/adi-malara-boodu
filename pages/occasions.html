@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Annual occasions, festivals, Kola, Nema and religious events at Adi Malara Boodu – Adhi Malaraya Daivasthana, Malarabeedu, Tulunadu, Karnataka." />
+  <title>Annual Occasions | Adi Malara Boodu – Adhi Malaraya Daivasthana</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=6" />
+  <style>
+    .occasion-full-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2rem;
+      border: 1px solid var(--border-gold);
+      display: grid;
+      grid-template-columns: 270px 1fr;
+    }
+
+    .occasion-image-side {
+      background: linear-gradient(135deg, var(--maroon-deep), var(--brown-deep));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-right: 3px solid var(--gold-primary);
+    }
+
+    .occasion-icon-big { font-size: 3rem; margin-bottom: 0.75rem; }
+
+    .occasion-image-side h3 {
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .occasion-image-side .kannada {
+      font-size: 0.85rem;
+      color: var(--sandalwood);
+      display: block;
+      margin-bottom: 0.9rem;
+    }
+
+    .occasion-date-badge {
+      background: rgba(201, 158, 44, 0.2);
+      border: 1px solid rgba(201, 158, 44, 0.45);
+      color: var(--gold-pale);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .occasion-body-side { padding: 2rem; }
+    .occasion-body-side h4 { font-size: 1.18rem; margin-bottom: 0.85rem; }
+    .occasion-body-side p { font-size: 0.98rem; color: var(--text-medium); line-height: 1.75; }
+
+    .occasion-details {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(201, 158, 44, 0.2);
+    }
+
+    .occasion-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .occasion-detail-item i {
+      color: var(--gold-deep);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+
+    .occasion-detail-item span {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      text-transform: uppercase;
+    }
+
+    .occasion-detail-item p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin: 0;
+    }
+
+    .upcoming-banner {
+      background: linear-gradient(135deg, #E3BC4B, var(--gold-primary));
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      box-shadow: var(--shadow-gold);
+      flex-wrap: wrap;
+    }
+
+    .upcoming-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 720px;
+    }
+
+    .upcoming-banner .banner-icon { font-size: 2.5rem; flex-shrink: 0; }
+    .upcoming-banner h3 { color: var(--brown-deep); margin-bottom: 0.35rem; }
+    .upcoming-banner p { color: var(--brown-deep); font-size: 0.95rem; margin: 0; }
+
+    @media (max-width: 768px) {
+      .occasion-full-card { grid-template-columns: 1fr; }
+      .occasion-image-side { border-right: none; border-bottom: 3px solid var(--gold-primary); }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-overlay"></div>
+
+  <nav class="navbar">
+    <div class="navbar-top">
+      <span class="kannada" data-en="॥ Sri Adi Malara Boodu – Adhi Malaraya Daivasthana ॥" data-kn="॥ ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ ॥" data-hi="॥ श्री आदि मलार बूड़ू – आदि मलराय दैवस्थान ॥">॥ Sri Adi Malara Boodu – Adhi Malaraya Daivasthana ॥</span>
+    </div>
+    <div class="navbar-main">
+      <div class="navbar-inner">
+        <a href="../index.html" class="navbar-brand">
+          <div class="brand-emblem"><img src="../images/logo.png" alt="Adhi Malaraya Daivasthana Logo" /></div>
+          <div class="brand-text">
+            <span class="brand-name">ADI MALARA BOODU</span>
+            <span class="brand-sub" data-en="Adhi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adhi Malaraya Daivasthana</span>
+          </div>
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="../index.html" class="nav-link" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="history.html" class="nav-link"><span data-en="Our Heritage" data-kn="ಇತಿಹಾಸ" data-hi="हमारी विरासत">Our Heritage</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="history.html" class="dropdown-item" data-en="History" data-kn="ಕ್ಷೇತ್ರದ ಇತಿಹಾಸ" data-hi="इतिहास">History</a></li>
+              <li><a href="history.html#daiva" class="dropdown-item" data-en="Adhi Malaraya Daiva" data-kn="ಆದಿ ಮಲರಾಯ ದೈವ" data-hi="आदि मलराय दैव">Adhi Malaraya Daiva</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="pooja.html" class="nav-link active"><span data-en="Worship" data-kn="ಆರಾಧನೆ" data-hi="पूजा और सेवा">Worship</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="pooja.html" class="dropdown-item" data-en="Pooja Timings" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा का समय">Pooja Timings</a></li>
+              <li><a href="occasions.html" class="dropdown-item" data-en="Annual Occasions" data-kn="ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು" data-hi="वार्षिक उत्सव">Annual Occasions</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="jeernodhara.html" class="nav-link" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link" data-en="Contact" data-kn="ಸಂಪರ್ಕಿಸಿ" data-hi="संपर्क">Contact</a></li>
+        </ul>
+        <div class="nav-right-controls">
+          <div class="lang-switcher">
+            <button type="button" class="lang-switch-btn" data-lang-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Select Language">
+              <i class="fas fa-globe"></i>
+              <span data-en="Languages" data-kn="ಭಾಷೆ" data-hi="भाषाएँ">Languages</span>:
+              <strong class="lang-label">English</strong>
+              <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i>
+            </button>
+            <div class="lang-dropdown" role="menu">
+              <button type="button" class="lang-option active" data-set-lang="en" role="menuitem"><span>English</span><i class="fas fa-check lang-check"></i></button>
+              <button type="button" class="lang-option" data-set-lang="kn" role="menuitem"><span data-en="Kannada" data-kn="ಕನ್ನಡ" data-hi="कन्नड़">Kannada</span><i class="fas fa-check lang-check"></i></button>
+              <button type="button" class="lang-option" data-set-lang="hi" role="menuitem"><span data-en="Hindi" data-kn="ಹಿಂದಿ" data-hi="हिन्दी">Hindi</span><i class="fas fa-check lang-check"></i></button>
+            </div>
+          </div>
+          <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="page-header-ornament kannada" data-en="Annual Festivals & Religious Events" data-kn="ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು ಮತ್ತು ಧಾರ್ಮಿಕ ಕಾರ್ಯಕ್ರಮಗಳು" data-hi="वार्षिक उत्सव एवं धार्मिक कार्यक्रम">Annual Festivals &amp; Religious Events</span>
+    <h1 data-en="Annual Occasions & Festivals" data-kn="ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು ಮತ್ತು ಕೋಲ" data-hi="वार्षिक उत्सव एवं पर्व">Annual Occasions &amp; Festivals</h1>
+    <p data-en="Sacred festivals, Kola ceremonies, Nema rituals, and community celebrations at Adi Malara Boodu." data-kn="ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡಿನಲ್ಲಿ ಜರುಗುವ ವಾರ್ಷಿಕ ಕೋಲ, ನೇಮ, ಪ್ರತಿಷ್ಠಾ ಮಹೋತ್ಸವ ಹಾಗೂ ಗ್ರಾಮೋತ್ಸವಗಳ ವಿವರ." data-hi="श्री आदि मलार बूड़ू में आयोजित पवित्र उत्सव, कोला, नेमा अनुष्ठान और सामुदायिक समारोह।">Sacred festivals, Kola ceremonies, Nema rituals, and community celebrations at Adi Malara Boodu.</p>
+    <div class="breadcrumb">
+      <a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a>
+      <span>›</span>
+      <span data-en="Annual Occasions" data-kn="ವಾರ್ಷಿಕ ಉತ್ಸವ" data-hi="वार्षिक उत्सव">Annual Occasions</span>
+    </div>
+  </div>
+
+  <section class="section-pad" style="background:var(--cream);">
+    <div class="container">
+      <div class="upcoming-banner reveal">
+        <div class="upcoming-banner-left">
+          <div class="banner-icon">📢</div>
+          <div>
+            <h3 data-en="Upcoming Events Will Be Announced" data-kn="ಮುಂಬರುವ ಉತ್ಸವಗಳ ದಿನಾಂಕ ಪ್ರಕಟಿಸಲಾಗುವುದು">Upcoming Events Will Be Announced</h3>
+            <p data-en="All annual occasion dates, times, and programme details will be confirmed and announced by the Daivasthana administration." data-kn="ಎಲ್ಲಾ ವಾರ್ಷಿಕ ಉತ್ಸವಗಳ ನಿಖರ ದಿನಾಂಕ ಮತ್ತು ಕಾರ್ಯಕ್ರಮ ವಿವರಗಳನ್ನು ದೈವಸ್ಥಾನದ ಆಡಳಿತ ಮಂಡಳಿ ಪ್ರಕಟಿಸಲಿದೆ.">
+              All annual occasion dates, times, and programme details will be confirmed and announced by the
+              Daivasthana administration. This page will be updated with confirmed dates.
+            </p>
+          </div>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="flex-shrink:0;">
+          <i class="fas fa-bell"></i> <span data-en="Get Updates" data-kn="ಮಾಹಿತಿ ಪಡೆಯಿರಿ">Get Updates</span>
+        </a>
+      </div>
+
+      <div class="section-title reveal">
+        <span class="title-top kannada" data-en="Major Festivals" data-kn="ಪ್ರಮುಖ ಉತ್ಸವಗಳು" data-hi="प्रमुख उत्सव">Major Festivals</span>
+        <h2 data-en="Major Annual Occasions" data-kn="ಪ್ರಮುಖ ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು" data-hi="प्रमुख वार्षिक उत्सव">Major Annual Occasions</h2>
+        <p data-en="The annual religious calendar of Adi Malara Boodu — sacred events that have been observed through generations." data-kn="ತಲೆತಲಾಂತರಗಳಿಂದ ಆಚರಿಸಿಕೊಂಡು ಬಂದಿರುವ ಶ್ರೀ ಕ್ಷೇತ್ರದ ಪ್ರಮುಖ ಧಾರ್ಮಿಕ ಉತ್ಸವಗಳು.">The annual religious calendar of Adi Malara Boodu — sacred events that have been observed through generations.</p>
+      </div>
+
+      <div class="occasion-full-card reveal">
+        <div class="occasion-image-side">
+          <div class="occasion-icon-big">🥁</div>
+          <h3>Adhi Malaraya Kola</h3>
+          <span class="kannada kn-only">ಆದಿ ಮಲರಾಯ ಕೋಲ</span>
+          <span class="occasion-date-badge">Dates to be announced</span>
+        </div>
+        <div class="occasion-body-side">
+          <h4 data-en="The Sacred Annual Kola Ceremony" data-kn="ಪವಿತ್ರ ವಾರ್ಷಿಕ ಕೋಲ ಮಹೋತ್ಸವ">The Sacred Annual Kola Ceremony</h4>
+          <p>
+            The annual Kola of Adhi Malaraya is the most significant and grand event of the Daivasthana calendar.
+            It is a sacred ritual invocation of the Daiva — an elaborate, deeply spiritual ceremony that is the
+            living heart of the Tulu Daiva tradition.
+          </p>
+          <p>
+            During the Kola, a trained Patri (ritual performer from the traditionally designated community) dons
+            the magnificent traditional costume and ornaments of Adhi Malaraya — the sacred headgear, face paint,
+            ankle bells, and ceremonial weapons — and performs the ritual invocation through rhythmic dance and
+            traditional Tulu chants (Paddanas) to the accompaniment of Tembr drums.
+          </p>
+          <div class="occasion-details">
+            <div class="occasion-detail-item"><i class="fas fa-clock"></i><div><span>Duration</span><p>Typically overnight — from evening until dawn</p></div></div>
+            <div class="occasion-detail-item"><i class="fas fa-users"></i><div><span>Attendance</span><p>Open to all devotees and community members</p></div></div>
+            <div class="occasion-detail-item"><i class="fas fa-calendar"></i><div><span>Frequency</span><p>Annual — as per traditional Tulu calendar</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="occasion-full-card reveal">
+        <div class="occasion-image-side">
+          <div class="occasion-icon-big">🎭</div>
+          <h3>Nema Utsava</h3>
+          <span class="kannada kn-only">ನೇಮ ಉತ್ಸವ</span>
+          <span class="occasion-date-badge">As per traditional calendar</span>
+        </div>
+        <div class="occasion-body-side">
+          <h4 data-en="The Sacred Nema Ritual Performance" data-kn="ಪವಿತ್ರ ನೇಮ ಉತ್ಸವ">The Sacred Nema Ritual Performance</h4>
+          <p>
+            Nema is a sacred and elaborate ritual ceremony in the Tulu tradition — closely related to Kola but
+            with its own distinct protocols, formats, and significance. The Nema at Adi Malara Boodu is
+            performed at prescribed intervals or on special occasions as determined by the community.
+          </p>
+          <div class="occasion-details">
+            <div class="occasion-detail-item"><i class="fas fa-clock"></i><div><span>Duration</span><p>Multi-day ceremony following traditional protocols</p></div></div>
+            <div class="occasion-detail-item"><i class="fas fa-calendar"></i><div><span>Frequency</span><p>As per traditional cycle and community decision</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="occasion-full-card reveal">
+        <div class="occasion-image-side">
+          <div class="occasion-icon-big">🛕</div>
+          <h3>Jeernoddhara Pratishtha</h3>
+          <span class="kannada kn-only">ಜೀರ್ಣೋದ್ಧಾರ ಪ್ರತಿಷ್ಠಾ ಮಹೋತ್ಸವ</span>
+          <span class="occasion-date-badge">To be confirmed</span>
+        </div>
+        <div class="occasion-body-side">
+          <h4 data-en="Grand Re-Consecration Ceremony (Upcoming)" data-kn="ಭವ್ಯ ಪ್ರತಿಷ್ಠಾ ಮಹೋತ್ಸವ (ಮುಂಬರುವ)">Grand Re-Consecration Ceremony (Upcoming)</h4>
+          <p>
+            Upon the completion of the Jeernoddhara renovation, the Daivasthana will undergo a grand
+            re-consecration ceremony — the Pratishtha Mahotsava — a once-in-a-generation spiritual event
+            of immense significance, featuring purification rituals, Kola and Nema performances, and Annasantarpana.
+          </p>
+          <div class="occasion-details">
+            <div class="occasion-detail-item"><i class="fas fa-star"></i><div><span>Significance</span><p>Once-in-a-generation sacred ceremony</p></div></div>
+            <div class="occasion-detail-item"><i class="fas fa-bell"></i><div><span>Stay Updated</span><p><a href="contact.html">Contact us</a> for updates</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="occasion-full-card reveal">
+        <div class="occasion-image-side">
+          <div class="occasion-icon-big">🌾</div>
+          <h3>Village Utsava</h3>
+          <span class="kannada kn-only">ಗ್ರಾಮ ಉತ್ಸವ</span>
+          <span class="occasion-date-badge">Annual</span>
+        </div>
+        <div class="occasion-body-side">
+          <h4 data-en="Annual Community Celebration" data-kn="ವಾರ್ಷಿಕ ಗ್ರಾಮೋತ್ಸವ">Annual Community Celebration</h4>
+          <p>
+            The annual Village Utsava brings together the people of Malarabeedu and surrounding villages in a spirit of
+            unity, devotion, and cultural celebration, featuring traditional arts, community feast (Annasantarpana),
+            and devotional programmes.
+          </p>
+          <div class="occasion-details">
+            <div class="occasion-detail-item"><i class="fas fa-users"></i><div><span>Community</span><p>Open to all — families and devotees</p></div></div>
+            <div class="occasion-detail-item"><i class="fas fa-utensils"></i><div><span>Annasantarpana</span><p>Community feast — all are welcome</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title reveal" style="margin-top:3rem;">
+        <span class="title-top kannada" data-en="Other Religious Occasions" data-kn="ಇತರ ಧಾರ್ಮಿಕ ಕಾರ್ಯಕ್ರಮಗಳು" data-hi="अन्य धार्मिक कार्यक्रम">Other Religious Occasions</span>
+        <h2 data-en="Other Religious Occasions" data-kn="ಇತರ ಧಾರ್ಮಿಕ ಆಚರಣೆಗಳು" data-hi="अन्य धार्मिक पर्व">Other Religious Occasions</h2>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;" class="reveal">
+        <div style="background:var(--white); border-radius:var(--radius-md); padding:1.65rem; border:1px solid var(--border-gold); box-shadow:var(--shadow-sm);">
+          <div style="font-size:1.75rem; margin-bottom:0.5rem;">🌟</div>
+          <h4>Navratri Celebrations</h4>
+          <span class="kannada kn-only" style="font-size:0.8rem; color:var(--gold-deep); display:block; margin-bottom:0.5rem;">ನವರಾತ್ರಿ ಉತ್ಸವ</span>
+          <p style="font-size:0.92rem; color:var(--text-light); margin:0;">Nine nights of devotional celebrations with special poojas and community gatherings.</p>
+        </div>
+        <div style="background:var(--white); border-radius:var(--radius-md); padding:1.65rem; border:1px solid var(--border-gold); box-shadow:var(--shadow-sm);">
+          <div style="font-size:1.75rem; margin-bottom:0.5rem;">🪔</div>
+          <h4>Deepavali Deepotsava</h4>
+          <span class="kannada kn-only" style="font-size:0.8rem; color:var(--gold-deep); display:block; margin-bottom:0.5rem;">ದೀಪಾವಳಿ ದೀಪೋತ್ಸವ</span>
+          <p style="font-size:0.92rem; color:var(--text-light); margin:0;">Festival of lights celebrated with traditional lamp-lighting and special poojas.</p>
+        </div>
+        <div style="background:var(--white); border-radius:var(--radius-md); padding:1.65rem; border:1px solid var(--border-gold); box-shadow:var(--shadow-sm);">
+          <div style="font-size:1.75rem; margin-bottom:0.5rem;">🌾</div>
+          <h4>Harvest Thanksgiving</h4>
+          <span class="kannada kn-only" style="font-size:0.8rem; color:var(--gold-deep); display:block; margin-bottom:0.5rem;">ಬೆಳೆ ಹಬ್ಬ</span>
+          <p style="font-size:0.92rem; color:var(--text-light); margin:0;">Seasonal thanksgiving rituals marking the harvest season — offerings of first produce.</p>
+        </div>
+        <div style="background:var(--white); border-radius:var(--radius-md); padding:1.65rem; border:1px solid var(--border-gold); box-shadow:var(--shadow-sm);">
+          <div style="font-size:1.75rem; margin-bottom:0.5rem;">📿</div>
+          <h4>Monthly Amavasya Pooja</h4>
+          <span class="kannada kn-only" style="font-size:0.8rem; color:var(--gold-deep); display:block; margin-bottom:0.5rem;">ಮಾಸಿಕ ಅಮಾವಾಸ್ಯ</span>
+          <p style="font-size:0.92rem; color:var(--text-light); margin:0;">Monthly New Moon day observances with special rituals for ancestral blessings.</p>
+        </div>
+      </div>
+
+      <div class="text-center" style="margin-top:2.75rem; display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn-primary"><i class="fas fa-bell"></i> <span data-en="Stay Updated on Events" data-kn="ಉತ್ಸವಗಳ ಮಾಹಿತಿ ಪಡೆಯಿರಿ">Stay Updated on Events</span></a>
+        <a href="gallery.html" class="btn btn-outline"><i class="fas fa-images"></i> <span data-en="Festival Photo Gallery" data-kn="ಉತ್ಸವಗಳ ಛಾಯಾಚಿತ್ರಗಳು">Festival Photo Gallery</span></a>
+      </div>
+    </div>
+  </section>
+
+  <button class="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+  <div class="mobile-bottom-bar">
+    <div class="mobile-bottom-actions">
+      <a href="../index.html" class="mobile-action-item"><i class="fas fa-home"></i><span data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</span></a>
+      <a href="pooja.html" class="mobile-action-item"><i class="fas fa-clock"></i><span data-en="Timings" data-kn="ಪೂಜೆ" data-hi="समय">Timings</span></a>
+      <a href="gallery.html" class="mobile-action-item"><i class="fas fa-images"></i><span data-en="Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Gallery</span></a>
+      <a href="contact.html" class="mobile-action-item"><i class="fas fa-map-marker-alt"></i><span data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</span></a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="brand-logo">
+              <div class="brand-emblem"><img src="../images/logo.png" alt="Adhi Malaraya Daivasthana Logo" /></div>
+              <div>
+                <span class="footer-brand-name">ADI MALARA BOODU</span>
+                <span class="footer-brand-sub" data-en="Adhi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adhi Malaraya Daivasthana</span>
+              </div>
+            </a>
+            <p>The official website of Adhi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu.</p>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Quick Links" data-kn="ತ್ವರಿತ ಕೊಂಡಿಗಳು" data-hi="त्वरित लिंक">Quick Links</h4>
+            <ul>
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="history.html">Our History</a></li>
+              <li><a href="gallery.html">Photo Gallery</a></li>
+              <li><a href="pooja.html">Pooja Timings</a></li>
+              <li><a href="jeernodhara.html">Jeernoddhara</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Occasions" data-kn="ಉತ್ಸವಗಳು">Occasions</h4>
+            <ul>
+              <li><a href="occasions.html">Adhi Malaraya Kola</a></li>
+              <li><a href="occasions.html">Nema Utsava</a></li>
+              <li><a href="occasions.html">Pratishtha Mahotsava</a></li>
+              <li><a href="occasions.html">Village Utsava</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</h4>
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Adi Malara Boodu, Malarabeedu,<br/>Salethoor, Tulunadu, Karnataka</span></div>
+            <div class="footer-contact-item"><i class="fas fa-clock"></i><span data-en="Open Only Tuesdays (Pooja at 12:00 PM)" data-kn="ಮಂಗಳವಾರ ಮಾತ್ರ ತೆರೆದಿರುತ್ತದೆ (ಮಧ್ಯಾಹ್ನ 12:00 ಪೂಜೆ)" data-hi="केवल मंगलवार खुला (दोपहर 12:00 बजे पूजा)">Open Only Tuesdays (Pooja at 12:00 PM)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p>© <span class="footer-year"></span> Adhi Malaraya Daivasthana, Malarabeedu. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="contact.html">Contact</a></div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=7"></script>
+</body>
+</html>
