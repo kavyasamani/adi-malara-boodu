@@ -369,13 +369,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = contactForm.querySelector('button[type=submit]');
-      if (!btn) return;
-      const originalHtml = btn.innerHTML;
+    contactForm.addEventListener('submit', (e) => {
       const lang = getSavedLang();
-
       const formData = new FormData(contactForm);
       const nameVal = (formData.get('name') || '').toString().trim();
       const phoneVal = (formData.get('phone') || '').toString().trim();
@@ -383,70 +378,31 @@ document.addEventListener('DOMContentLoaded', function () {
       const typeVal = (formData.get('inquiry_type') || '').toString().trim();
       const msgVal = (formData.get('message') || '').toString().trim();
 
-      btn.disabled = true;
-      btn.textContent =
-        lang === 'kn' ? 'ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...' : lang === 'hi' ? 'भेजा जा रहा है...' : 'Sending Inquiry...';
-
-      if (inquiryStatus) {
-        inquiryStatus.classList.remove('visible');
+      // If running via http/https (e.g. GitHub Pages), submit directly to FormSubmit
+      if (window.location.protocol.startsWith('http')) {
+        const btn = contactForm.querySelector('button[type=submit]');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent =
+            lang === 'kn' ? 'ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...' : lang === 'hi' ? 'भेजा जा रहा है...' : 'Sending Inquiry...';
+        }
+        if (nextUrlInput) {
+          nextUrlInput.value = window.location.href.split('?')[0] + '?sent=1';
+        }
+        // Allow native HTML POST to https://formsubmit.co/kavyasamani1@gmail.com
+        return;
       }
 
+      // If opened as local file://, open pre-filled Gmail Web / Email app
+      e.preventDefault();
       const subject = `Adi Malara Boodu Inquiry - ${typeVal}`;
       const bodyText = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nEmail: ${emailVal || 'Not provided'}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
       const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ADMIN_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
       const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-
-      try {
-        const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: formData
-        });
-        const result = await res.json().catch(() => ({}));
-
-        if (res.ok && (result.success === 'true' || result.success === true)) {
-          btn.textContent =
-            lang === 'kn' ? 'ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಿದೆ ✓' : lang === 'hi' ? 'जाँच भेजी गई ✓' : 'Inquiry Sent ✓';
-          btn.style.background = 'linear-gradient(135deg, #2d7a3a, #1e5428)';
-          if (inquiryStatus) {
-            inquiryStatus.innerHTML =
-              lang === 'kn'
-                ? `ನಿಮ್ಮ ವಿಚಾರಣೆಯನ್ನು <strong>${ADMIN_EMAIL}</strong> ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ ✓`
-                : lang === 'hi'
-                ? `आपकी पूछताछ <strong>${ADMIN_EMAIL}</strong> पर भेज दी गई है ✓`
-                : `Your inquiry has been sent to <strong>${ADMIN_EMAIL}</strong> ✓`;
-            inquiryStatus.classList.add('visible');
-          }
-          contactForm.reset();
-        } else if (result && result.message && /activat|confirm/i.test(result.message)) {
-          if (inquiryStatus) {
-            inquiryStatus.innerHTML =
-              `One-time activation email sent to <strong>${ADMIN_EMAIL}</strong>! Please open Gmail and click <strong>Activate Form</strong>, then submit again.`;
-            inquiryStatus.classList.add('visible');
-          }
-        } else if (window.location.protocol.startsWith('http')) {
-          // Fall back to direct FormSubmit HTML POST (avoids CORS / browser AJAX blocks)
-          HTMLFormElement.prototype.submit.call(contactForm);
-          return;
-        } else {
-          throw new Error((result && result.message) || 'Submission failed');
-        }
-      } catch (err) {
-        if (window.location.protocol.startsWith('http')) {
-          HTMLFormElement.prototype.submit.call(contactForm);
-          return;
-        }
-        if (inquiryStatus) {
-          inquiryStatus.innerHTML =
-            `Please send directly via <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail Web</a> or <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">Email App (${ADMIN_EMAIL})</a>.`;
-          inquiryStatus.classList.add('visible');
-        }
-      } finally {
-        setTimeout(() => {
-          btn.innerHTML = originalHtml;
-          btn.disabled = false;
-          btn.style.background = '';
-        }, 3500);
+      if (inquiryStatus) {
+        inquiryStatus.innerHTML =
+          `Opened offline as local file. Send via <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail Web</a> or <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">Email App (${ADMIN_EMAIL})</a>.`;
+        inquiryStatus.classList.add('visible');
       }
     });
   }
