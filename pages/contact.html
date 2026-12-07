@@ -103,10 +103,10 @@
               </div>
             </div>
             <div class="contact-info-item">
-              <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+              <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
               <div class="contact-info-text">
-                <strong data-en="Administration Contact" data-kn="ಆಡಳಿತ ಮಂಡಳಿ ಸಂಪರ್ಕ">Administration Contact</strong>
-                <p data-en="Official phone and email details to be updated by the Daivasthana administration." data-kn="ಅಧಿಕೃತ ದೂರವಾಣಿ ಹಾಗೂ ಇಮೇಲ್ ವಿವರಗಳನ್ನು ದೈವಸ್ಥಾನದ ಆಡಳಿತ ಮಂಡಳಿ ನವೀಕರಿಸಲಿದೆ.">Official phone and email details to be updated by the Daivasthana administration.</p>
+                <strong data-en="Administration Email" data-kn="ಆಡಳಿತ ಮಂಡಳಿ ಇಮೇಲ್" data-hi="प्रशासन ईमेल">Administration Email</strong>
+                <p><a href="mailto:kavyasamani1@gmail.com" style="color:var(--maroon-primary); font-weight:600; text-decoration:underline;">kavyasamani1@gmail.com</a></p>
               </div>
             </div>
             <div class="contact-info-item">
@@ -121,31 +121,39 @@
 
         <div class="contact-form reveal-right">
           <h3 data-en="Send a Message / Seva Inquiry" data-kn="ಸಂದೇಶ / ಸೇವಾ ವಿಚಾರಣೆ ಕಳುಹಿಸಿ" data-hi="संदेश / सेवा पूछताछ भेजें">Send a Message / Seva Inquiry</h3>
-          <form>
+          <form id="seva-inquiry-form" action="https://formsubmit.co/kavyasamani1@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Adi Malara Boodu - New Website Inquiry" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
             <div class="form-group">
               <label data-en="Full Name *" data-kn="ಪೂರ್ಣ ಹೆಸರು *" data-hi="पूरा नाम *">Full Name *</label>
-              <input type="text" placeholder="Your Name" data-placeholder-en="Your Name" data-placeholder-kn="ನಿಮ್ಮ ಹೆಸರು" data-placeholder-hi="आपका नाम" required />
+              <input type="text" name="name" placeholder="Your Name" data-placeholder-en="Your Name" data-placeholder-kn="ನಿಮ್ಮ ಹೆಸರು" data-placeholder-hi="आपका नाम" required />
             </div>
             <div class="form-group">
               <label data-en="Phone / WhatsApp *" data-kn="ದೂರವಾಣಿ / ವಾಟ್ಸಾಪ್ *" data-hi="फ़ोन / व्हाट्सएप *">Phone / WhatsApp *</label>
-              <input type="tel" placeholder="+91 XXXXX XXXXX" required />
+              <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required />
+            </div>
+            <div class="form-group">
+              <label data-en="Email Address (Optional)" data-kn="ಇಮೇಲ್ ವಿಳಾಸ (ಐಚ್ಛಿಕ)" data-hi="ईमेल पता (वैकल्पिक)">Email Address (Optional)</label>
+              <input type="email" name="email" placeholder="your@email.com" data-placeholder-en="your@email.com" data-placeholder-kn="your@email.com" data-placeholder-hi="your@email.com" />
             </div>
             <div class="form-group">
               <label data-en="Inquiry Type" data-kn="ವಿಚಾರಣೆಯ ವಿಷಯ" data-hi="पूछताछ का विषय">Inquiry Type</label>
-              <select>
-                <option value="general" data-en="General Inquiry & Darshan" data-kn="ದರ್ಶನ ಮಾಹಿತಿ ಮತ್ತು ವಿಚಾರಣೆ" data-hi="सामान्य पूछताछ एवं दर्शन">General Inquiry &amp; Darshan</option>
-                <option value="seva" data-en="Seva / Archana Booking" data-kn="ಸೇವೆ / ಅರ್ಚನ ನೋಂದಣಿ" data-hi="सेवा / अर्चना बुकिंग">Seva / Archana Booking</option>
-                <option value="jeernodhara" data-en="Jeernoddhara Contribution" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಸೇವೆ" data-hi="जीर्णोद्धार सहयोग">Jeernoddhara Contribution</option>
-                <option value="photos" data-en="Sharing Old Photographs / History" data-kn="ಹಳೆಯ ಚಿತ್ರಗಳು / ಇತಿಹಾಸ ಹಂಚಿಕೆ" data-hi="पुरानी तस्वीरें / इतिहास साझा करें">Sharing Old Photographs / History</option>
+              <select name="inquiry_type">
+                <option value="General Inquiry & Darshan" data-en="General Inquiry & Darshan" data-kn="ದರ್ಶನ ಮಾಹಿತಿ ಮತ್ತು ವಿಚಾರಣೆ" data-hi="सामान्य पूछताछ एवं दर्शन">General Inquiry &amp; Darshan</option>
+                <option value="Seva / Archana Booking" data-en="Seva / Archana Booking" data-kn="ಸೇವೆ / ಅರ್ಚನ ನೋಂದಣಿ" data-hi="सेवा / अर्चना बुकिंग">Seva / Archana Booking</option>
+                <option value="Jeernoddhara Contribution" data-en="Jeernoddhara Contribution" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಸೇವೆ" data-hi="जीर्णोद्धार सहयोग">Jeernoddhara Contribution</option>
+                <option value="Sharing Old Photographs / History" data-en="Sharing Old Photographs / History" data-kn="ಹಳೆಯ ಚಿತ್ರಗಳು / ಇತಿಹಾಸ ಹಂಚಿಕೆ" data-hi="पुरानी तस्वीरें / इतिहास साझा करें">Sharing Old Photographs / History</option>
               </select>
             </div>
             <div class="form-group">
               <label data-en="Your Message" data-kn="ನಿಮ್ಮ ಸಂದೇಶ" data-hi="आपका संदेश">Your Message</label>
-              <textarea placeholder="Write your message or inquiry here..." rows="4"></textarea>
+              <textarea name="message" placeholder="Write your message or inquiry here..." data-placeholder-en="Write your message or inquiry here..." data-placeholder-kn="ನಿಮ್ಮ ಸಂದೇಶ ಅಥವಾ ವಿಚಾರಣೆಯನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..." data-placeholder-hi="अपना संदेश या पूछताछ यहाँ लिखें..." rows="4" required></textarea>
             </div>
             <button type="submit" class="btn btn-primary" style="width:100%;">
               <i class="fas fa-paper-plane"></i> <span data-en="Submit Inquiry" data-kn="ಸಂದೇಶ ಕಳುಹಿಸಿ" data-hi="पूछताछ भेजें">Submit Inquiry</span>
             </button>
+            <div id="inquiry-status" class="distance-result" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
@@ -242,6 +250,6 @@
       <div class="footer-bottom-links"><a href="contact.html" data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</a></div>
     </div>
   </footer>
-  <script src="../js/main.js?v=8"></script>
+  <script src="../js/main.js?v=9"></script>
 </body>
 </html>

@@ -346,34 +346,80 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* =========================================
-     CONTACT FORM HANDLING
+     CONTACT FORM HANDLING (FormSubmit -> kavyasamani1@gmail.com)
      ========================================= */
+  const ADMIN_EMAIL = 'kavyasamani1@gmail.com';
   const contactForm = document.querySelector('.contact-form form');
+  const inquiryStatus = document.getElementById('inquiry-status');
+
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = contactForm.querySelector('button[type=submit]');
       if (!btn) return;
       const originalHtml = btn.innerHTML;
-      const lang = document.body.classList.contains('lang-kn')
-        ? 'kn'
-        : document.body.classList.contains('lang-hi')
-        ? 'hi'
-        : 'en';
-      btn.textContent =
-        lang === 'kn'
-          ? 'ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಿದೆ ✓'
-          : lang === 'hi'
-          ? 'जाँच दर्ज की गई ✓'
-          : 'Inquiry Recorded ✓';
+      const lang = getSavedLang();
+
+      const formData = new FormData(contactForm);
+      const nameVal = (formData.get('name') || '').toString().trim();
+      const phoneVal = (formData.get('phone') || '').toString().trim();
+      const emailVal = (formData.get('email') || '').toString().trim();
+      const typeVal = (formData.get('inquiry_type') || '').toString().trim();
+      const msgVal = (formData.get('message') || '').toString().trim();
+
       btn.disabled = true;
-      btn.style.background = 'linear-gradient(135deg, #2d7a3a, #1e5428)';
-      setTimeout(() => {
-        btn.innerHTML = originalHtml;
-        btn.disabled = false;
-        btn.style.background = '';
-        contactForm.reset();
-      }, 3500);
+      btn.textContent =
+        lang === 'kn' ? 'ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...' : lang === 'hi' ? 'भेजा जा रहा है...' : 'Sending Inquiry...';
+
+      if (inquiryStatus) {
+        inquiryStatus.classList.remove('visible');
+      }
+
+      const mailtoBody = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nEmail: ${emailVal || 'Not provided'}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
+      const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent('Adi Malara Boodu Inquiry - ' + typeVal)}&body=${encodeURIComponent(mailtoBody)}`;
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: formData
+        });
+        const result = await res.json().catch(() => ({}));
+
+        if (res.ok && (result.success === 'true' || result.success === true)) {
+          btn.textContent =
+            lang === 'kn' ? 'ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಿದೆ ✓' : lang === 'hi' ? 'जाँच भेजी गई ✓' : 'Inquiry Sent ✓';
+          btn.style.background = 'linear-gradient(135deg, #2d7a3a, #1e5428)';
+          if (inquiryStatus) {
+            inquiryStatus.innerHTML =
+              lang === 'kn'
+                ? `ನಿಮ್ಮ ವಿಚಾರಣೆಯನ್ನು <strong>${ADMIN_EMAIL}</strong> ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.`
+                : lang === 'hi'
+                ? `आपकी पूछताछ <strong>${ADMIN_EMAIL}</strong> पर भेज दी गई है।`
+                : `Your inquiry has been sent to <strong>${ADMIN_EMAIL}</strong>.`;
+            inquiryStatus.classList.add('visible');
+          }
+          contactForm.reset();
+        } else {
+          throw new Error(result.message || 'Submission failed');
+        }
+      } catch (err) {
+        if (inquiryStatus) {
+          inquiryStatus.innerHTML =
+            lang === 'kn'
+              ? `ದಯವಿಟ್ಟು ಇಮೇಲ್ ಮೂಲಕ ನೇರವಾಗಿ ಕಳುಹಿಸಿ: <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">${ADMIN_EMAIL}</a>`
+              : lang === 'hi'
+              ? `कृपया सीधे ईमेल द्वारा भेजें: <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">${ADMIN_EMAIL}</a>`
+              : `Could not auto-send from this browser session. <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">Click here to send via your Email App (${ADMIN_EMAIL})</a>.`;
+          inquiryStatus.classList.add('visible');
+        }
+      } finally {
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          btn.disabled = false;
+          btn.style.background = '';
+        }, 3500);
+      }
     });
   }
 
