@@ -1886,7 +1886,7 @@ p:last-child {
 }
 
 .map-embed-wrap {
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 2px solid var(--border-gold);
@@ -1896,8 +1896,66 @@ p:last-child {
 
 .map-embed-wrap iframe {
   width: 100%;
-  height: 360px;
+  height: 400px;
   border: 0;
+  display: block;
+}
+
+.directions-card {
+  margin-top: 2.5rem;
+  background: var(--white);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.directions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.directions-controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.directions-input {
+  flex: 1 1 260px;
+  background: var(--cream);
+  border: 1px solid rgba(110, 14, 26, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 0.78rem 1rem;
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  outline: none;
+}
+
+.directions-input:focus {
+  border-color: var(--maroon-primary);
+  box-shadow: 0 0 0 3px rgba(201, 158, 44, 0.2);
+}
+
+.distance-result {
+  margin-top: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: rgba(201, 158, 44, 0.12);
+  border-left: 4px solid var(--gold-primary);
+  color: var(--maroon-deep);
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: none;
+}
+
+.distance-result.visible {
   display: block;
 }
 

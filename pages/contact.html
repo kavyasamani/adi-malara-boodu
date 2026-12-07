@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=6" />
+  <link rel="stylesheet" href="../css/style.css?v=8" />
 </head>
 <body>
   <div class="nav-overlay"></div>
@@ -92,7 +92,7 @@
               <div class="contact-info-icon"><i class="fas fa-map-marked-alt"></i></div>
               <div class="contact-info-text">
                 <strong data-en="Location" data-kn="ಸ್ಥಳ ಮತ್ತು ವಿಳಾಸ" data-hi="स्थान एवं पता">Location</strong>
-                <p data-en="Malarabeedu, Salethoor Village, Bantwal Taluk, Dakshina Kannada, Tulunadu, Karnataka, India" data-kn="ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು ಗ್ರಾಮ, ಬಂಟ್ವಾಳ ತಾಲೂಕು, ದಕ್ಷಿಣ ಕನ್ನಡ, ತುಳುನಾಡು, ಕರ್ನಾಟಕ">Malarabeedu, Salethoor Village, Bantwal Taluk, Dakshina Kannada, Tulunadu, Karnataka, India</p>
+                <p data-en="Adi Malara Boodu (Malaraya Aadisthana), Yenmoor, Malarabeedu, Salethoor, Bantwal Taluk, Dakshina Kannada, Karnataka 574323" data-kn="ಆದಿ ಮಲಾರ ಬೂಡು, ಯೆನ್ಮೂರು, ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು, ಬಂಟ್ವಾಳ ತಾಲೂಕು, ದಕ್ಷಿಣ ಕನ್ನಡ, ಕರ್ನಾಟಕ 574323" data-hi="आदि मलार बूड़ू, येनमूर, मलारबीडु, सालेत्तूर, बंटवाल तालुका, दक्षिण कन्नड़, कर्नाटक 574323">Adi Malara Boodu (Malaraya Aadisthana), Yenmoor, Malarabeedu, Salethoor, Bantwal Taluk, Dakshina Kannada, Karnataka 574323</p>
               </div>
             </div>
             <div class="contact-info-item">
@@ -150,14 +150,38 @@
         </div>
       </div>
 
-      <!-- Free OpenStreetMap Embed for Salethoor / Bantwal Region -->
-      <div class="map-embed-wrap reveal">
-        <iframe title="Salethoor, Bantwal Taluk Map" loading="lazy"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=74.9800%2C12.7400%2C75.1400%2C12.8400&amp;layer=mapnik"></iframe>
+      <!-- Google Maps Distance Finder & Live Map -->
+      <div class="directions-card reveal" id="map-directions">
+        <div class="directions-header">
+          <div>
+            <h3 style="margin-bottom:0.25rem;" data-en="Find Distance & Google Maps Directions" data-kn="ದೂರ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಗೂಗಲ್ ನಕ್ಷೆ ದಿಕ್ಕು ಪಡೆಯಿರಿ" data-hi="दूरी जानें और गूगल मैप्स मार्ग खोलें">Find Distance &amp; Google Maps Directions</h3>
+            <p style="margin:0; font-size:0.92rem; color:var(--text-light);" data-en="Enter your city or starting location to see the distance and open Google Maps automatically." data-kn="ನಿಮ್ಮ ಸ್ಥಳ ಅಥವಾ ಊರನ್ನು ನಮೂದಿಸಿ ದೂರವನ್ನು ನೋಡಿ ಮತ್ತು ಗೂಗಲ್ ನಕ್ಷೆಯಲ್ಲಿ ನೇರ ದಾರಿ ಪಡೆಯಿರಿ." data-hi="अपना शहर या स्थान दर्ज करें और दूरी देखकर सीधे गूगल मैप्स पर मार्ग खोलें।">Enter your city or starting location to see the distance and open Google Maps automatically.</p>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=12.763126,75.006875&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            <i class="fas fa-directions"></i> <span data-en="Open Google Maps" data-kn="ಗೂಗಲ್ ನಕ್ಷೆ ತೆರೆಯಿರಿ" data-hi="गूगल मैप्स खोलें">Open Google Maps</span>
+          </a>
+        </div>
+
+        <div class="directions-controls">
+          <input type="text" id="origin-input" class="directions-input" placeholder="Enter your starting place (e.g., Mangaluru, Vittal, BC Road)" data-placeholder-en="Enter your starting place (e.g., Mangaluru, Vittal, BC Road)" data-placeholder-kn="ನಿಮ್ಮ ಊರು / ಪ್ರಾರಂಭದ ಸ್ಥಳ ನಮೂದಿಸಿ (ಉದಾ: ಮಂಗಳೂರು, ವಿಟ್ಲ, ಬಿ.ಸಿ. ರೋಡ್)" data-placeholder-hi="अपना प्रारंभिक स्थान दर्ज करें (जैसे: मंगलुरु, विट्टल, बीसी रोड)" />
+          <button type="button" id="check-distance-btn" class="btn btn-primary">
+            <i class="fas fa-route"></i> <span data-en="Show Distance & Open Map" data-kn="ದೂರ ನೋಡಿ ಮತ್ತು ನಕ್ಷೆ ತೆರೆಯಿರಿ" data-hi="दूरी देखें और मैप खोलें">Show Distance &amp; Open Map</span>
+          </button>
+          <button type="button" id="gps-distance-btn" class="btn btn-outline">
+            <i class="fas fa-crosshairs"></i> <span data-en="Use My Location" data-kn="ನನ್ನ ಪ್ರಸ್ತುತ ಸ್ಥಳ" data-hi="मेरा वर्तमान स्थान">Use My Location</span>
+          </button>
+        </div>
+
+        <div id="distance-result" class="distance-result" role="status" aria-live="polite"></div>
+
+        <div class="map-embed-wrap">
+          <iframe title="Adhi Malaraya Daivasthana - Salethoor Google Map" loading="lazy" allowfullscreen
+                  src="https://maps.google.com/maps?q=12.763126,75.006875%20(Malaraya%20Aadisthana%2C%20Salethur%20574323)&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+        </div>
+        <p style="text-align:center; font-size:0.86rem; color:var(--text-light); margin-top:0.85rem; margin-bottom:0;" data-en="Location: Malaraya Aadisthana (Adi Malara Boodu), Q274+7Q6, Yenmoor, Salethoor, Karnataka 574323" data-kn="ಸ್ಥಳ: ಮಲರಾಯ ಆದಿಸ್ಥಾನ (ಆದಿ ಮಲಾರ ಬೂಡು), ಯೆನ್ಮೂರು, ಸಾಲೆತ್ತೂರು, ಕರ್ನಾಟಕ 574323" data-hi="स्थान: मलराय आदिस्थान (आदि मलार बूड़ू), येनमूर, सालेत्तूर, कर्नाटक 574323">
+          Location: Malaraya Aadisthana (Adi Malara Boodu), Q274+7Q6, Yenmoor, Salethoor, Karnataka 574323
+        </p>
       </div>
-      <p style="text-align:center; font-size:0.86rem; color:var(--text-light); margin-top:0.75rem;" data-en="Map view: Salethoor region, Bantwal Taluk, Dakshina Kannada (exact pin to be confirmed by administration)." data-kn="ನಕ್ಷೆ: ಸಾಲೆತ್ತೂರು ಪ್ರದೇಶ, ಬಂಟ್ವಾಳ ತಾಲೂಕು, ದಕ್ಷಿಣ ಕನ್ನಡ (ನಿಖರ ಸ್ಥಳವನ್ನು ಆಡಳಿತ ಮಂಡಳಿ ದೃಢೀಕರಿಸಲಿದೆ).">
-        Map view: Salethoor region, Bantwal Taluk, Dakshina Kannada (exact pin to be confirmed by administration).
-      </p>
     </div>
   </section>
 
@@ -218,6 +242,6 @@
       <div class="footer-bottom-links"><a href="contact.html" data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</a></div>
     </div>
   </footer>
-  <script src="../js/main.js?v=7"></script>
+  <script src="../js/main.js?v=8"></script>
 </body>
 </html>

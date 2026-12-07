@@ -416,4 +416,156 @@ document.addEventListener('DOMContentLoaded', function () {
   /* Initialize saved language & Darshan status */
   applyLanguage(getSavedLang());
 
+  /* =========================================
+     GOOGLE MAPS DISTANCE & AUTO-DIRECTIONS
+     Destination: Adi Malara Boodu (Malaraya Aadisthana, Salethoor 574323)
+     ========================================= */
+  const DEST_LAT = 12.763126;
+  const DEST_LNG = 75.006875;
+  const DEST_PARAM = `${DEST_LAT},${DEST_LNG}`;
+
+  const originInput = document.getElementById('origin-input');
+  const checkDistBtn = document.getElementById('check-distance-btn');
+  const gpsDistBtn = document.getElementById('gps-distance-btn');
+  const distResult = document.getElementById('distance-result');
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const toRad = d => (d * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function showDistanceMessage(html) {
+    if (!distResult) return;
+    distResult.innerHTML = html;
+    distResult.classList.add('visible');
+  }
+
+  function openGoogleMapsDirections(originStr) {
+    const url = originStr
+      ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originStr)}&destination=${encodeURIComponent(DEST_PARAM)}&travelmode=driving`
+      : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DEST_PARAM)}&travelmode=driving`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  async function handleSearchDistance() {
+    if (!originInput) return;
+    const query = originInput.value.trim();
+    const lang = getSavedLang();
+    if (!query) {
+      openGoogleMapsDirections('');
+      return;
+    }
+
+    showDistanceMessage(
+      lang === 'kn'
+        ? 'ದೂರವನ್ನು ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತಿದೆ ಮತ್ತು ಗೂಗಲ್ ನಕ್ಷೆ ತೆರೆಯಲಾಗುತ್ತಿದೆ...'
+        : lang === 'hi'
+        ? 'दूरी की गणना की जा रही है और गूगल मैप्स खुल रहा है...'
+        : 'Calculating distance and opening Google Maps directions...'
+    );
+
+    // Open Google Maps immediately on user gesture so popup blockers don't block it
+    openGoogleMapsDirections(query);
+
+    try {
+      const resp = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`
+      );
+      const data = await resp.json();
+      if (Array.isArray(data) && data.length > 0) {
+        const lat = parseFloat(data[0].lat);
+        const lon = parseFloat(data[0].lon);
+        const straightKm = haversineKm(lat, lon, DEST_LAT, DEST_LNG);
+        const approxRoadKm = Math.max(1, Math.round(straightKm * 1.25 * 10) / 10);
+        showDistanceMessage(
+          lang === 'kn'
+            ? `ಅಂದಾಜು ರಸ್ತೆ ದೂರ (${query} → ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು): ಸುಮಾರು ${approxRoadKm} ಕಿ.ಮೀ · ನಿಖರ ಮಾರ್ಗಕ್ಕಾಗಿ ಗೂಗಲ್ ನಕ್ಷೆ ತೆರೆಯಲಾಗಿದೆ.`
+            : lang === 'hi'
+            ? `अनुमानित सड़क दूरी (${query} → मलारबीडु, सालेत्तूर): लगभग ${approxRoadKm} किमी · सटीक मार्ग के लिए गूगल मैप्स खोल दिया गया है।`
+            : `Approximate road distance (${query} → Malarabeedu, Salethoor): ~${approxRoadKm} km · Google Maps opened with turn-by-turn directions.`
+        );
+      } else {
+        showDistanceMessage(
+          lang === 'kn'
+            ? `ಗೂಗಲ್ ನಕ್ಷೆಯಲ್ಲಿ "${query}" ನಿಂದ ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು ದಿಕ್ಕುಗಳನ್ನು ತೆರೆಯಲಾಗಿದೆ.`
+            : lang === 'hi'
+            ? `गूगल मैप्स में "${query}" से मलारबीडु, सालेत्तूर का मार्ग खोल दिया गया है।`
+            : `Opened Google Maps directions from "${query}" to Adi Malara Boodu, Salethoor.`
+        );
+      }
+    } catch (e) {
+      showDistanceMessage(
+        lang === 'kn'
+          ? `ಗೂಗಲ್ ನಕ್ಷೆಯಲ್ಲಿ "${query}" ನಿಂದ ದಿಕ್ಕುಗಳನ್ನು ತೆರೆಯಲಾಗಿದೆ.`
+          : lang === 'hi'
+          ? `गूगल मैप्स में "${query}" से मार्ग खोल दिया गया है।`
+          : `Opened Google Maps directions from "${query}" to Adi Malara Boodu, Salethoor.`
+      );
+    }
+  }
+
+  if (checkDistBtn) {
+    checkDistBtn.addEventListener('click', handleSearchDistance);
+  }
+
+  if (originInput) {
+    originInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSearchDistance();
+      }
+    });
+  }
+
+  if (gpsDistBtn) {
+    gpsDistBtn.addEventListener('click', () => {
+      const lang = getSavedLang();
+      if (!navigator.geolocation) {
+        openGoogleMapsDirections('');
+        return;
+      }
+      showDistanceMessage(
+        lang === 'kn'
+          ? 'ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳವನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ...'
+          : lang === 'hi'
+          ? 'आपका वर्तमान स्थान प्राप्त किया जा रहा है...'
+          : 'Detecting your current location...'
+      );
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const uLat = pos.coords.latitude;
+          const uLng = pos.coords.longitude;
+          const straightKm = haversineKm(uLat, uLng, DEST_LAT, DEST_LNG);
+          const approxRoadKm = Math.max(1, Math.round(straightKm * 1.25 * 10) / 10);
+          showDistanceMessage(
+            lang === 'kn'
+              ? `ನಿಮ್ಮ ಸ್ಥಳದಿಂದ ಅಂದಾಜು ದೂರ: ಸುಮಾರು ${approxRoadKm} ಕಿ.ಮೀ · ಗೂಗಲ್ ನಕ್ಷೆ ತೆರೆಯಲಾಗಿದೆ.`
+              : lang === 'hi'
+              ? `आपके स्थान से अनुमानित दूरी: लगभग ${approxRoadKm} किमी · गूगल मैप्स खोल दिया गया है।`
+              : `Approximate distance from your current location: ~${approxRoadKm} km · Opening Google Maps directions.`
+          );
+          openGoogleMapsDirections(`${uLat},${uLng}`);
+        },
+        () => {
+          showDistanceMessage(
+            lang === 'kn'
+              ? 'ಸ್ಥಳ ಅನುಮತಿ ಲಭ್ಯವಿಲ್ಲ · ಗೂಗಲ್ ನಕ್ಷೆಯನ್ನು ನೇರವಾಗಿ ತೆರೆಯಲಾಗುತ್ತಿದೆ.'
+              : lang === 'hi'
+              ? 'लोकेशन अनुमति उपलब्ध नहीं · सीधे गूगल मैप्स खोला जा रहा है।'
+              : 'Location permission unavailable · Opening Google Maps directly.'
+          );
+          openGoogleMapsDirections('');
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+  }
+
 });
