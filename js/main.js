@@ -346,10 +346,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* =========================================
-     CONTACT FORM HANDLING (Web3Forms + Gmail Fallback -> kavyasamani1@gmail.com)
+     CONTACT FORM HANDLING (Google Apps Script / Web3Forms + Gmail Fallback -> kavyasamani1@gmail.com)
      ========================================= */
   const ADMIN_EMAIL = 'kavyasamani1@gmail.com';
-  // Get a free key at https://web3forms.com using kavyasamani1@gmail.com and paste it below for silent auto-email:
+  // Option A (Google Apps Script Web App URL): paste your https://script.google.com/macros/s/.../exec URL below
+  const GOOGLE_SCRIPT_URL = '';
+  // Option B (Web3Forms Access Key): get free key at https://web3forms.com using kavyasamani1@gmail.com
   const WEB3FORMS_ACCESS_KEY = '';
   const contactForm = document.querySelector('.contact-form form');
   const inquiryStatus = document.getElementById('inquiry-status');
@@ -372,6 +374,54 @@ document.addEventListener('DOMContentLoaded', function () {
       const bodyText = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nVisitor Email: ${emailVal}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
       const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ADMIN_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
       const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+
+      if (GOOGLE_SCRIPT_URL) {
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent =
+            lang === 'kn' ? 'ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...' : lang === 'hi' ? 'भेजा जा रहा है...' : 'Sending Inquiry...';
+        }
+        try {
+          const params = new URLSearchParams({
+            name: nameVal,
+            phone: phoneVal,
+            email: emailVal,
+            inquiry_type: typeVal,
+            message: msgVal
+          });
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: params
+          });
+          if (btn) {
+            btn.textContent =
+              lang === 'kn' ? 'ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಿದೆ ✓' : lang === 'hi' ? 'जाँच भेजी गई ✓' : 'Inquiry Sent ✓';
+            btn.style.background = 'linear-gradient(135deg, #2d7a3a, #1e5428)';
+          }
+          if (inquiryStatus) {
+            inquiryStatus.innerHTML =
+              lang === 'kn'
+                ? `ನಿಮ್ಮ ವಿಚಾರಣೆಯನ್ನು <strong>${ADMIN_EMAIL}</strong> ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ ✓`
+                : lang === 'hi'
+                ? `आपकी पूछताछ <strong>${ADMIN_EMAIL}</strong> पर भेज दी गई है ✓`
+                : `Your inquiry has been sent to <strong>${ADMIN_EMAIL}</strong> ✓`;
+            inquiryStatus.classList.add('visible');
+          }
+          contactForm.reset();
+          return;
+        } catch (err) {
+          /* fall through to Web3Forms / Gmail fallback */
+        } finally {
+          if (btn) {
+            setTimeout(() => {
+              btn.innerHTML = originalHtml;
+              btn.disabled = false;
+              btn.style.background = '';
+            }, 3500);
+          }
+        }
+      }
 
       if (WEB3FORMS_ACCESS_KEY) {
         if (btn) {
