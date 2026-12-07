@@ -346,31 +346,21 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* =========================================
-     CONTACT FORM HANDLING (FormSubmit -> kavyasamani1@gmail.com)
+     CONTACT FORM HANDLING (Web3Forms + Gmail Fallback -> kavyasamani1@gmail.com)
      ========================================= */
   const ADMIN_EMAIL = 'kavyasamani1@gmail.com';
+  // Get a free key at https://web3forms.com using kavyasamani1@gmail.com and paste it below for silent auto-email:
+  const WEB3FORMS_ACCESS_KEY = '';
   const contactForm = document.querySelector('.contact-form form');
   const inquiryStatus = document.getElementById('inquiry-status');
-  const nextUrlInput = document.getElementById('form-next-url');
-
-  if (nextUrlInput && window.location.protocol.startsWith('http')) {
-    nextUrlInput.value = window.location.href.split('?')[0] + '?sent=1';
-  }
-
-  if (inquiryStatus && new URLSearchParams(window.location.search).get('sent') === '1') {
-    const lang = getSavedLang();
-    inquiryStatus.innerHTML =
-      lang === 'kn'
-        ? `ನಿಮ್ಮ ವಿಚಾರಣೆಯನ್ನು <strong>${ADMIN_EMAIL}</strong> ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ ✓`
-        : lang === 'hi'
-        ? `आपकी पूछताछ <strong>${ADMIN_EMAIL}</strong> पर भेज दी गई है ✓`
-        : `Your inquiry has been sent to <strong>${ADMIN_EMAIL}</strong> ✓`;
-    inquiryStatus.classList.add('visible');
-  }
 
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = contactForm.querySelector('button[type=submit]');
+      const originalHtml = btn ? btn.innerHTML : '';
       const lang = getSavedLang();
+
       const formData = new FormData(contactForm);
       const nameVal = (formData.get('name') || '').toString().trim();
       const phoneVal = (formData.get('phone') || '').toString().trim();
@@ -378,30 +368,75 @@ document.addEventListener('DOMContentLoaded', function () {
       const typeVal = (formData.get('inquiry_type') || '').toString().trim();
       const msgVal = (formData.get('message') || '').toString().trim();
 
-      // If running via http/https (e.g. GitHub Pages), submit directly to FormSubmit
-      if (window.location.protocol.startsWith('http')) {
-        const btn = contactForm.querySelector('button[type=submit]');
+      const subject = `Adi Malara Boodu Inquiry - ${typeVal}`;
+      const bodyText = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nVisitor Email: ${emailVal}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
+      const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ADMIN_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+
+      if (WEB3FORMS_ACCESS_KEY) {
         if (btn) {
           btn.disabled = true;
           btn.textContent =
             lang === 'kn' ? 'ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...' : lang === 'hi' ? 'भेजा जा रहा है...' : 'Sending Inquiry...';
         }
-        if (nextUrlInput) {
-          nextUrlInput.value = window.location.href.split('?')[0] + '?sent=1';
+        try {
+          const payload = {
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject,
+            from_name: nameVal || 'Website Visitor',
+            replyto: emailVal,
+            name: nameVal,
+            phone: phoneVal,
+            email: emailVal,
+            inquiry_type: typeVal,
+            message: msgVal
+          };
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.success) {
+            if (btn) {
+              btn.textContent =
+                lang === 'kn' ? 'ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಿದೆ ✓' : lang === 'hi' ? 'जाँच भेजी गई ✓' : 'Inquiry Sent ✓';
+              btn.style.background = 'linear-gradient(135deg, #2d7a3a, #1e5428)';
+            }
+            if (inquiryStatus) {
+              inquiryStatus.innerHTML =
+                lang === 'kn'
+                  ? `ನಿಮ್ಮ ವಿಚಾರಣೆಯನ್ನು <strong>${ADMIN_EMAIL}</strong> ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ ✓`
+                  : lang === 'hi'
+                  ? `आपकी पूछताछ <strong>${ADMIN_EMAIL}</strong> पर भेज दी गई है ✓`
+                  : `Your inquiry has been sent to <strong>${ADMIN_EMAIL}</strong> ✓`;
+              inquiryStatus.classList.add('visible');
+            }
+            contactForm.reset();
+            return;
+          }
+        } catch (err) {
+          /* fall through to Gmail / Mail fallback */
+        } finally {
+          if (btn) {
+            setTimeout(() => {
+              btn.innerHTML = originalHtml;
+              btn.disabled = false;
+              btn.style.background = '';
+            }, 3500);
+          }
         }
-        // Allow native HTML POST to https://formsubmit.co/kavyasamani1@gmail.com
-        return;
       }
 
-      // If opened as local file://, open pre-filled Gmail Web / Email app
-      e.preventDefault();
-      const subject = `Adi Malara Boodu Inquiry - ${typeVal}`;
-      const bodyText = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nEmail: ${emailVal || 'Not provided'}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
-      const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ADMIN_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-      const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      // Reliable fallback / direct mode: open pre-filled Gmail Compose + show Email App link
+      window.open(gmailHref, '_blank', 'noopener,noreferrer');
       if (inquiryStatus) {
         inquiryStatus.innerHTML =
-          `Opened offline as local file. Send via <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail Web</a> or <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">Email App (${ADMIN_EMAIL})</a>.`;
+          lang === 'kn'
+            ? `ನಿಮ್ಮ ವಿಚಾರಣಾ ವಿವರಗಳೊಂದಿಗೆ <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail</a> ತೆರೆಯಲಾಗಿದೆ (ಅಥವಾ <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">ಇಮೇಲ್ ಆ್ಯಪ್</a> ಮೂಲಕ ${ADMIN_EMAIL} ಗೆ ಕಳುಹಿಸಿ).`
+            : lang === 'hi'
+            ? `आपके विवरण के साथ <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail</a> खोला गया है (या <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">ईमेल ऐप</a> से ${ADMIN_EMAIL} पर भेजें)।`
+            : `Opened <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail</a> with your pre-filled inquiry to <strong>${ADMIN_EMAIL}</strong> — click Send in Gmail (or use your <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">Email App</a>).`;
         inquiryStatus.classList.add('visible');
       }
     });

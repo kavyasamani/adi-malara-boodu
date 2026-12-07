@@ -121,11 +121,8 @@
 
         <div class="contact-form reveal-right">
           <h3 data-en="Send a Message / Seva Inquiry" data-kn="ಸಂದೇಶ / ಸೇವಾ ವಿಚಾರಣೆ ಕಳುಹಿಸಿ" data-hi="संदेश / सेवा पूछताछ भेजें">Send a Message / Seva Inquiry</h3>
-          <form id="seva-inquiry-form" action="https://formsubmit.co/kavyasamani1@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="Adi Malara Boodu - New Website Inquiry" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_next" id="form-next-url" value="" />
+          <form id="seva-inquiry-form" action="mailto:kavyasamani1@gmail.com" method="POST">
+            <input type="hidden" name="subject" value="Adi Malara Boodu - New Website Inquiry" />
             <div class="form-group">
               <label data-en="Full Name *" data-kn="ಪೂರ್ಣ ಹೆಸರು *" data-hi="पूरा नाम *">Full Name *</label>
               <input type="text" name="name" placeholder="Your Name" data-placeholder-en="Your Name" data-placeholder-kn="ನಿಮ್ಮ ಹೆಸರು" data-placeholder-hi="आपका नाम" required />
@@ -135,8 +132,8 @@
               <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required />
             </div>
             <div class="form-group">
-              <label data-en="Email Address (Optional)" data-kn="ಇಮೇಲ್ ವಿಳಾಸ (ಐಚ್ಛಿಕ)" data-hi="ईमेल पता (वैकल्पिक)">Email Address (Optional)</label>
-              <input type="email" name="email" placeholder="your@email.com" data-placeholder-en="your@email.com" data-placeholder-kn="your@email.com" data-placeholder-hi="your@email.com" />
+              <label data-en="Email Address *" data-kn="ಇಮೇಲ್ ವಿಳಾಸ *" data-hi="ईमेल पता *">Email Address *</label>
+              <input type="email" name="email" placeholder="your@email.com" data-placeholder-en="your@email.com" data-placeholder-kn="your@email.com" data-placeholder-hi="your@email.com" required />
             </div>
             <div class="form-group">
               <label data-en="Inquiry Type" data-kn="ವಿಚಾರಣೆಯ ವಿಷಯ" data-hi="पूछताछ का विषय">Inquiry Type</label>
@@ -251,6 +248,6 @@
       <div class="footer-bottom-links"><a href="contact.html" data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</a></div>
     </div>
   </footer>
-  <script src="../js/main.js?v=11"></script>
+  <script src="../js/main.js?v=13"></script>
 </body>
 </html>
