@@ -882,6 +882,22 @@ document.addEventListener('DOMContentLoaded', function () {
       };
     }
 
+    // Experiences / Testimonials / Reviews
+    if (hasAny(['experience', 'experiences', 'story', 'stories', 'review', 'feedback', 'devotee', 'ಅನುಭವ', 'ಅನಿಸಿಕೆ', 'अनुभव', 'प्रतिक्रिया'])) {
+      const p1 = lang === 'kn'
+        ? 'ಭಕ್ತರ ಅನುಭವಗಳು ಪುಟದಲ್ಲಿ ಕ್ಷೇತ್ರ ದರ್ಶನ, ಕೋಲ-ನೇಮ ಮತ್ತು ಜೀರ್ಣೋದ್ಧಾರದ ಅನುಭವಗಳನ್ನು ಓದಬಹುದು ಹಾಗೂ ನಿಮ್ಮ ಅನುಭವವನ್ನೂ ಹಂಚಿಕೊಳ್ಳಬಹುದು.'
+        : lang === 'hi'
+        ? 'भक्तों के अनुभव पृष्ठ पर आप दर्शन, कोला-नेमा और जीर्णोद्धार से जुड़े अनुभव पढ़ सकते हैं और अपना अनुभव भी साझा कर सकते हैं।'
+        : 'Visit the Devotee Experiences page to read reflections from Tuesday Darshan, Kola & Nema, and Jeernoddhara Seva — or share your own experience.';
+
+      return {
+        paragraphs: [p1],
+        links: [
+          { label: lang === 'kn' ? 'ಅನುಭವಗಳು' : lang === 'hi' ? 'अनुभव देखें' : 'Devotee Experiences', href: resolvePagePath('experiences.html') }
+        ]
+      };
+    }
+
     // Seva / Offerings / Archana
     if (hasAny(['seva', 'offering', 'archana', 'pushparchana', 'naivedya', 'deepa', 'book', 'sponsor', 'ಸೇವೆ', 'ಅರ್ಪಣೆ', 'ನೈವೇದ್ಯ', 'ಪುಷ್ಪಾರ್ಚನ', 'ದೀಪ', 'सेवा', 'अर्पण', 'नैवेद्य', 'अर्चना'])) {
       const p1 = lang === 'kn'
@@ -1628,6 +1644,192 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     renderHistory();
+  })();
+
+  /* =========================================
+     DEVOTEE EXPERIENCES (FILTER, STAR PICKER & SHARE FORM)
+     ========================================= */
+  (function initExperiences() {
+    const grid = document.getElementById('experiences-grid');
+    const form = document.getElementById('experience-form');
+    const filterBtns = document.querySelectorAll('[data-exp-filter]');
+    if (!grid) return;
+
+    const EXP_STORAGE_KEY = 'adi_malara_experiences';
+    const emptyNoticeEl = document.getElementById('experiences-empty');
+    const ratingInput = document.getElementById('exp-rating-input');
+    const starBtns = document.querySelectorAll('.star-pick-btn');
+    const statusEl = document.getElementById('experience-status');
+    let currentFilter = 'all';
+
+    function updateEmptyState(count) {
+      if (emptyNoticeEl) {
+        emptyNoticeEl.style.display = count > 0 ? 'none' : 'block';
+      }
+      grid.style.marginBottom = count > 0 ? '3rem' : '0';
+    }
+
+    const CAT_LABELS = {
+      darshan: { en: 'Tuesday Darshan', kn: 'ಮಂಗಳವಾರ ದರ್ಶನ', hi: 'मंगलवार दर्शन' },
+      kola: { en: 'Kola & Nema', kn: 'ಕೋಲ ಮತ್ತು ನೇಮ', hi: 'कोला एवं नेमा' },
+      jeernoddhara: { en: 'Jeernoddhara Seva', kn: 'ಜೀರ್ಣೋದ್ಧಾರ ಸೇವೆ', hi: 'जीर्णोद्धार सेवा' }
+    };
+
+    function applyFilter(cat) {
+      currentFilter = cat || 'all';
+      grid.querySelectorAll('.experience-card').forEach(card => {
+        const match = currentFilter === 'all' || card.getAttribute('data-exp-cat') === currentFilter;
+        card.style.display = match ? 'flex' : 'none';
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter(btn.getAttribute('data-exp-filter'));
+      });
+    });
+
+    function setStars(val) {
+      const n = Math.max(1, Math.min(5, parseInt(val, 10) || 5));
+      if (ratingInput) ratingInput.value = String(n);
+      starBtns.forEach(b => {
+        const starVal = parseInt(b.getAttribute('data-star'), 10);
+        b.classList.toggle('active', starVal <= n);
+      });
+    }
+
+    starBtns.forEach(btn => {
+      btn.addEventListener('click', () => setStars(btn.getAttribute('data-star')));
+    });
+
+    function loadSavedExperiences() {
+      try {
+        const raw = localStorage.getItem(EXP_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveExperiences(list) {
+      try {
+        localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+
+    function createExperienceCard(exp) {
+      const lang = getSavedLang();
+      const card = document.createElement('article');
+      card.className = 'experience-card';
+      card.setAttribute('data-exp-cat', exp.category || 'darshan');
+      card.setAttribute('data-user-exp', 'true');
+
+      const topWrap = document.createElement('div');
+      const cardTop = document.createElement('div');
+      cardTop.className = 'experience-card-top';
+
+      const tag = document.createElement('span');
+      tag.className = 'experience-tag';
+      const labelObj = CAT_LABELS[exp.category] || {
+        en: 'Devotee Experience',
+        kn: 'ಭಕ್ತರ ಅನುಭವ',
+        hi: 'भक्त अनुभव'
+      };
+      tag.textContent = labelObj[lang] || labelObj.en;
+
+      cardTop.appendChild(tag);
+
+      const quote = document.createElement('p');
+      quote.className = 'experience-quote';
+      quote.style.marginTop = '1rem';
+      quote.textContent = `"${exp.message}"`;
+
+      topWrap.appendChild(cardTop);
+      topWrap.appendChild(quote);
+
+      const author = document.createElement('div');
+      author.className = 'experience-author';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'experience-avatar';
+      avatar.textContent = (exp.name || 'D').charAt(0).toUpperCase();
+
+      const info = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = exp.name;
+      const meta = document.createElement('span');
+      meta.textContent = exp.dateStr || '';
+
+      info.appendChild(strong);
+      info.appendChild(meta);
+      author.appendChild(avatar);
+      author.appendChild(info);
+
+      card.appendChild(topWrap);
+      card.appendChild(author);
+      return card;
+    }
+
+    const savedInitial = loadSavedExperiences();
+    savedInitial.forEach(exp => {
+      grid.prepend(createExperienceCard(exp));
+    });
+    updateEmptyState(savedInitial.length);
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const lang = getSavedLang();
+        const exp = {
+          name: (fd.get('exp_name') || '').toString().trim(),
+          category: '',
+          message: (fd.get('exp_message') || '').toString().trim(),
+          dateStr: new Date().toLocaleDateString()
+        };
+        if (!exp.name || !exp.message) return;
+
+        const saved = loadSavedExperiences();
+        saved.unshift(exp);
+        saveExperiences(saved);
+
+        grid.prepend(createExperienceCard(exp));
+        updateEmptyState(saved.length);
+        applyFilter(currentFilter);
+
+        if (statusEl) {
+          const mailSubject = `Adi Malara Boodu Experience - ${exp.name}`;
+          const mailBody = `Name: ${exp.name}\n\nExperience:\n${exp.message}`;
+          const mailHref = `mailto:kavyasamani1@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+          statusEl.innerHTML = '';
+          const msgSpan = document.createElement('span');
+          msgSpan.textContent = lang === 'kn'
+            ? 'ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ಅನುಭವವನ್ನು ಈ ಪುಟದಲ್ಲಿ ಸೇರಿಸಲಾಗಿದೆ. '
+            : lang === 'hi'
+            ? 'धन्यवाद! आपका अनुभव इस पृष्ठ पर जोड़ दिया गया है। '
+            : 'Thank you! Your experience has been added above. ';
+          const a = document.createElement('a');
+          a.href = mailHref;
+          a.style.color = 'var(--maroon-primary)';
+          a.style.textDecoration = 'underline';
+          a.style.fontWeight = '700';
+          a.textContent = lang === 'kn'
+            ? 'ಆಡಳಿತ ಮಂಡಳಿಗೆ ಇಮೇಲ್ ಕಳುಹಿಸಿ'
+            : lang === 'hi'
+            ? 'प्रशासन को ईमेल भेजें'
+            : 'Email to Administration';
+          statusEl.appendChild(msgSpan);
+          statusEl.appendChild(a);
+          statusEl.classList.add('visible');
+        }
+
+        form.reset();
+        setStars(5);
+      });
+    }
   })();
 
 });
