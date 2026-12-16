@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=24" />
+  <link rel="stylesheet" href="../css/style.css?v=25" />
   <style>
     .admin-login-card {
       max-width: 460px;
@@ -481,14 +481,19 @@
           <h2 style="font-size:1.45rem; margin-bottom:0.35rem;" data-en="Committee Sign In" data-kn="ಸಮಿತಿ ಲಾಗಿನ್" data-hi="समिति लॉगिन">Committee Sign In</h2>
           <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:1.35rem;" data-en="Enter your assigned Admin or Respected Member ID and Passcode to access approvals." data-kn="ಅನುಮೋದನೆಗಳನ್ನು ನಿರ್ವಹಿಸಲು ನಿಮ್ಮ ಆಡಳಿತ ಅಥವಾ ಗೌರವಾನ್ವಿತ ಸದಸ್ಯ ಐಡಿ ಮತ್ತು ಪಾಸ್‌ಕೋಡ್ ನಮೂದಿಸಿ." data-hi="स्वीकृति प्रबंधन के लिए अपनी एडमिन या सम्मानित सदस्य आईडी और पासकोड दर्ज करें।">Enter your assigned Admin or Respected Member ID and Passcode to access approvals.</p>
 
-          <form id="admin-login-form" novalidate>
+          <form id="admin-login-form" autocomplete="off" novalidate>
             <div class="form-group">
               <label for="admin-username" data-en="Member ID / Username *" data-kn="ಸದಸ್ಯ ಐಡಿ / ಯೂಸರ್‌ನೇಮ್ *" data-hi="सदस्य आईडी / यूज़रनेम *">Member ID / Username *</label>
-              <input type="text" id="admin-username" name="username" autocomplete="username" placeholder="e.g. admin or member1" required />
+              <input type="text" id="admin-username" name="username" autocomplete="off" placeholder="e.g. admin or member1" required />
             </div>
             <div class="form-group">
               <label for="admin-passcode" data-en="Passcode *" data-kn="ಪಾಸ್‌ಕೋಡ್ *" data-hi="पासकोड *">Passcode *</label>
-              <input type="password" id="admin-passcode" name="passcode" autocomplete="current-password" placeholder="Enter passcode" required />
+              <div style="position:relative; display:flex; align-items:center;">
+                <input type="password" id="admin-passcode" name="passcode" autocomplete="new-password" placeholder="Enter passcode" required style="padding-right:44px;" />
+                <button type="button" id="toggle-admin-pass" aria-label="Show or hide passcode" style="position:absolute; right:10px; background:none; border:none; color:var(--maroon-primary); cursor:pointer; padding:4px 6px; font-size:0.95rem;">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
             </div>
             <div id="admin-login-error" class="kanike-field-error" role="alert" aria-live="polite" style="margin-bottom:0.9rem;"></div>
             <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
@@ -692,6 +697,6 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="../js/main.js?v=41"></script>
+  <script src="../js/main.js?v=42"></script>
 </body>
 </html>

@@ -3392,7 +3392,8 @@ p:last-child {
   color: #b91c1c;
 }
 
-.kanike-field-error.visible {
+.kanike-field-error.visible,
+.kanike-field-error:not(:empty) {
   display: block;
 }
 

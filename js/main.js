@@ -2874,9 +2874,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const filterState = { photos: 'pending', payments: 'pending', queries: 'pending', paymentSearch: '' };
     const loginErrorEl = document.getElementById('admin-login-error');
+    const usernameInput = document.getElementById('admin-username');
+    const passcodeInput = document.getElementById('admin-passcode');
+    const togglePassBtn = document.getElementById('toggle-admin-pass');
     const logoutBtn = document.getElementById('admin-logout-btn');
     const refreshBtn = document.getElementById('admin-refresh-btn');
     const paymentSearchEl = document.getElementById('admin-payment-search');
+
+    if (togglePassBtn && passcodeInput) {
+      togglePassBtn.addEventListener('click', () => {
+        const show = passcodeInput.type === 'password';
+        passcodeInput.type = show ? 'text' : 'password';
+        togglePassBtn.innerHTML = show ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+      });
+    }
 
     function updateKpis() {
       const photos = readStore(KEYS.photos);
@@ -3424,25 +3435,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (loginErrorEl) loginErrorEl.textContent = '';
-      const fd = new FormData(loginForm);
-      const user = (fd.get('username') || '').toString().trim().toLowerCase();
-      const pass = (fd.get('passcode') || '').toString();
-
-      const members = await ensureDefaultMembers();
-      const matched = members.find(m => m.username.toLowerCase() === user);
-      const ok = matched ? await verifyPasscode(pass, matched.passHash) : false;
-
-      if (!ok) {
-        if (loginErrorEl) {
-          loginErrorEl.textContent = 'Invalid Member ID or Passcode. Access restricted to authorized Admins & Respected Members.';
-        }
-        return;
+      if (loginErrorEl) {
+        loginErrorEl.textContent = '';
+        loginErrorEl.classList.remove('visible');
       }
+      try {
+        const user = ((usernameInput && usernameInput.value) || '').trim().toLowerCase();
+        const pass = (passcodeInput && passcodeInput.value) || '';
 
-      const sess = { id: matched.id, username: matched.username, name: matched.name, role: matched.role, loggedInAt: new Date().toISOString() };
-      setSession(sess);
-      showDashboard(sess);
+        const members = await ensureDefaultMembers();
+        const matched = members.find(m => m.username && m.username.toLowerCase() === user);
+        const ok = matched ? await verifyPasscode(pass, matched.passHash) : false;
+
+        if (!ok) {
+          if (loginErrorEl) {
+            loginErrorEl.textContent = 'Invalid Member ID or Passcode. Please clear any autofilled text and enter your assigned credentials.';
+            loginErrorEl.classList.add('visible');
+          }
+          return;
+        }
+
+        const sess = { id: matched.id, username: matched.username, name: matched.name, role: matched.role, loggedInAt: new Date().toISOString() };
+        setSession(sess);
+        showDashboard(sess);
+      } catch (err) {
+        if (loginErrorEl) {
+          loginErrorEl.textContent = 'Sign in failed. Please refresh the page and try again.';
+          loginErrorEl.classList.add('visible');
+        }
+      }
     });
 
     ensureDefaultMembers().then(() => {
