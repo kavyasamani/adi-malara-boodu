@@ -7,7 +7,7 @@
   <title>E-Kanike (Digital Offerings) | Adhi Malaraya Daivasthana</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="../css/style.css?v=13" />
+  <link rel="stylesheet" href="../css/style.css?v=14" />
 </head>
 <body>
   <div class="nav-overlay"></div>
@@ -216,14 +216,16 @@
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.9rem;">
               <div class="form-group">
                 <label data-en="Payment Mode" data-kn="ಪಾವತಿ ವಿಧಾನ" data-hi="भुगतान माध्यम">Payment Mode</label>
-                <select name="mode">
+                <select name="mode" id="kanike-mode-select">
                   <option value="UPI Scan & Pay">UPI Scan &amp; Pay</option>
                   <option value="Bank Transfer (NEFT/IMPS)">Bank Transfer (NEFT/IMPS)</option>
                 </select>
               </div>
               <div class="form-group">
                 <label data-en="UTR / Transaction Ref *" data-kn="UTR / ವಹಿವಾಟು ಸಂಖ್ಯೆ *" data-hi="UTR / ट्रांजैक्शन नंबर *">UTR / Transaction Ref *</label>
-                <input type="text" name="utr" placeholder="e.g., 412345678901" data-placeholder-en="e.g., 412345678901" data-placeholder-kn="ಉದಾ: 412345678901" data-placeholder-hi="जैसे: 412345678901" required />
+                <input type="text" id="kanike-utr-input" name="utr" maxlength="30" placeholder="12-digit UTR (e.g. 535184920145)" data-placeholder-en="12-digit UTR (e.g. 535184920145)" data-placeholder-kn="12 ಅಂಕಿಯ UTR ಸಂಖ್ಯೆ" data-placeholder-hi="12 अंकों का UTR नंबर" required />
+                <small class="kanike-field-hint" data-en="UPI: 12-digit UTR / Ref No. · Bank: 12–22 char UTR" data-kn="ಯುಪಿಐ: 12 ಅಂಕಿಯ UTR · ಬ್ಯಾಂಕ್: 12–22 ಅಕ್ಷರ/ಅಂಕಿಯ UTR" data-hi="यूपीआई: 12 अंकों का UTR · बैंक: 12–22 अक्षर/अंक UTR">UPI: 12-digit UTR / Ref No. · Bank: 12–22 char UTR</small>
+                <div id="kanike-utr-error" class="kanike-field-error" role="alert" aria-live="polite"></div>
               </div>
             </div>
             <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
@@ -317,6 +319,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=24"></script>
+  <script src="../js/main.js?v=25"></script>
 </body>
 </html>

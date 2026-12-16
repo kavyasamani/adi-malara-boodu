@@ -1583,9 +1583,95 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
+    const utrInput = document.getElementById('kanike-utr-input');
+    const utrErrorEl = document.getElementById('kanike-utr-error');
+
+    function setUtrError(msg) {
+      if (utrInput) {
+        utrInput.classList.toggle('kanike-input-invalid', !!msg);
+      }
+      if (utrErrorEl) {
+        utrErrorEl.textContent = msg || '';
+        utrErrorEl.classList.toggle('visible', !!msg);
+      }
+    }
+
+    function validateTransactionRef(utrRaw, mode, existingList, lang) {
+      const utr = (utrRaw || '').trim();
+      const isBank = (mode || '').toLowerCase().includes('bank');
+
+      const dummySequences = [
+        '012345678901', '123456789012', '234567890123',
+        '987654321098', '123456789000', '111122223333'
+      ];
+
+      if (!utr || !/^[A-Za-z0-9]+$/.test(utr)) {
+        return lang === 'kn'
+          ? 'ಅಮಾನ್ಯ ವಹಿವಾಟು ಸಂಖ್ಯೆ. ಸ್ಪೇಸ್ ಅಥವಾ ವಿಶೇಷ ಚಿಹ್ನೆಗಳಿಲ್ಲದೆ ಮಾನ್ಯ UTR ನಮೂದಿಸಿ.'
+          : lang === 'hi'
+          ? 'अमान्य ट्रांजैक्शन आईडी। बिना स्पेस के सही UTR नंबर दर्ज करें।'
+          : 'Invalid Transaction ID. Enter only letters/digits without spaces or symbols.';
+      }
+
+      if (!isBank) {
+        if (!/^\d{12}$/.test(utr)) {
+          return lang === 'kn'
+            ? 'ಅಮಾನ್ಯ ಯುಪಿಐ UTR ಸಂಖ್ಯೆ. ದಯವಿಟ್ಟು 12 ಅಂಕಿಯ ನಿಖರ UPI UTR ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.'
+            : lang === 'hi'
+            ? 'अमान्य यूपीआई UTR। कृपया 12 अंकों की सही UPI UTR / ट्रांजैक्शन आईडी दर्ज करें।'
+            : 'Invalid UPI Transaction ID. Please enter a valid 12-digit UPI UTR / Ref number.';
+        }
+      } else {
+        const digitCount = (utr.match(/\d/g) || []).length;
+        if (!/^[A-Za-z0-9]{12,22}$/.test(utr) || digitCount < 6) {
+          return lang === 'kn'
+            ? 'ಅಮಾನ್ಯ ಬ್ಯಾಂಕ್ UTR ಸಂಖ್ಯೆ. 12–22 ಅಕ್ಷರ/ಅಂಕಿಗಳ ಮಾನ್ಯ NEFT/IMPS UTR ನಮೂದಿಸಿ.'
+            : lang === 'hi'
+            ? 'अमान्य बैंक UTR। कृपया 12–22 अक्षरों/अंकों का सही NEFT/IMPS UTR दर्ज करें।'
+            : 'Invalid Bank UTR. Please enter a valid 12–22 character NEFT/IMPS UTR number.';
+        }
+      }
+
+      if (/^(.)\1+$/.test(utr) || dummySequences.includes(utr)) {
+        return lang === 'kn'
+          ? 'ಅಮಾನ್ಯ ವಹಿವಾಟು ಸಂಖ್ಯೆ. ದಯವಿಟ್ಟು ನಿಜವಾದ ಪಾವತಿ UTR ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.'
+          : lang === 'hi'
+          ? 'अमान्य ट्रांजैक्शन आईडी। कृपया वास्तविक भुगतान UTR नंबर दर्ज करें।'
+          : 'Invalid Transaction ID. Please enter your actual payment UTR number.';
+      }
+
+      const duplicate = existingList.some(r => r.utr && r.utr.toLowerCase() === utr.toLowerCase());
+      if (duplicate) {
+        return lang === 'kn'
+          ? 'ಈ UTR / ವಹಿವಾಟು ಸಂಖ್ಯೆಯನ್ನು ಈಗಾಗಲೇ ಬಳಸಲಾಗಿದೆ.'
+          : lang === 'hi'
+          ? 'यह UTR / ट्रांजैक्शन आईडी पहले ही उपयोग की जा चुकी है।'
+          : 'Invalid: This UTR / Transaction ID has already been recorded.';
+      }
+
+      return '';
+    }
+
+    if (utrInput) {
+      utrInput.addEventListener('input', () => setUtrError(''));
+    }
+
     receiptForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(receiptForm);
+      const lang = getSavedLang();
+      const modeVal = (fd.get('mode') || '').toString().trim();
+      const utrVal = (fd.get('utr') || '').toString().trim();
+      const existing = loadReceipts();
+
+      const utrErr = validateTransactionRef(utrVal, modeVal, existing, lang);
+      if (utrErr) {
+        setUtrError(utrErr);
+        if (utrInput) utrInput.focus();
+        return;
+      }
+      setUtrError('');
+
       const year = new Date().getFullYear();
       const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
       const rec = {
@@ -1595,11 +1681,10 @@ document.addEventListener('DOMContentLoaded', function () {
         contact: (fd.get('devotee_contact') || '').toString().trim(),
         purpose: (fd.get('purpose') || '').toString().trim(),
         amount: (fd.get('amount') || '').toString().trim(),
-        mode: (fd.get('mode') || '').toString().trim(),
-        utr: (fd.get('utr') || '').toString().trim()
+        mode: modeVal,
+        utr: utrVal
       };
 
-      const existing = loadReceipts();
       existing.unshift(rec);
       saveReceipts(existing);
       renderReceiptBox(rec);
