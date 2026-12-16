@@ -30,6 +30,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  let updateChatbotLanguage = null;
+
   function applyLanguage(lang) {
     const activeLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
     document.documentElement.lang = activeLang;
@@ -67,6 +69,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     updateDarshanStatus(activeLang);
+    if (typeof updateChatbotLanguage === 'function') {
+      updateChatbotLanguage(activeLang);
+    }
 
     try {
       localStorage.setItem(LANG_STORAGE_KEY, activeLang);
@@ -682,5 +687,514 @@ document.addEventListener('DOMContentLoaded', function () {
       );
     });
   }
+
+  /* =========================================
+     TRILINGUAL TEMPLE CHATBOT ASSISTANT
+     ========================================= */
+  const mainScriptEl = document.querySelector('script[src*="main.js"]');
+  const isSubPage = !!(mainScriptEl && mainScriptEl.getAttribute('src').startsWith('../'));
+  const resolvePagePath = (pagePath) => {
+    if (pagePath === 'index.html') return isSubPage ? '../index.html' : 'index.html';
+    return isSubPage ? pagePath : 'pages/' + pagePath;
+  };
+
+  const CHATBOT_COPY = {
+    en: {
+      fabLabel: 'Ask Temple Guide',
+      title: 'Daivasthana Guide',
+      subtitle: 'Adi Malara Boodu Assistant',
+      placeholder: 'Ask about timings, location, seva...',
+      sendLabel: 'Send message',
+      resetLabel: 'Reset chat',
+      closeLabel: 'Close chat',
+      welcome: [
+        'Namaskara! Welcome to Sri Adi Malara Boodu – Adhi Malaraya Daivasthana, Malarabeedu, Salethoor.',
+        'How can I assist you today? You can ask about Tuesday Darshan & Pooja timings, directions, Sevas, Jeernoddhara updates, or annual Kola & Nema.'
+      ],
+      chips: [
+        { query: 'Pooja & Darshan timings', label: '🕒 Pooja Timings' },
+        { query: 'Is the temple open today?', label: '📅 Open Today?' },
+        { query: 'Location and Google Maps directions', label: '📍 Location & Map' },
+        { query: 'Seva and offerings', label: '🪔 Seva & Offerings' },
+        { query: 'Jeernoddhara renovation updates', label: '🛕 Jeernoddhara' },
+        { query: 'Annual Kola and Nema festivals', label: '🥁 Kola & Nema' },
+        { query: 'Contact administration', label: '✉️ Contact' }
+      ],
+      fallback: [
+        'I can help you with information about Adhi Malaraya Daivasthana — including Tuesday Pooja timings, directions to Salethoor, Sevas, Jeernoddhara updates, annual Kola/Nema, and administration contact.',
+        'Try tapping one of the quick topics below, or reach out via our Contact page for specific inquiries.'
+      ]
+    },
+    kn: {
+      fabLabel: 'ಕ್ಷೇತ್ರ ಸಹಾಯಕ',
+      title: 'ದೈವಸ್ಥಾನ ಮಾರ್ಗದರ್ಶಿ',
+      subtitle: 'ಆದಿ ಮಲಾರ ಬೂಡು ಸಹಾಯಕ',
+      placeholder: 'ಪೂಜೆ ಸಮಯ, ಸ್ಥಳ, ಸೇವೆ ಬಗ್ಗೆ ಕೇಳಿ...',
+      sendLabel: 'ಸಂದೇಶ ಕಳುಹಿಸಿ',
+      resetLabel: 'ಚಾಟ್ ಮರುಹೊಂದಿಸಿ',
+      closeLabel: 'ಚಾಟ್ ಮುಚ್ಚಿ',
+      welcome: [
+        'ನಮಸ್ಕಾರ! ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ, ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು ಜಾಲತಾಣಕ್ಕೆ ಸ್ವಾಗತ.',
+        'ಮಂಗಳವಾರದ ದರ್ಶನ ಮತ್ತು ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ, ಸ್ಥಳ, ಸೇವೆಗಳು, ಜೀರ್ಣೋದ್ಧಾರ ಪ್ರಗತಿ ಅಥವಾ ವಾರ್ಷಿಕ ಕೋಲ/ನೇಮದ ಬಗ್ಗೆ ನನ್ನನ್ನು ಕೇಳಬಹುದು.'
+      ],
+      chips: [
+        { query: 'ಪೂಜೆ ಮತ್ತು ದರ್ಶನ ಸಮಯ', label: '🕒 ಪೂಜೆ ಸಮಯ' },
+        { query: 'ಇಂದು ದರ್ಶನಕ್ಕೆ ತೆರೆದಿದೆಯೇ?', label: '📅 ಇಂದು ತೆರೆದಿದೆಯೇ?' },
+        { query: 'ಸ್ಥಳ ಮತ್ತು ಗೂಗಲ್ ನಕ್ಷೆ ದಾರಿ', label: '📍 ಸ್ಥಳ ಮತ್ತು ನಕ್ಷೆ' },
+        { query: 'ಸೇವೆ ಮತ್ತು ಅರ್ಪಣೆ', label: '🪔 ಸೇವೆಗಳು' },
+        { query: 'ಜೀರ್ಣೋದ್ಧಾರ ಪ್ರಗತಿ ಮಾಹಿತಿ', label: '🛕 ಜೀರ್ಣೋದ್ಧಾರ' },
+        { query: 'ವಾರ್ಷಿಕ ಕೋಲ ಮತ್ತು ನೇಮ', label: '🥁 ಕೋಲ ಮತ್ತು ನೇಮ' },
+        { query: 'ಆಡಳಿತ ಮಂಡಳಿ ಸಂಪರ್ಕ', label: '✉️ ಸಂಪರ್ಕಿಸಿ' }
+      ],
+      fallback: [
+        'ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನದ ಮಂಗಳವಾರದ ಪೂಜೆ ಸಮಯ, ಸಾಲೆತ್ತೂರು ದಾರಿ, ಸೇವೆಗಳು, ಜೀರ್ಣೋದ್ಧಾರ ಹಾಗೂ ವಾರ್ಷಿಕ ಕೋಲ/ನೇಮದ ಮಾಹಿತಿಗಾಗಿ ನಾನು ಸಹಾಯ ಮಾಡಬಲ್ಲೆ.',
+        'ಕೆಳಗಿನ ವಿಷಯಗಳಲ್ಲಿ ಒಂದನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ವಿಶೇಷ ವಿಚಾರಣೆಗಾಗಿ ಸಂಪರ್ಕ ಪುಟವನ್ನು ಬಳಸಿ.'
+      ]
+    },
+    hi: {
+      fabLabel: 'मंदिर मार्गदर्शक',
+      title: 'दैवस्थान मार्गदर्शक',
+      subtitle: 'आदि मलार बूड़ू सहायक',
+      placeholder: 'पूजा समय, स्थान, सेवा के बारे में पूछें...',
+      sendLabel: 'संदेश भेजें',
+      resetLabel: 'चैट रीसेट करें',
+      closeLabel: 'चैट बंद करें',
+      welcome: [
+        'नमस्कार! श्री आदि मलार बूड़ू – आदि मलराय दैवस्थान, मलारबीडु, सालेत्तूर में आपका स्वागत है।',
+        'आप मंगलवार दर्शन एवं पूजा समय, स्थान व मार्ग, सेवाएँ, जीर्णोद्धार अद्यतन या वार्षिक कोला/नेमा के बारे में पूछ सकते हैं।'
+      ],
+      chips: [
+        { query: 'पूजा और दर्शन समय', label: '🕒 पूजा समय' },
+        { query: 'क्या आज मंदिर खुला है?', label: '📅 आज खुला है?' },
+        { query: 'स्थान और गूगल मैप्स मार्ग', label: '📍 स्थान एवं मैप' },
+        { query: 'सेवा और अर्पण', label: '🪔 सेवाएँ' },
+        { query: 'जीर्णोद्धार अद्यतन', label: '🛕 जीर्णोद्धार' },
+        { query: 'वार्षिक कोला और नेमा', label: '🥁 कोला एवं नेमा' },
+        { query: 'प्रशासन संपर्क', label: '✉️ संपर्क करें' }
+      ],
+      fallback: [
+        'मैं आपको आदि मलराय दैवस्थान के मंगलवार पूजा समय, सालेत्तूर मार्ग, सेवाओं, जीर्णोद्धार कार्य, वार्षिक कोला/नेमा और संपर्क विवरण की जानकारी दे सकता हूँ।',
+        'कृपया नीचे दिए गए त्वरित विकल्पों में से चुनें या विस्तृत पूछताछ के लिए संपर्क पृष्ठ देखें।'
+      ]
+    }
+  };
+
+  function getChatbotResponse(rawQuery, lang) {
+    const q = (rawQuery || '').toLowerCase().trim();
+    const now = new Date();
+    const isTuesday = now.getDay() === 2;
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=12.763126,75.006875&travelmode=driving';
+
+    const hasAny = (words) => words.some(w => q.includes(w));
+
+    // Greeting
+    if (/^(hi|hello|hey|namaste|namaskara|namaskar|hola|hii+|ನಮಸ್ಕಾರ|नमस्ते|नमस्कार)[!.\s]*$/i.test(q)) {
+      return {
+        paragraphs: CHATBOT_COPY[lang].welcome,
+        links: [
+          { label: lang === 'kn' ? 'ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ' : lang === 'hi' ? 'पूजा समय' : 'Pooja Timings', href: resolvePagePath('pooja.html') },
+          { label: lang === 'kn' ? 'ಸಂಪರ್ಕಿಸಿ' : lang === 'hi' ? 'संपर्क करें' : 'Contact Us', href: resolvePagePath('contact.html') }
+        ]
+      };
+    }
+
+    // Live Today status / Open / Timings / Pooja Schedule
+    if (hasAny(['today', 'open', 'close', 'timing', 'time', 'schedule', 'hour', 'tuesday', 'darshan', 'pooja', 'puja', 'ಪೂಜೆ', 'ದರ್ಶನ', 'ಸಮಯ', 'ಮಂಗಳವಾರ', 'ಇಂದು', 'ತೆರೆದ', 'पूजा', 'दर्शन', 'समय', 'मंगलवार', 'आज', 'खुला'])) {
+      let todayNote = '';
+      if (isTuesday) {
+        todayNote = mins < 840
+          ? (lang === 'kn'
+            ? 'ಇಂದು ಮಂಗಳವಾರ ಆಗಿರುವುದರಿಂದ ದೈವಸ್ಥಾನವು ದರ್ಶನಕ್ಕೆ ತೆರೆದಿದೆ (ಮಧ್ಯಾಹ್ನ 12:00 ಗಂಟೆಗೆ ಪೂಜೆ).'
+            : lang === 'hi'
+            ? 'आज मंगलवार है, इसलिए दैवस्थान दर्शन के लिए खुला है (दोपहर 12:00 बजे पूजा)।'
+            : 'Today is Tuesday — the Daivasthana is open today for Darshan, with Pooja at 12:00 PM.')
+          : (lang === 'kn'
+            ? 'ಇಂದು ಮಂಗಳವಾರದ ಮಧ್ಯಾಹ್ನದ ಪೂಜೆ ಪೂರ್ಣಗೊಂಡಿದೆ. ಮುಂದಿನ ದರ್ಶನ ಮತ್ತು ಪೂಜೆ ಮುಂದಿನ ಮಂಗಳವಾರ ಮಧ್ಯಾಹ್ನ 12:00 ಗಂಟೆಗೆ.'
+            : lang === 'hi'
+            ? 'आज मंगलवार की दोपहर की पूजा संपन्न हो चुकी है। अगला दर्शन एवं पूजा अगले मंगलवार दोपहर 12:00 बजे होगी।'
+            : 'Today’s Tuesday 12:00 PM Pooja has concluded. Next Darshan & Pooja is next Tuesday at 12:00 PM.');
+      } else {
+        todayNote = lang === 'kn'
+          ? 'ಇಂದು ದೈನಂದಿನ ದರ್ಶನಕ್ಕೆ ಮುಚ್ಚಲಾಗಿದೆ. ಶ್ರೀ ಕ್ಷೇತ್ರವು ಪ್ರತಿ ಮಂಗಳವಾರ ಮಾತ್ರ ತೆರೆದಿರುತ್ತದೆ.'
+          : lang === 'hi'
+          ? 'आज नियमित दर्शन के लिए बंद है। दैवस्थान केवल प्रत्येक मंगलवार को खुलता है।'
+          : 'The Daivasthana is closed today. It is open exclusively on Tuesdays for Darshan.';
+      }
+
+      const regularInfo = lang === 'kn'
+        ? 'ನಿಯಮಿತ ವೇಳಾಪಟ್ಟಿ: ಪ್ರತಿ ಮಂಗಳವಾರ ಮಾತ್ರ ದರ್ಶನ · ಮಧ್ಯಾಹ್ನ 12:00 ಗಂಟೆಗೆ ಪೂಜೆ ಮತ್ತು ನೈವೇದ್ಯ (ಸೋಮ, ಬುಧ–ಭಾನು ಮುಚ್ಚಲಾಗಿದೆ).'
+        : lang === 'hi'
+        ? 'नियमित समय: केवल मंगलवार को दर्शन · दोपहर 12:00 बजे पूजा एवं नैवेद्य (अन्य दिन बंद)।'
+        : 'Regular Schedule: Open only on Tuesdays for Darshan, with sacred Pooja & Naivedya at 12:00 PM (closed Mon, Wed–Sun unless announced for special festivals).';
+
+      return {
+        paragraphs: [todayNote, regularInfo],
+        links: [
+          { label: lang === 'kn' ? 'ಪೂರ್ಣ ಪೂಜಾ ವೇಳಾಪಟ್ಟಿ' : lang === 'hi' ? 'पूर्ण पूजा समय-सारणी' : 'View Pooja Schedule', href: resolvePagePath('pooja.html') }
+        ]
+      };
+    }
+
+    // Location / Directions / Map / Address / Distance
+    if (hasAny(['location', 'address', 'where', 'map', 'direction', 'route', 'distance', 'reach', 'salethoor', 'yenmoor', 'bantwal', 'ಸ್ಥಳ', 'ವಿಳಾಸ', 'ನಕ್ಷೆ', 'ದಾರಿ', 'ದೂರ', 'ಸಾಲೆತ್ತೂರು', 'स्थान', 'पता', 'मैप', 'रास्ता', 'दूरी', 'सालेत्तूर'])) {
+      const p1 = lang === 'kn'
+        ? 'ವಿಳಾಸ: ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು (ಮಲರಾಯ ಆದಿಸ್ಥಾನ), ಯೆನ್ಮೂರು, ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು, ಬಂಟ್ವಾಳ ತಾಲೂಕು, ದಕ್ಷಿಣ ಕನ್ನಡ, ಕರ್ನಾಟಕ 574323.'
+        : lang === 'hi'
+        ? 'पता: श्री आदि मलार बूड़ू (मलराय आदिस्थान), येनमूर, मलारबीडु, सालेत्तूर, बंटवाल, दक्षिण कन्नड़, कर्नाटक 574323।'
+        : 'Address: Adi Malara Boodu (Malaraya Aadisthana), Yenmoor, Malarabeedu, Salethoor, Bantwal Taluk, Dakshina Kannada, Karnataka 574323.';
+      const p2 = lang === 'kn'
+        ? 'ಸಂಪರ್ಕ ಪುಟದಲ್ಲಿ ನಿಮ್ಮ ಊರನ್ನು ನಮೂದಿಸಿ ಅಂದಾಜು ರಸ್ತೆ ದೂರವನ್ನು ನೋಡಬಹುದು ಅಥವಾ ನೇರವಾಗಿ ಗೂಗಲ್ ನಕ್ಷೆ ತೆರೆಯಬಹುದು.'
+        : lang === 'hi'
+        ? 'आप संपर्क पृष्ठ पर अपना शहर दर्ज कर अनुमानित दूरी देख सकते हैं या सीधे गूगल मैप्स खोल सकते हैं।'
+        : 'You can open Google Maps directly below or use the Distance Finder on our Contact page.';
+
+      return {
+        paragraphs: [p1, p2],
+        links: [
+          { label: lang === 'kn' ? 'ಗೂಗಲ್ ನಕ್ಷೆ ತೆರೆಯಿರಿ' : lang === 'hi' ? 'गूगल मैप्स खोलें' : 'Open Google Maps', href: mapsUrl, external: true },
+          { label: lang === 'kn' ? 'ದೂರ ಪರಿಶೀಲಿಸಿ' : lang === 'hi' ? 'दूरी देखें' : 'Distance Finder', href: resolvePagePath('contact.html') + '#map-directions' }
+        ]
+      };
+    }
+
+    // Seva / Offerings / Archana
+    if (hasAny(['seva', 'offering', 'archana', 'pushparchana', 'naivedya', 'deepa', 'book', 'sponsor', 'ಸೇವೆ', 'ಅರ್ಪಣೆ', 'ನೈವೇದ್ಯ', 'ಪುಷ್ಪಾರ್ಚನ', 'ದೀಪ', 'सेवा', 'अर्पण', 'नैवेद्य', 'अर्चना'])) {
+      const p1 = lang === 'kn'
+        ? 'ಭಕ್ತರು ಪುಷ್ಪಾರ್ಚನ, ನೈವೇದ್ಯ ಸೇವೆ ಮತ್ತು ದೀಪ ಸೇವೆ ಸೇರಿದಂತೆ ವಿವಿಧ ಸೇವೆಗಳಲ್ಲಿ ಪಾಲ್ಗೊಳ್ಳಬಹುದು.'
+        : lang === 'hi'
+        ? 'भक्त पुष्पार्चना, नैवेद्य सेवा और दीप सेवा सहित विभिन्न सेवाओं में भाग ले सकते हैं।'
+        : 'Devotees may participate through Pushparchana (flower offerings), Naivedya Seva (sacred food offering), and Deepa Seva (lamp offering).';
+      const p2 = lang === 'kn'
+        ? 'ಸೇವಾ ನೋಂದಣಿ ಮತ್ತು ವಿಚಾರಣೆಗಾಗಿ ಸಂಪರ್ಕ ಪುಟದಲ್ಲಿರುವ ವಿಚಾರಣಾ ಪತ್ರವನ್ನು ಭರ್ತಿ ಮಾಡಿ ಅಥವಾ kavyasamani1@gmail.com ಗೆ ಇಮೇಲ್ ಮಾಡಿ.'
+        : lang === 'hi'
+        ? 'सेवा बुकिंग या पूछताछ के लिए संपर्क पृष्ठ पर फॉर्म भरें या kavyasamani1@gmail.com पर ईमेल करें।'
+        : 'To inquire or book a Seva, please submit the inquiry form on the Contact page or email kavyasamani1@gmail.com.';
+
+      return {
+        paragraphs: [p1, p2],
+        links: [
+          { label: lang === 'kn' ? 'ಸೇವೆಗಳನ್ನು ನೋಡಿ' : lang === 'hi' ? 'सेवाएँ देखें' : 'View Sevas', href: resolvePagePath('pooja.html') + '#services' },
+          { label: lang === 'kn' ? 'ಸೇವಾ ವಿಚಾರಣೆ' : lang === 'hi' ? 'सेवा पूछताछ' : 'Seva Inquiry', href: resolvePagePath('contact.html') }
+        ]
+      };
+    }
+
+    // Jeernoddhara / Renovation
+    if (hasAny(['jeernoddhara', 'jeernodhara', 'renovation', 'restoration', 'donation', 'donate', 'support', 'rebuild', 'pratishtha', 'ಜೀರ್ಣೋದ್ಧಾರ', 'ಪುನರ್ ನಿರ್ಮಾಣ', 'ದಾನ', 'ಪ್ರಗತಿ', 'जीर्णोद्धार', 'पुनर्निर्माण', 'दान', 'प्रगति'])) {
+      const p1 = lang === 'kn'
+        ? 'ಜೀರ್ಣೋದ್ಧಾರ ಪ್ರಗತಿ: ಪಾಯ ಮತ್ತು ಮೂಲ ರಚನಾ ಕಾಮಗಾರಿ 100% ಪೂರ್ಣಗೊಂಡಿದ್ದು, ಗರ್ಭಗುಡಿ ಪುನರ್ ನಿರ್ಮಾಣ 65% ಪ್ರಗತಿಯಲ್ಲಿದೆ ಹಾಗೂ ಮಂಟಪದ ಮರದ ಕೆತ್ತನೆ ಹಂತ 2 ರಲ್ಲಿದೆ.'
+        : lang === 'hi'
+        ? 'जीर्णोद्धार प्रगति: नींव एवं संरचनात्मक कार्य 100% पूर्ण हो चुका है, गर्भगृह पुनर्निर्माण 65% पर है तथा मंडप काष्ठकला चरण 2 में है।'
+        : 'Jeernoddhara Progress: Foundation & Structural Reinforcement is 100% complete, Garbhagriha & Sanctum Restoration is at 65%, and Mandapa Woodwork & Decorative Motifs is in Phase 2.';
+      const p2 = lang === 'kn'
+        ? 'ಭಕ್ತರು ಮತ್ತು ಕುಟುಂಬಸ್ಥರು ಈ ಪವಿತ್ರ ಪುನರ್ ನಿರ್ಮಾಣ ಸೇವೆಯಲ್ಲಿ ಸಹಕರಿಸಬಹುದು.'
+        : lang === 'hi'
+        ? 'भक्त और परिवार इस पावन पुनर्निर्माण सेवा में सहयोग कर सकते हैं।'
+        : 'Devotees and patrons wishing to support the restoration can reach out via the Contact page.';
+
+      return {
+        paragraphs: [p1, p2],
+        links: [
+          { label: lang === 'kn' ? 'ಜೀರ್ಣೋದ್ಧಾರ ವಿವರ' : lang === 'hi' ? 'जीर्णोद्धार विवरण' : 'Jeernoddhara Updates', href: resolvePagePath('jeernodhara.html') },
+          { label: lang === 'kn' ? 'ಸಹಾಯ / ಸಂಪರ್ಕ' : lang === 'hi' ? 'सहयोग / संपर्क' : 'Support Restoration', href: resolvePagePath('contact.html') }
+        ]
+      };
+    }
+
+    // Annual Occasions / Kola / Nema / Festivals
+    if (hasAny(['kola', 'nema', 'festival', 'occasion', 'event', 'utsava', 'navratri', 'annasantarpana', 'ಕೋಲ', 'ನೇಮ', 'ಉತ್ಸವ', 'ಹಬ್ಬ', 'ನವರಾತ್ರಿ', 'कोला', 'नेमा', 'उत्सव', 'पर्व', 'त्योहार'])) {
+      const p1 = lang === 'kn'
+        ? 'ಪ್ರಮುಖ ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು: ಶ್ರೀ ಆದಿ ಮಲರಾಯ ಕೋಲ (ರಾತ್ರಿಯಿಡೀ ನಡೆಯುವ ಪವಿತ್ರ ಆಚರಣೆ), ನೇಮ ಉತ್ಸವ, ಗ್ರಾಮೋತ್ಸವ (ಅನ್ನಸಂತರ್ಪಣೆ ಸಹಿತ), ನವರಾತ್ರಿ ಮತ್ತು ಮುಂಬರುವ ಜೀರ್ಣೋದ್ಧಾರ ಪ್ರತಿಷ್ಠಾ ಮಹೋತ್ಸವ.'
+        : lang === 'hi'
+        ? 'प्रमुख वार्षिक उत्सव: श्री आदि मलराय कोला, नेमा उत्सव, ग्रामोत्सव (अन्नसंतर्पण सहित), नवरात्रि तथा आगामी जीर्णोद्धार प्रतिष्ठा महोत्सव।'
+        : 'Major Annual Occasions: Adhi Malaraya Kola (overnight sacred ritual with Paddanas and Tembr drums), Nema Utsava, Village Utsava (with Annasantarpana community feast), Navratri, and the upcoming Jeernoddhara Pratishtha Mahotsava.';
+      const p2 = lang === 'kn'
+        ? 'ನಿಖರ ದಿನಾಂಕಗಳನ್ನು ಆಡಳಿತ ಮಂಡಳಿ ಪ್ರಕಟಿಸಲಿದೆ.'
+        : lang === 'hi'
+        ? 'सटीक तिथियाँ दैवस्थान प्रशासन द्वारा घोषित की जाएंगी।'
+        : 'Exact upcoming festival dates are confirmed and announced by the Daivasthana administration.';
+
+      return {
+        paragraphs: [p1, p2],
+        links: [
+          { label: lang === 'kn' ? 'ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು' : lang === 'hi' ? 'वार्षिक उत्सव' : 'Annual Occasions', href: resolvePagePath('occasions.html') }
+        ]
+      };
+    }
+
+    // History / Heritage / Daiva / Tulunadu
+    if (hasAny(['history', 'heritage', 'daiva', 'malaraya', 'tulunadu', 'tulu', 'malara', 'boodu', 'tradition', 'about', 'ಇತಿಹಾಸ', 'ಪರಂಪರೆ', 'ದೈವ', 'ತುಳುನಾಡು', 'इतिहास', 'विरासत', 'दैव', 'तुलुनाडु', 'परंपरा'])) {
+      const p1 = lang === 'kn'
+        ? 'ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು ತುಳುನಾಡಿನ ಸಾಲೆತ್ತೂರು ಗ್ರಾಮದ ಮಲಾರಬೀಡಿನಲ್ಲಿರುವ ಪ್ರಾಚೀನ ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನವಾಗಿದೆ. ಇದು ತಲೆತಲಾಂತರಗಳಿಂದ ತುಳು ದೈವಾರಾಧನೆ, ಕೋಲ ಮತ್ತು ನೇಮ ಪರಂಪರೆಯನ್ನು ಸಂರಕ್ಷಿಸುತ್ತಿದೆ.'
+        : lang === 'hi'
+        ? 'श्री आदि मलार बूड़ू तुलुनाडु के सालेत्तूर ग्राम के मलारबीडु में स्थित प्राचीन श्री आदि मलराय दैवस्थान है, जो पीढ़ियों से तुलु दैवाराधना, कोला और नेमा की पवित्र परंपरा को संजोए हुए है।'
+        : 'Adi Malara Boodu is the ancient sacred seat of Adhi Malaraya Daiva in Malarabeedu, Salethoor, Tulunadu — preserving generations of traditional Tulu Daiva worship, Paddanas, Kola, and Nema.';
+
+      return {
+        paragraphs: [p1],
+        links: [
+          { label: lang === 'kn' ? 'ಕ್ಷೇತ್ರದ ಇತಿಹಾಸ' : lang === 'hi' ? 'हमारा इतिहास' : 'Read History', href: resolvePagePath('history.html') }
+        ]
+      };
+    }
+
+    // Gallery / Photos / Videos
+    if (hasAny(['gallery', 'photo', 'image', 'picture', 'video', 'youtube', 'ಗ್ಯಾಲರಿ', 'ಚಿತ್ರ', 'ವಿಡಿಯೋ', 'ಫೋಟೋ', 'गैलरी', 'तस्वीर', 'फोटो', 'वीडियो'])) {
+      const p1 = lang === 'kn'
+        ? 'ಗ್ಯಾಲರಿ ಪುಟದಲ್ಲಿ ಹಳೆಯ ದೈವಸ್ಥಾನದ ಛಾಯಾಚಿತ್ರಗಳು, ಜೀರ್ಣೋದ್ಧಾರ ಕಾರ್ಯದ ಚಿತ್ರಗಳು ಮತ್ತು ಉತ್ಸವದ ವಿಡಿಯೋಗಳನ್ನು ವೀಕ್ಷಿಸಬಹುದು.'
+        : lang === 'hi'
+        ? 'गैलरी पृष्ठ पर आप प्राचीन दैवस्थान की तस्वीरें, जीर्णोद्धार कार्य और उत्सव के वीडियो देख सकते हैं।'
+        : 'Visit our Photo & Video Gallery to view archival temple photos, Jeernoddhara restoration progress, festival moments, and video darshan.';
+
+      return {
+        paragraphs: [p1],
+        links: [
+          { label: lang === 'kn' ? 'ಗ್ಯಾಲರಿ ತೆರೆಯಿರಿ' : lang === 'hi' ? 'गैलरी देखें' : 'Open Gallery', href: resolvePagePath('gallery.html') }
+        ]
+      };
+    }
+
+    // Contact / Email / Phone / Admin
+    if (hasAny(['contact', 'email', 'mail', 'phone', 'call', 'whatsapp', 'admin', 'committee', 'help', 'ಸಂಪರ್ಕ', 'ಇಮೇಲ್', 'ದೂರವಾಣಿ', 'ಸಹಾಯ', 'संपर्क', 'ईमेल', 'फ़ोन', 'प्रशासन', 'मदद'])) {
+      const p1 = lang === 'kn'
+        ? 'ಆಡಳಿತ ಮಂಡಳಿ ಇಮೇಲ್: kavyasamani1@gmail.com (ದೂರವಾಣಿ ಸಂಖ್ಯೆಯನ್ನು ಆಡಳಿತ ಮಂಡಳಿ ನವೀಕರಿಸಲಿದೆ).'
+        : lang === 'hi'
+        ? 'प्रशासन ईमेल: kavyasamani1@gmail.com (फ़ोन नंबर प्रशासन द्वारा अद्यतन किया जाएगा)।'
+        : 'Administration Email: kavyasamani1@gmail.com (Official phone number will be updated by the administration).';
+      const p2 = lang === 'kn'
+        ? 'ಸೇವೆ, ಜೀರ್ಣೋದ್ಧಾರ ಅಥವಾ ಹಳೆಯ ಚಿತ್ರಗಳ ಹಂಚಿಕೆಗಾಗಿ ನೀವು ಸಂಪರ್ಕ ಪುಟದ ಮೂಲಕ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು.'
+        : lang === 'hi'
+        ? 'सेवा, जीर्णोद्धार या पुरानी तस्वीरें साझा करने के लिए आप संपर्क पृष्ठ के माध्यम से संदेश भेज सकते हैं।'
+        : 'You can send an inquiry directly using the form on the Contact page.';
+
+      return {
+        paragraphs: [p1, p2],
+        links: [
+          { label: lang === 'kn' ? 'ಸಂಪರ್ಕ ಪುಟ' : lang === 'hi' ? 'संपर्क पृष्ठ' : 'Contact Page', href: resolvePagePath('contact.html') },
+          { label: 'kavyasamani1@gmail.com', href: 'mailto:kavyasamani1@gmail.com' }
+        ]
+      };
+    }
+
+    // Fallback
+    return {
+      paragraphs: CHATBOT_COPY[lang].fallback,
+      links: [
+        { label: lang === 'kn' ? 'ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ' : lang === 'hi' ? 'पूजा समय' : 'Pooja Timings', href: resolvePagePath('pooja.html') },
+        { label: lang === 'kn' ? 'ಸಂಪರ್ಕಿಸಿ' : lang === 'hi' ? 'संपर्क करें' : 'Contact Us', href: resolvePagePath('contact.html') }
+      ]
+    };
+  }
+
+  (function initTempleChatbot() {
+    if (document.getElementById('temple-chatbot-root')) return;
+
+    const root = document.createElement('div');
+    root.id = 'temple-chatbot-root';
+
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'chatbot-fab';
+    fab.setAttribute('aria-expanded', 'false');
+    fab.setAttribute('aria-controls', 'temple-chatbot-window');
+    fab.innerHTML = '<span class="chatbot-fab-icon"><i class="fas fa-comments"></i></span><span class="chatbot-fab-label"></span>';
+
+    const win = document.createElement('section');
+    win.id = 'temple-chatbot-window';
+    win.className = 'chatbot-window';
+    win.setAttribute('role', 'dialog');
+    win.setAttribute('aria-hidden', 'true');
+    win.innerHTML = `
+      <header class="chatbot-header">
+        <div class="chatbot-header-info">
+          <div class="chatbot-avatar" aria-hidden="true">🪔</div>
+          <div style="min-width:0;">
+            <div class="chatbot-title"></div>
+            <div class="chatbot-subtitle">
+              <span class="chatbot-online-dot"></span>
+              <span class="chatbot-subtitle-text"></span>
+            </div>
+          </div>
+        </div>
+        <div class="chatbot-header-actions">
+          <button type="button" class="chatbot-icon-btn" data-chatbot-reset><i class="fas fa-rotate-right"></i></button>
+          <button type="button" class="chatbot-icon-btn" data-chatbot-close><i class="fas fa-times"></i></button>
+        </div>
+      </header>
+      <div class="chatbot-messages" aria-live="polite"></div>
+      <div class="chatbot-quick-replies"></div>
+      <form class="chatbot-input-area">
+        <input type="text" class="chatbot-input" autocomplete="off" />
+        <button type="submit" class="chatbot-send-btn"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    `;
+
+    root.appendChild(win);
+    root.appendChild(fab);
+    document.body.appendChild(root);
+
+    const fabLabelEl = fab.querySelector('.chatbot-fab-label');
+    const fabIconEl = fab.querySelector('.chatbot-fab-icon i');
+    const titleEl = win.querySelector('.chatbot-title');
+    const subtitleEl = win.querySelector('.chatbot-subtitle-text');
+    const resetBtn = win.querySelector('[data-chatbot-reset]');
+    const closeBtn = win.querySelector('[data-chatbot-close]');
+    const messagesEl = win.querySelector('.chatbot-messages');
+    const quickRepliesEl = win.querySelector('.chatbot-quick-replies');
+    const formEl = win.querySelector('.chatbot-input-area');
+    const inputEl = win.querySelector('.chatbot-input');
+    const sendBtn = win.querySelector('.chatbot-send-btn');
+
+    let isOpen = false;
+    let hasUserInteracted = false;
+
+    function scrollMessagesToBottom() {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function appendMessage(role, content) {
+      const msg = document.createElement('div');
+      msg.className = `chatbot-msg ${role}`;
+      const bubble = document.createElement('div');
+      bubble.className = 'chatbot-bubble';
+
+      if (role === 'user') {
+        const p = document.createElement('p');
+        p.textContent = content;
+        bubble.appendChild(p);
+      } else {
+        (content.paragraphs || []).forEach(text => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          bubble.appendChild(p);
+        });
+
+        if (Array.isArray(content.links) && content.links.length > 0) {
+          const linksWrap = document.createElement('div');
+          linksWrap.className = 'chatbot-bubble-links';
+          content.links.forEach(item => {
+            const a = document.createElement('a');
+            a.className = 'chatbot-link-btn';
+            a.href = item.href;
+            if (item.external) {
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+            }
+            const icon = document.createElement('i');
+            icon.className = item.external ? 'fas fa-external-link-alt' : 'fas fa-arrow-right';
+            icon.style.fontSize = '0.68rem';
+            a.appendChild(document.createTextNode(item.label + ' '));
+            a.appendChild(icon);
+            linksWrap.appendChild(a);
+          });
+          bubble.appendChild(linksWrap);
+        }
+      }
+
+      msg.appendChild(bubble);
+      messagesEl.appendChild(msg);
+      scrollMessagesToBottom();
+      return msg;
+    }
+
+    function showWelcome(lang) {
+      const copy = CHATBOT_COPY[lang] || CHATBOT_COPY.en;
+      messagesEl.innerHTML = '';
+      appendMessage('bot', {
+        paragraphs: copy.welcome,
+        links: []
+      });
+      hasUserInteracted = false;
+    }
+
+    function renderChips(lang) {
+      const copy = CHATBOT_COPY[lang] || CHATBOT_COPY.en;
+      quickRepliesEl.innerHTML = '';
+      copy.chips.forEach(chipData => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chatbot-chip';
+        btn.textContent = chipData.label;
+        btn.addEventListener('click', () => handleUserQuery(chipData.query, chipData.label));
+        quickRepliesEl.appendChild(btn);
+      });
+    }
+
+    function handleUserQuery(queryText, displayText) {
+      const trimmed = (queryText || '').trim();
+      if (!trimmed) return;
+      const lang = getSavedLang();
+      hasUserInteracted = true;
+
+      appendMessage('user', displayText || trimmed);
+
+      const typingMsg = document.createElement('div');
+      typingMsg.className = 'chatbot-msg bot';
+      typingMsg.innerHTML = '<div class="chatbot-bubble"><div class="chatbot-typing"><span></span><span></span><span></span></div></div>';
+      messagesEl.appendChild(typingMsg);
+      scrollMessagesToBottom();
+
+      setTimeout(() => {
+        if (typingMsg.parentNode) typingMsg.parentNode.removeChild(typingMsg);
+        const reply = getChatbotResponse(trimmed, lang);
+        appendMessage('bot', reply);
+      }, 280);
+    }
+
+    function setOpenState(open) {
+      isOpen = open;
+      win.classList.toggle('open', isOpen);
+      fab.classList.toggle('open', isOpen);
+      fab.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      win.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      fabIconEl.className = isOpen ? 'fas fa-times' : 'fas fa-comments';
+      if (isOpen) {
+        setTimeout(() => inputEl.focus(), 120);
+      }
+    }
+
+    updateChatbotLanguage = function (lang) {
+      const activeLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
+      const copy = CHATBOT_COPY[activeLang];
+      fabLabelEl.textContent = copy.fabLabel;
+      fab.setAttribute('aria-label', copy.fabLabel);
+      win.setAttribute('aria-label', copy.title);
+      titleEl.textContent = copy.title;
+      subtitleEl.textContent = copy.subtitle;
+      inputEl.setAttribute('placeholder', copy.placeholder);
+      sendBtn.setAttribute('aria-label', copy.sendLabel);
+      resetBtn.setAttribute('aria-label', copy.resetLabel);
+      resetBtn.setAttribute('title', copy.resetLabel);
+      closeBtn.setAttribute('aria-label', copy.closeLabel);
+      closeBtn.setAttribute('title', copy.closeLabel);
+      renderChips(activeLang);
+      if (!hasUserInteracted) {
+        showWelcome(activeLang);
+      }
+    };
+
+    fab.addEventListener('click', () => setOpenState(!isOpen));
+    closeBtn.addEventListener('click', () => setOpenState(false));
+    resetBtn.addEventListener('click', () => {
+      showWelcome(getSavedLang());
+    });
+
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = inputEl.value.trim();
+      if (!val) return;
+      inputEl.value = '';
+      handleUserQuery(val);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        setOpenState(false);
+      }
+    });
+
+    updateChatbotLanguage(getSavedLang());
+  })();
 
 });
