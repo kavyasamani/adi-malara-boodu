@@ -1242,7 +1242,7 @@ document.addEventListener('DOMContentLoaded', function () {
      ========================================= */
   const KANIKE_CONFIG = {
     // Administration: official/test UPI & bank details
-    upiId: 'kavyasamnai17-1@okhdfcbank',
+    upiId: 'kavyasamani17-1@okhdfcbank',
     payeeName: 'Adi Malara Boodu',
     qrImagePath: '../images/kanike-qr.png',
     accountName: 'Sri Adi Malara Boodu – Adhi Malaraya Daivasthana',
