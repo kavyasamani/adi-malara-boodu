@@ -366,30 +366,29 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  function getNameError(raw, lang) {
+    const val = (raw || '').trim();
+    if (!val || val.length < 2 || /^\d+$/.test(val) || !/[A-Za-z\u0C80-\u0CFF\u0900-\u097F]/.test(val)) {
+      return lang === 'kn'
+        ? 'ಅಮಾನ್ಯ ಹೆಸರು. ದಯವಿಟ್ಟು ಅಕ್ಷರಗಳಲ್ಲಿ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.'
+        : lang === 'hi'
+        ? 'अमान्य नाम। कृपया अक्षरों में पूरा नाम दर्ज करें।'
+        : 'Invalid name. Please enter your full name using letters.';
+    }
+    return '';
+  }
+
   function isValidEmail(raw) {
     const email = (raw || '').trim();
     return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email) && !email.includes('..');
   }
 
   function isValidPhone(raw) {
-    const cleaned = (raw || '').trim().replace(/[\s()-]/g, '');
-    if (!/^\+?\d+$/.test(cleaned)) return false;
+    const cleaned = (raw || '').trim().replace(/[\s-]/g, '');
+    if (!/^[6-9]\d{9}$/.test(cleaned)) return false;
     const dummyPhones = ['0123456789', '1234567890', '9876543210'];
-    let local10 = null;
-    if (/^\d{10}$/.test(cleaned)) local10 = cleaned;
-    else if (/^(?:\+91|91)\d{10}$/.test(cleaned)) local10 = cleaned.slice(-10);
-
-    if (local10 !== null) {
-      if (!/^[6-9]\d{9}$/.test(local10)) return false;
-      if (/^(\d)\1+$/.test(local10) || dummyPhones.includes(local10)) return false;
-      return true;
-    }
-
-    if (/^\+\d{8,15}$/.test(cleaned) && !cleaned.startsWith('+91')) {
-      const digits = cleaned.slice(1);
-      return !/^(\d)\1+$/.test(digits);
-    }
-    return false;
+    if (/^(\d)\1+$/.test(cleaned) || dummyPhones.includes(cleaned)) return false;
+    return true;
   }
 
   function getPhoneErrorMsg(lang) {
@@ -430,16 +429,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const contactForm = document.querySelector('.contact-form form');
   const inquiryStatus = document.getElementById('inquiry-status');
+  const contactNameInput = document.getElementById('contact-name-input');
+  const contactNameError = document.getElementById('contact-name-error');
   const contactPhoneInput = document.getElementById('contact-phone-input');
   const contactPhoneError = document.getElementById('contact-phone-error');
   const contactEmailInput = document.getElementById('contact-email-input');
   const contactEmailError = document.getElementById('contact-email-error');
+  const contactMsgInput = document.getElementById('contact-message-input');
+  const contactMsgError = document.getElementById('contact-message-error');
 
+  if (contactNameInput) {
+    contactNameInput.addEventListener('input', () => setFieldError(contactNameInput, contactNameError, ''));
+    contactNameInput.addEventListener('blur', () => setFieldError(contactNameInput, contactNameError, getNameError(contactNameInput.value, getSavedLang())));
+  }
   if (contactPhoneInput) {
     contactPhoneInput.addEventListener('input', () => setFieldError(contactPhoneInput, contactPhoneError, ''));
+    contactPhoneInput.addEventListener('blur', () => {
+      const lang = getSavedLang();
+      setFieldError(contactPhoneInput, contactPhoneError, isValidPhone(contactPhoneInput.value) ? '' : getPhoneErrorMsg(lang));
+    });
   }
   if (contactEmailInput) {
     contactEmailInput.addEventListener('input', () => setFieldError(contactEmailInput, contactEmailError, ''));
+    contactEmailInput.addEventListener('blur', () => {
+      const lang = getSavedLang();
+      setFieldError(contactEmailInput, contactEmailError, isValidEmail(contactEmailInput.value) ? '' : getEmailErrorMsg(lang));
+    });
+  }
+  if (contactMsgInput) {
+    contactMsgInput.addEventListener('input', () => setFieldError(contactMsgInput, contactMsgError, ''));
   }
 
   if (contactForm) {
@@ -456,18 +474,22 @@ document.addEventListener('DOMContentLoaded', function () {
       const typeVal = (formData.get('inquiry_type') || '').toString().trim();
       const msgVal = (formData.get('message') || '').toString().trim();
 
+      const nameErr = getNameError(nameVal, lang);
       const phoneInvalid = !isValidPhone(phoneVal);
       const emailInvalid = !isValidEmail(emailVal);
+      const msgErr = msgVal.length < 3
+        ? (lang === 'kn' ? 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ನಮೂದಿಸಿ.' : lang === 'hi' ? 'कृपया अपना संदेश दर्ज करें।' : 'Please enter your message.')
+        : '';
+
+      setFieldError(contactNameInput, contactNameError, nameErr);
       setFieldError(contactPhoneInput, contactPhoneError, phoneInvalid ? getPhoneErrorMsg(lang) : '');
       setFieldError(contactEmailInput, contactEmailError, emailInvalid ? getEmailErrorMsg(lang) : '');
-      if (phoneInvalid) {
-        if (contactPhoneInput) contactPhoneInput.focus();
-        return;
-      }
-      if (emailInvalid) {
-        if (contactEmailInput) contactEmailInput.focus();
-        return;
-      }
+      setFieldError(contactMsgInput, contactMsgError, msgErr);
+
+      if (nameErr) { if (contactNameInput) contactNameInput.focus(); return; }
+      if (phoneInvalid) { if (contactPhoneInput) contactPhoneInput.focus(); return; }
+      if (emailInvalid) { if (contactEmailInput) contactEmailInput.focus(); return; }
+      if (msgErr) { if (contactMsgInput) contactMsgInput.focus(); return; }
 
       const subject = `Adi Malara Boodu Inquiry - ${typeVal}`;
       const bodyText = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nVisitor Email: ${emailVal}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
@@ -1335,10 +1357,12 @@ document.addEventListener('DOMContentLoaded', function () {
      E-KANIKE (DIGITAL TEMPLE OFFERINGS & RECEIPT TRACKER)
      ========================================= */
   const KANIKE_CONFIG = {
-    // Administration: official/test UPI & bank details
+    // Administration: official/test UPI, WhatsApp & bank details
     upiId: 'kavyasamani17-1@okhdfcbank',
     payeeName: 'Adi Malara Boodu',
     qrImagePath: '../images/kanike-qr.png?v=2',
+    adminWhatsApp: '', // e.g. '9198XXXXXXXX' (country code + 10 digits) for 1-tap Admin WhatsApp approval
+    emailWebhookUrl: '', // Optional Google Apps Script Web App URL to auto-email official receipt upon Admin approval
     accountName: 'Sri Adi Malara Boodu – Adhi Malaraya Daivasthana',
     bankBranch: '',   // e.g. 'State Bank of India, Salethoor Branch'
     accountNo: '',    // e.g. 'XXXXXXXXXXXX'
@@ -1585,7 +1609,7 @@ document.addEventListener('DOMContentLoaded', function () {
           ['Amount Offered', `Rs. ${String(rec.amount || '')}`],
           ['Payment Mode', String(rec.mode || '')],
           ['UTR / Transaction Ref', String(rec.utr || '')],
-          ['Status', 'Recorded (Pending Bank/UPI Statement Verification)']
+          ['Status', rec.status === 'approved' ? 'APPROVED BY DAIVASTHANA ADMINISTRATION' : 'Pending Verification']
         ];
 
         let y = 55;
@@ -1632,16 +1656,161 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
+    function encodeClaimToken(rec) {
+      const payload = {
+        refId: rec.refId,
+        dateStr: rec.dateStr,
+        name: rec.name,
+        contact: rec.contact,
+        purpose: rec.purpose,
+        amount: rec.amount,
+        mode: rec.mode,
+        utr: rec.utr
+      };
+      const json = JSON.stringify(payload);
+      return btoa(unescape(encodeURIComponent(json)));
+    }
+
+    function decodeClaimToken(token) {
+      try {
+        const json = decodeURIComponent(escape(atob(token)));
+        const obj = JSON.parse(json);
+        if (!obj || !obj.refId || !obj.utr || !obj.amount) return null;
+        return obj;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildApprovalUrl(rec) {
+      const base = (window.location && window.location.origin && window.location.origin !== 'null')
+        ? `${window.location.origin}${window.location.pathname}`
+        : window.location.href.split('?')[0].split('#')[0];
+      return `${base}?approve=${encodeURIComponent(encodeClaimToken(rec))}#kanike-receipt-section`;
+    }
+
+    function buildAdminWhatsAppUrl(rec) {
+      const approvalUrl = buildApprovalUrl(rec);
+      const text =
+        `*Adi Malara Boodu – E-Kanike Verification Request*\n` +
+        `Ref ID: ${rec.refId}\n` +
+        `Devotee: ${rec.name}\n` +
+        `Contact: ${rec.contact}\n` +
+        `Purpose: ${rec.purpose}\n` +
+        `Amount: Rs. ${rec.amount}\n` +
+        `Mode: ${rec.mode}\n` +
+        `UTR / Ref: ${rec.utr}\n` +
+        `Date: ${rec.dateStr}\n\n` +
+        `*One-Tap Admin Approval (Verify in Bank/UPI first, then tap):*\n${approvalUrl}`;
+      const adminPhone = (KANIKE_CONFIG.adminWhatsApp || '').replace(/[^\d]/g, '');
+      return adminPhone
+        ? `https://wa.me/${adminPhone}?text=${encodeURIComponent(text)}`
+        : `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+    }
+
     function renderReceiptBox(rec) {
       const lang = getSavedLang();
+      const isApproved = rec.status === 'approved';
       receiptBox.innerHTML = '';
+
+      if (!isApproved) {
+        const card = document.createElement('div');
+        card.className = 'kanike-submitted-card';
+
+        const check = document.createElement('div');
+        check.className = 'kanike-submitted-check';
+        check.setAttribute('aria-hidden', 'true');
+        check.textContent = '✓';
+
+        const title = document.createElement('h4');
+        title.className = 'kanike-submitted-title';
+        title.textContent = lang === 'kn'
+          ? 'ವಿನಂತಿಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ!'
+          : lang === 'hi'
+          ? 'अनुरोध सफलतापूर्वक सबमिट हो गया!'
+          : 'REQUEST SUBMITTED SUCCESSFULLY!';
+
+        const thanks = document.createElement('p');
+        thanks.className = 'kanike-submitted-thanks';
+        thanks.appendChild(document.createTextNode(
+          lang === 'kn' ? 'ಧನ್ಯವಾದಗಳು, ' : lang === 'hi' ? 'धन्यवाद, ' : 'Thank you, '
+        ));
+        const nameStrong = document.createElement('strong');
+        nameStrong.textContent = rec.name;
+        thanks.appendChild(nameStrong);
+        thanks.appendChild(document.createTextNode(
+          lang === 'kn'
+            ? `, ನಿಮ್ಮ ₹${rec.amount} ಕಾಣಿಕೆ ವಿನಂತಿಗಾಗಿ.`
+            : lang === 'hi'
+            ? `, आपके ₹${rec.amount} के पवित्र अर्पण अनुरोध के लिए।`
+            : `, for your sacred Kanike offering of ₹${rec.amount}.`
+        ));
+
+        const callout = document.createElement('div');
+        callout.className = 'kanike-pending-callout';
+        const noteLead = document.createElement('strong');
+        noteLead.textContent = lang === 'kn'
+          ? 'ಸೂಚನೆ: ನಿಮ್ಮ ಇ-ಕಾಣಿಕೆ ರಶೀದಿ ಪ್ರಸ್ತುತ ಆಡಳಿತ ಅನುಮೋದನೆಗೆ ಬಾಕಿ ಇದೆ.'
+          : lang === 'hi'
+          ? 'नोट: आपकी ई-कानिके रसीद वर्तमान में एडमिन स्वीकृति हेतु लंबित है।'
+          : 'Note: Your Kanike receipt is currently pending admin approval.';
+        const noteBr = document.createElement('br');
+        const noteBody = document.createTextNode(
+          lang === 'kn'
+            ? `ಪರಿಶೀಲನೆಯ ನಂತರ, "Track My Kanike" ಮೂಲಕ ನಿಮ್ಮ ರೆಫರೆನ್ಸ್ ಐಡಿ (${rec.refId}), UTR ಅಥವಾ ಫೋನ್/ಇಮೇಲ್ (${rec.contact}) ಬಳಸಿ ಅಧಿಕೃತ ರಶೀದಿಯನ್ನು ಪಡೆಯಬಹುದು.`
+            : lang === 'hi'
+            ? `सत्यापन के बाद, आप "Track My Kanike" में जाकर संदर्भ आईडी (${rec.refId}), UTR या फ़ोन/ईमेल (${rec.contact}) से अपनी आधिकारिक रसीद डाउनलोड कर सकते हैं।`
+            : `Once verified by Admin, your official receipt can be downloaded using "Track My Kanike" with your Reference ID (${rec.refId}), UTR, or Phone/Email (${rec.contact}).`
+        );
+        callout.appendChild(noteLead);
+        callout.appendChild(noteBr);
+        callout.appendChild(noteBody);
+
+        const refLine = document.createElement('div');
+        refLine.className = 'kanike-submitted-ref';
+        refLine.textContent = `Reference ID: #${rec.refId}`;
+
+        const actions = document.createElement('div');
+        actions.className = 'kanike-receipt-actions';
+        actions.style.justifyContent = 'center';
+
+        const homeBtn = document.createElement('a');
+        homeBtn.href = '../index.html';
+        homeBtn.className = 'btn btn-primary';
+        homeBtn.style.padding = '9px 20px';
+        homeBtn.style.fontSize = '0.82rem';
+        homeBtn.innerHTML = `<i class="fas fa-home"></i> <span>${lang === 'kn' ? 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ' : lang === 'hi' ? 'मुख्य पृष्ठ पर वापस जाएँ' : 'Back to Home'}</span>`;
+
+        const waBtn = document.createElement('a');
+        waBtn.className = 'btn btn-gold';
+        waBtn.style.padding = '9px 18px';
+        waBtn.style.fontSize = '0.82rem';
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener noreferrer';
+        waBtn.href = buildAdminWhatsAppUrl(rec);
+        waBtn.innerHTML = `<i class="fab fa-whatsapp"></i> <span>${lang === 'kn' ? 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆಡಳಿತಕ್ಕೆ ಕಳುಹಿಸಿ' : lang === 'hi' ? 'व्हाट्सएप पर एडमिन को भेजें' : 'Send to Admin on WhatsApp'}</span>`;
+
+        actions.appendChild(homeBtn);
+        actions.appendChild(waBtn);
+
+        card.appendChild(check);
+        card.appendChild(title);
+        card.appendChild(thanks);
+        card.appendChild(callout);
+        card.appendChild(refLine);
+        card.appendChild(actions);
+
+        receiptBox.appendChild(card);
+        receiptBox.classList.add('visible');
+        return;
+      }
 
       const head = document.createElement('div');
       head.className = 'kanike-receipt-head';
       const titleWrap = document.createElement('div');
       const strong = document.createElement('strong');
       strong.style.color = 'var(--maroon-deep)';
-      strong.textContent = lang === 'kn' ? 'ಇ-ಕಾಣಿಕೆ ರಶೀದಿ' : lang === 'hi' ? 'ई-कानिके रसीद' : 'E-Kanike Receipt';
+      strong.textContent = lang === 'kn' ? 'ಅಧಿಕೃತ ಇ-ಕಾಣಿಕೆ ರಶೀದಿ' : lang === 'hi' ? 'आधिकारिक ई-कानिके रसीद' : 'Official E-Kanike Receipt';
       const sub = document.createElement('div');
       sub.style.fontSize = '0.78rem';
       sub.style.color = 'var(--text-light)';
@@ -1651,7 +1820,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       const badge = document.createElement('span');
       badge.className = 't-status open';
-      badge.textContent = lang === 'kn' ? 'ಉಳಿಸಲಾಗಿದೆ ✓' : lang === 'hi' ? 'सहेजा गया ✓' : 'Recorded ✓';
+      badge.textContent = lang === 'kn' ? 'ಅನುಮೋದಿತ ✓' : lang === 'hi' ? 'स्वीकृत ✓' : 'Approved ✓';
       head.appendChild(titleWrap);
       head.appendChild(badge);
 
@@ -1676,6 +1845,17 @@ document.addEventListener('DOMContentLoaded', function () {
         grid.appendChild(cell);
       });
 
+      const notice = document.createElement('p');
+      notice.style.fontSize = '0.82rem';
+      notice.style.margin = '0 0 0.85rem';
+      notice.style.color = '#1f642b';
+      notice.style.fontWeight = '600';
+      notice.textContent = lang === 'kn'
+        ? 'ಆಡಳಿತ ಮಂಡಳಿಯು ಈ ಕಾಣಿಕೆಯನ್ನು ಅನುಮೋದಿಸಿದೆ. ಅಧಿಕೃತ PDF ರಶೀದಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು.'
+        : lang === 'hi'
+        ? 'प्रशासन द्वारा इस कानिके की पुष्टि हो चुकी है। आधिकारिक PDF रसीद डाउनलोड के लिए तैयार है।'
+        : 'Verified and approved by Admin. Your official PDF receipt is ready.';
+
       const actions = document.createElement('div');
       actions.className = 'kanike-receipt-actions';
 
@@ -1684,23 +1864,50 @@ document.addEventListener('DOMContentLoaded', function () {
       dlBtn.className = 'btn btn-primary';
       dlBtn.style.padding = '8px 16px';
       dlBtn.style.fontSize = '0.82rem';
-      dlBtn.innerHTML = `<i class="fas fa-file-pdf"></i> <span>${lang === 'kn' ? 'PDF ರಶೀದಿ ಡೌನ್‌ಲೋಡ್' : lang === 'hi' ? 'PDF रसीद डाउनलोड' : 'Download PDF Receipt'}</span>`;
+      dlBtn.innerHTML = `<i class="fas fa-file-pdf"></i> <span>${lang === 'kn' ? 'ಅಧಿಕೃತ PDF ರಶೀದಿ' : lang === 'hi' ? 'आधिकारिक PDF रसीद' : 'Download Official PDF'}</span>`;
       dlBtn.addEventListener('click', () => downloadReceiptPdf(rec));
-
-      const emailSubject = `E-Kanike Offering - ${rec.refId} (${rec.name})`;
-      const emailBody = `Namaskara,\n\nI have submitted an E-Kanike offering for Adi Malara Boodu – Adhi Malaraya Daivasthana:\n\nReference ID: ${rec.refId}\nDate: ${rec.dateStr}\nDevotee Name: ${rec.name}\nContact: ${rec.contact}\nPurpose: ${rec.purpose}\nAmount: Rs. ${rec.amount}\nPayment Mode: ${rec.mode}\nUTR / Transaction Ref: ${rec.utr}\n\nKindly acknowledge at your convenience.`;
-      const notifyLink = document.createElement('a');
-      notifyLink.className = 'btn btn-outline';
-      notifyLink.style.padding = '8px 16px';
-      notifyLink.style.fontSize = '0.82rem';
-      notifyLink.href = `mailto:kavyasamani1@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-      notifyLink.innerHTML = `<i class="fas fa-envelope"></i> <span>${lang === 'kn' ? 'ಆಡಳಿತಕ್ಕೆ ತಿಳಿಸಿ' : lang === 'hi' ? 'प्रशासन को भेजें' : 'Notify Admin'}</span>`;
-
       actions.appendChild(dlBtn);
-      actions.appendChild(notifyLink);
+
+      if (isValidEmail(rec.contact)) {
+        const mailSub = `Adi Malara Boodu – Official E-Kanike Receipt (${rec.refId})`;
+        const mailBody =
+          `Namaskara ${rec.name},\n\n` +
+          `Your E-Kanike offering to Sri Adi Malara Boodu – Adhi Malaraya Daivasthana has been verified and approved by Administration.\n\n` +
+          `Reference ID: ${rec.refId}\n` +
+          `Date: ${rec.dateStr}\n` +
+          `Purpose: ${rec.purpose}\n` +
+          `Amount: Rs. ${rec.amount}\n` +
+          `Payment Mode: ${rec.mode}\n` +
+          `UTR / Ref: ${rec.utr}\n` +
+          `Status: APPROVED BY DAIVASTHANA ADMINISTRATION\n\n` +
+          `May Sri Adhi Malaraya Daiva bless you and your family.`;
+        const emailBtn = document.createElement('a');
+        emailBtn.className = 'btn btn-gold';
+        emailBtn.style.padding = '8px 16px';
+        emailBtn.style.fontSize = '0.82rem';
+        emailBtn.target = '_blank';
+        emailBtn.rel = 'noopener noreferrer';
+        emailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(rec.contact)}&su=${encodeURIComponent(mailSub)}&body=${encodeURIComponent(mailBody)}`;
+        emailBtn.innerHTML = `<i class="fas fa-envelope"></i> <span>${lang === 'kn' ? 'ಭಕ್ತರಿಗೆ ಇಮೇಲ್ ಕಳುಹಿಸಿ' : lang === 'hi' ? 'भक्त को ईमेल भेजें' : 'Email Receipt to Devotee'}</span>`;
+        actions.appendChild(emailBtn);
+      } else if (isValidPhone(rec.contact)) {
+        const digits = rec.contact.replace(/[^\d]/g, '');
+        const devoteePhone = digits.length === 10 ? `91${digits}` : digits;
+        const confirmMsg = `Namaskara ${rec.name},\n\nYour E-Kanike offering of Rs. ${rec.amount} (Ref: ${rec.refId}, UTR: ${rec.utr}) for ${rec.purpose} at Sri Adi Malara Boodu has been verified & approved. Thank you!`;
+        const devoteeWa = document.createElement('a');
+        devoteeWa.className = 'btn btn-gold';
+        devoteeWa.style.padding = '8px 16px';
+        devoteeWa.style.fontSize = '0.82rem';
+        devoteeWa.target = '_blank';
+        devoteeWa.rel = 'noopener noreferrer';
+        devoteeWa.href = `https://wa.me/${devoteePhone}?text=${encodeURIComponent(confirmMsg)}`;
+        devoteeWa.innerHTML = `<i class="fab fa-whatsapp"></i> <span>${lang === 'kn' ? 'ಭಕ್ತರಿಗೆ ದೃಢೀಕರಿಸಿ' : lang === 'hi' ? 'भक्त को पुष्टि भेजें' : 'Confirm to Devotee'}</span>`;
+        actions.appendChild(devoteeWa);
+      }
 
       receiptBox.appendChild(head);
       receiptBox.appendChild(grid);
+      receiptBox.appendChild(notice);
       receiptBox.appendChild(actions);
       receiptBox.classList.add('visible');
     }
@@ -1736,7 +1943,10 @@ document.addEventListener('DOMContentLoaded', function () {
         title.textContent = `${rec.refId} · ₹${rec.amount}`;
         const meta = document.createElement('span');
         meta.style.color = 'var(--text-light)';
-        meta.textContent = `${rec.purpose} (UTR: ${rec.utr})`;
+        const statusTag = rec.status === 'approved'
+          ? (lang === 'kn' ? 'ಅನುಮೋದಿತ ✓' : lang === 'hi' ? 'स्वीकृत ✓' : 'Approved ✓')
+          : (lang === 'kn' ? 'ಬಾಕಿ' : lang === 'hi' ? 'लंबित' : 'Pending');
+        meta.textContent = `${rec.purpose} · UTR: ${rec.utr} · ${statusTag}`;
         left.appendChild(title);
         left.appendChild(meta);
 
@@ -1755,9 +1965,12 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
+    const nameInput = document.getElementById('kanike-name-input');
+    const nameErrorEl = document.getElementById('kanike-name-error');
     const contactInput = document.getElementById('kanike-contact-input');
     const contactErrorEl = document.getElementById('kanike-contact-error');
     const amountErrorEl = document.getElementById('kanike-amount-error');
+    const modeSelect = document.getElementById('kanike-mode-select');
     const utrInput = document.getElementById('kanike-utr-input');
     const utrErrorEl = document.getElementById('kanike-utr-error');
 
@@ -1841,81 +2054,149 @@ document.addEventListener('DOMContentLoaded', function () {
       return '';
     }
 
+    if (nameInput) {
+      nameInput.addEventListener('input', () => setFieldError(nameInput, nameErrorEl, ''));
+      nameInput.addEventListener('blur', () => {
+        setFieldError(nameInput, nameErrorEl, getNameError(nameInput.value, getSavedLang()));
+      });
+    }
     if (contactInput) {
       contactInput.addEventListener('input', () => setFieldError(contactInput, contactErrorEl, ''));
+      contactInput.addEventListener('blur', () => {
+        setFieldError(contactInput, contactErrorEl, getPhoneOrEmailError(contactInput.value, getSavedLang()));
+      });
+    }
+    if (amtInput) {
+      amtInput.addEventListener('blur', () => {
+        setFieldError(amtInput, amountErrorEl, validateKanikeAmount(amtInput.value, getSavedLang()));
+      });
     }
     if (utrInput) {
       utrInput.addEventListener('input', () => setUtrError(''));
+      utrInput.addEventListener('blur', () => {
+        const modeVal = modeSelect ? modeSelect.value : 'UPI Scan & Pay';
+        setUtrError(validateTransactionRef(utrInput.value, modeVal, loadReceipts(), getSavedLang()));
+      });
     }
 
     receiptForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(receiptForm);
       const lang = getSavedLang();
+      const nameVal = (fd.get('devotee_name') || '').toString().trim();
       const contactVal = (fd.get('devotee_contact') || '').toString().trim();
       const amountVal = (fd.get('amount') || '').toString().trim();
       const modeVal = (fd.get('mode') || '').toString().trim();
       const utrVal = (fd.get('utr') || '').toString().trim().replace(/\s+/g, '');
       const existing = loadReceipts();
 
+      const nameErr = getNameError(nameVal, lang);
       const contactErr = getPhoneOrEmailError(contactVal, lang);
-      if (contactErr) {
-        setFieldError(contactInput, contactErrorEl, contactErr);
-        if (contactInput) contactInput.focus();
-        return;
-      }
-      setFieldError(contactInput, contactErrorEl, '');
-
       const amountErr = validateKanikeAmount(amountVal, lang);
-      if (amountErr) {
-        setFieldError(amtInput, amountErrorEl, amountErr);
-        if (amtInput) amtInput.focus();
-        return;
-      }
-      setFieldError(amtInput, amountErrorEl, '');
-
       const utrErr = validateTransactionRef(utrVal, modeVal, existing, lang);
-      if (utrErr) {
-        setUtrError(utrErr);
-        if (utrInput) utrInput.focus();
-        return;
-      }
-      setUtrError('');
+
+      setFieldError(nameInput, nameErrorEl, nameErr);
+      setFieldError(contactInput, contactErrorEl, contactErr);
+      setFieldError(amtInput, amountErrorEl, amountErr);
+      setUtrError(utrErr);
+
+      if (nameErr) { if (nameInput) nameInput.focus(); return; }
+      if (contactErr) { if (contactInput) contactInput.focus(); return; }
+      if (amountErr) { if (amtInput) amtInput.focus(); return; }
+      if (utrErr) { if (utrInput) utrInput.focus(); return; }
 
       const year = new Date().getFullYear();
       const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
       const rec = {
         refId: `AMB-${year}-${rand}`,
         dateStr: new Date().toLocaleString(),
-        name: (fd.get('devotee_name') || '').toString().trim(),
+        name: nameVal,
         contact: contactVal,
         purpose: (fd.get('purpose') || '').toString().trim(),
         amount: String(Number(amountVal)),
         mode: modeVal,
-        utr: utrVal
+        utr: utrVal,
+        status: 'pending'
       };
 
       existing.unshift(rec);
       saveReceipts(existing);
       renderReceiptBox(rec);
-      downloadReceiptPdf(rec);
       renderHistory();
+      window.open(buildAdminWhatsAppUrl(rec), '_blank', 'noopener,noreferrer');
       receiptForm.reset();
       amtPills.forEach(p => p.classList.remove('active'));
       if (amtInput) amtInput.value = '';
     });
 
+    // Handle 1-Tap Admin WhatsApp Approval URL (?approve=...)
+    (function handleAdminApprovalParam() {
+      if (!window.location || !window.location.search) return;
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get('approve');
+      if (!token) return;
+      const decoded = decodeClaimToken(token);
+      if (!decoded) return;
+
+      const list = loadReceipts();
+      const idx = list.findIndex(r => r.refId === decoded.refId || (r.utr && r.utr === decoded.utr));
+      const approvedRec = {
+        ...decoded,
+        status: 'approved',
+        approvedAt: new Date().toLocaleString()
+      };
+      if (idx >= 0) {
+        list[idx] = approvedRec;
+      } else {
+        list.unshift(approvedRec);
+      }
+      saveReceipts(list);
+      renderReceiptBox(approvedRec);
+      downloadReceiptPdf(approvedRec);
+
+      // Optional automated email delivery via configured Apps Script / backend webhook
+      if (KANIKE_CONFIG.emailWebhookUrl && isValidEmail(approvedRec.contact) && typeof fetch === 'function') {
+        try {
+          fetch(KANIKE_CONFIG.emailWebhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: new URLSearchParams({
+              action: 'send_kanike_receipt',
+              refId: approvedRec.refId,
+              name: approvedRec.name,
+              email: approvedRec.contact,
+              purpose: approvedRec.purpose,
+              amount: approvedRec.amount,
+              mode: approvedRec.mode,
+              utr: approvedRec.utr,
+              dateStr: approvedRec.dateStr
+            })
+          }).catch(() => {});
+        } catch (err) { /* ignore webhook errors */ }
+      }
+
+      if (typeof receiptBox.scrollIntoView === 'function') {
+        receiptBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    })();
+
     if (trackForm && trackInput) {
       trackForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const q = trackInput.value.trim().toLowerCase();
+        const q = trackInput.value.trim().toLowerCase().replace(/^#/, '');
+        const qDigits = q.replace(/[^\d]/g, '');
         if (!q) return;
         const lang = getSavedLang();
         const list = loadReceipts();
-        const match = list.find(r =>
-          (r.refId && r.refId.toLowerCase() === q) ||
-          (r.utr && r.utr.toLowerCase() === q)
-        );
+        const match = list.find(r => {
+          const refMatch = r.refId && r.refId.toLowerCase() === q;
+          const utrMatch = r.utr && r.utr.toLowerCase() === q;
+          const contactLower = (r.contact || '').toLowerCase();
+          const contactExact = contactLower === q;
+          const contactDigits = contactLower.replace(/[^\d]/g, '');
+          const phoneMatch = qDigits.length >= 10 && contactDigits.endsWith(qDigits.slice(-10));
+          return refMatch || utrMatch || contactExact || phoneMatch;
+        });
         if (match) {
           if (trackStatus) {
             trackStatus.textContent = lang === 'kn'

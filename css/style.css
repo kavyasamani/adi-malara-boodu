@@ -2885,10 +2885,11 @@ p:last-child {
 
 .kanike-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   align-items: stretch;
-  margin-bottom: 3rem;
+  max-width: 900px;
+  margin: 0 auto 3rem;
 }
 
 .kanike-card {
@@ -3247,8 +3248,71 @@ p:last-child {
   }
 }
 
+.kanike-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.kanike-submitted-card {
+  text-align: center;
+  padding: 1.5rem 1.25rem;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-gold);
+}
+
+.kanike-submitted-check {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  margin: 0 auto 0.75rem;
+  background: rgba(34, 139, 58, 0.12);
+  color: #228b3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.kanike-submitted-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--maroon-deep);
+  margin-bottom: 0.4rem;
+}
+
+.kanike-submitted-thanks {
+  font-size: 0.94rem;
+  color: var(--text-medium);
+  margin-bottom: 1rem;
+}
+
+.kanike-pending-callout {
+  text-align: left;
+  background: #fdf6e4;
+  border-left: 4px solid var(--gold-primary);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.kanike-submitted-ref {
+  font-size: 0.84rem;
+  color: var(--text-light);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
 @media (max-width: 600px) {
-  .kanike-receipt-grid {
+  .kanike-receipt-grid,
+  .kanike-form-row {
     grid-template-columns: 1fr;
   }
 }
