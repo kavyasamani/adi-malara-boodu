@@ -264,6 +264,42 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   })();
 
+  (function initGlobalPageBackdrop() {
+    if (document.getElementById('ambient-temple-backdrop')) return;
+    const backdrop = document.createElement('div');
+    backdrop.id = 'ambient-temple-backdrop';
+    backdrop.className = 'ambient-temple-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+
+    const aura = document.createElement('div');
+    aura.className = 'ambient-aura';
+    backdrop.appendChild(aura);
+
+    const mandala = document.createElement('div');
+    mandala.className = 'ambient-mandala';
+    backdrop.appendChild(mandala);
+
+    const particleCount = 26;
+    for (let i = 0; i < particleCount; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'ambient-particle';
+      const size = (2.8 + (i % 5) * 1.3).toFixed(1);
+      const left = ((i * 23 + 5) % 96) + 2;
+      const dur = (13 + (i % 7) * 2.4).toFixed(1);
+      const delay = -((i * 1.9) % 18).toFixed(1);
+      const drift = ((i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 12)) + 'px';
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${left}%`;
+      dot.style.setProperty('--dur', `${dur}s`);
+      dot.style.setProperty('--delay', `${delay}s`);
+      dot.style.setProperty('--drift', drift);
+      backdrop.appendChild(dot);
+    }
+
+    document.body.insertBefore(backdrop, document.body.firstChild);
+  })();
+
   const scrollTopBtn = document.querySelector('.scroll-top');
   if (scrollTopBtn) {
     window.addEventListener('scroll', () => {
@@ -336,16 +372,17 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (lightbox) {
-    document.querySelectorAll('.gallery-item[data-src], .masonry-item[data-src], .jeern-img-item[data-src]').forEach(item => {
-      item.addEventListener('click', () => {
-        const activeLang = getSavedLang();
-        const cap =
-          item.getAttribute('data-caption-' + activeLang) ||
-          item.getAttribute('data-caption-en') ||
-          item.dataset.caption ||
-          '';
-        openLightbox(item.dataset.src, cap);
-      });
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.gallery-user-remove')) return;
+      const item = e.target.closest('.gallery-item[data-src], .masonry-item[data-src], .jeern-img-item[data-src]');
+      if (!item) return;
+      const activeLang = getSavedLang();
+      const cap =
+        item.getAttribute('data-caption-' + activeLang) ||
+        item.getAttribute('data-caption-en') ||
+        item.dataset.caption ||
+        '';
+      openLightbox(item.dataset.src, cap);
     });
 
     if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
@@ -518,6 +555,22 @@ document.addEventListener('DOMContentLoaded', function () {
       if (phoneInvalid) { if (contactPhoneInput) contactPhoneInput.focus(); return; }
       if (emailInvalid) { if (contactEmailInput) contactEmailInput.focus(); return; }
       if (msgErr) { if (contactMsgInput) contactMsgInput.focus(); return; }
+
+      try {
+        const existingQ = JSON.parse(localStorage.getItem('adi_malara_inquiries') || '[]');
+        const listQ = Array.isArray(existingQ) ? existingQ : [];
+        listQ.unshift({
+          id: 'QRY-' + Date.now(),
+          name: nameVal,
+          phone: phoneVal,
+          email: emailVal,
+          inquiry_type: typeVal,
+          message: msgVal,
+          status: 'pending',
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem('adi_malara_inquiries', JSON.stringify(listQ.slice(0, 50)));
+      } catch (storageErr) { /* ignore storage limits */ }
 
       const subject = `Adi Malara Boodu Inquiry - ${typeVal}`;
       const bodyText = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nVisitor Email: ${emailVal}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
@@ -1398,6 +1451,161 @@ document.addEventListener('DOMContentLoaded', function () {
     ifsc: ''          // e.g. 'SBIN0000000'
   };
 
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[ch]);
+  }
+
+  function buildPrintableReceiptHtml(rec) {
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>E-Kanike Receipt - ${escapeHtml(rec.refId)}</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #fcf9f2; color: #1d0709; padding: 32px; }
+  .card { max-width: 640px; margin: 0 auto; background: #fff; border: 2px solid #c99e2c; border-radius: 12px; padding: 28px; }
+  .head { text-align: center; border-bottom: 2px solid #6e0e1a; padding-bottom: 14px; margin-bottom: 18px; }
+  .head h1 { margin: 0 0 4px; font-size: 20px; color: #3b050b; }
+  .head p { margin: 0; font-size: 13px; color: #5b2d32; }
+  .grid { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+  .grid td { padding: 8px 6px; border-bottom: 1px dashed #dfbe82; font-size: 14px; }
+  .grid td:first-child { font-weight: bold; color: #5b2d32; width: 42%; }
+  .foot { font-size: 12px; color: #5b2d32; text-align: center; margin-top: 14px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <h1>Sri Adi Malara Boodu – Adi Malaraya Daivasthana</h1>
+      <p>Malarabeedu, Salethoor, Bantwal, Karnataka 574323 · E-Kanike Devotee Acknowledgement</p>
+    </div>
+    <table class="grid">
+      <tr><td>Reference ID</td><td>${escapeHtml(rec.refId)}</td></tr>
+      <tr><td>Date &amp; Time</td><td>${escapeHtml(rec.dateStr)}</td></tr>
+      <tr><td>Devotee Name</td><td>${escapeHtml(rec.name)}</td></tr>
+      <tr><td>Contact</td><td>${escapeHtml(rec.contact)}</td></tr>
+      <tr><td>Kanike Purpose</td><td>${escapeHtml(rec.purpose)}</td></tr>
+      <tr><td>Amount</td><td>&#8377;${escapeHtml(rec.amount)}</td></tr>
+      <tr><td>Payment Mode</td><td>${escapeHtml(rec.mode)}</td></tr>
+      <tr><td>UTR / Transaction Ref</td><td>${escapeHtml(rec.utr)}</td></tr>
+    </table>
+    <p class="foot">Self-recorded E-Kanike receipt · Subject to verification against Daivasthana bank/UPI statement. Contact: kavyasamani1@gmail.com</p>
+  </div>
+</body>
+</html>`;
+  }
+
+  function downloadReceiptPdf(rec) {
+    if (window.jspdf && typeof window.jspdf.jsPDF === 'function') {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      // Outer & inner temple border
+      doc.setFillColor(252, 249, 242);
+      doc.rect(12, 12, 186, 178, 'F');
+      doc.setDrawColor(201, 158, 44);
+      doc.setLineWidth(0.9);
+      doc.rect(12, 12, 186, 178);
+      doc.setLineWidth(0.3);
+      doc.rect(14.5, 14.5, 181, 173);
+
+      // Maroon header banner
+      doc.setFillColor(59, 5, 11);
+      doc.rect(14.5, 14.5, 181, 30, 'F');
+      doc.setTextColor(243, 226, 169);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(15);
+      doc.text('SRI ADI MALARA BOODU', 105, 26, { align: 'center' });
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(252, 249, 242);
+      doc.text('Adi Malaraya Daivasthana · Malarabeedu, Salethoor, Karnataka 574323', 105, 33, { align: 'center' });
+      doc.setTextColor(223, 190, 130);
+      doc.setFontSize(9);
+      doc.text('E-KANIKE DEVOTEE ACKNOWLEDGEMENT RECEIPT', 105, 40, { align: 'center' });
+
+      const rows = [
+        ['Reference ID', String(rec.refId || '')],
+        ['Date & Time', String(rec.dateStr || '')],
+        ['Devotee Name', String(rec.name || '')],
+        ['Phone / Email', String(rec.contact || '')],
+        ['Kanike Purpose', String(rec.purpose || '')],
+        ['Amount Offered', `Rs. ${String(rec.amount || '')}`],
+        ['Payment Mode', String(rec.mode || '')],
+        ['UTR / Transaction Ref', String(rec.utr || '')],
+        ['Status', rec.status === 'approved' ? 'APPROVED BY DAIVASTHANA ADMINISTRATION' : 'Pending Verification']
+      ];
+
+      let y = 55;
+      rows.forEach(([label, value], idx) => {
+        if (idx % 2 === 0) {
+          doc.setFillColor(244, 235, 218);
+          doc.rect(20, y - 5.5, 170, 10, 'F');
+        }
+        doc.setDrawColor(223, 190, 130);
+        doc.setLineWidth(0.2);
+        doc.line(20, y + 4.5, 190, y + 4.5);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(91, 45, 50);
+        doc.text(label, 24, y);
+
+        doc.setFont('helvetica', idx === 5 ? 'bold' : 'normal');
+        doc.setTextColor(29, 7, 9);
+        const wrapped = doc.splitTextToSize(value, 102);
+        doc.text(wrapped[0] || '', 84, y);
+        y += 11.5;
+      });
+
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8.5);
+      doc.setTextColor(91, 45, 50);
+      doc.text('Self-recorded E-Kanike acknowledgement · Subject to verification against Daivasthana statement.', 105, 168, { align: 'center' });
+      doc.text('Daivasthana Administration Contact: kavyasamani1@gmail.com', 105, 174, { align: 'center' });
+
+      doc.save(`E-Kanike-Receipt-${rec.refId}.pdf`);
+      return;
+    }
+
+    const printWin = window.open('', '_blank', 'width=720,height=640');
+    if (printWin) {
+      printWin.document.open();
+      printWin.document.write(buildPrintableReceiptHtml(rec));
+      printWin.document.close();
+      printWin.focus();
+      setTimeout(() => { printWin.print(); }, 250);
+    }
+  }
+
+  function triggerKanikeEmailWebhook(approvedRec) {
+    if (KANIKE_CONFIG.emailWebhookUrl && isValidEmail(approvedRec.contact) && typeof fetch === 'function') {
+      try {
+        fetch(KANIKE_CONFIG.emailWebhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams({
+            action: 'send_kanike_receipt',
+            refId: approvedRec.refId,
+            name: approvedRec.name,
+            email: approvedRec.contact,
+            purpose: approvedRec.purpose,
+            amount: approvedRec.amount,
+            mode: approvedRec.mode,
+            utr: approvedRec.utr,
+            dateStr: approvedRec.dateStr
+          })
+        }).catch(() => {});
+      } catch (err) { /* ignore webhook errors */ }
+    }
+  }
+
   (function initEKanike() {
     const receiptForm = document.getElementById('kanike-receipt-form');
     const receiptBox = document.getElementById('kanike-receipt-box');
@@ -1533,16 +1741,6 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, ch => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      })[ch]);
-    }
-
     function loadReceipts() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1557,132 +1755,6 @@ document.addEventListener('DOMContentLoaded', function () {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
       } catch (e) { /* ignore storage restrictions */ }
-    }
-
-    function buildPrintableReceiptHtml(rec) {
-      return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<title>E-Kanike Receipt - ${escapeHtml(rec.refId)}</title>
-<style>
-  body { font-family: Arial, sans-serif; background: #fcf9f2; color: #1d0709; padding: 32px; }
-  .card { max-width: 640px; margin: 0 auto; background: #fff; border: 2px solid #c99e2c; border-radius: 12px; padding: 28px; }
-  .head { text-align: center; border-bottom: 2px solid #6e0e1a; padding-bottom: 14px; margin-bottom: 18px; }
-  .head h1 { margin: 0 0 4px; font-size: 20px; color: #3b050b; }
-  .head p { margin: 0; font-size: 13px; color: #5b2d32; }
-  .grid { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
-  .grid td { padding: 8px 6px; border-bottom: 1px dashed #dfbe82; font-size: 14px; }
-  .grid td:first-child { font-weight: bold; color: #5b2d32; width: 42%; }
-  .foot { font-size: 12px; color: #5b2d32; text-align: center; margin-top: 14px; }
-</style>
-</head>
-<body>
-  <div class="card">
-    <div class="head">
-      <h1>Sri Adi Malara Boodu – Adi Malaraya Daivasthana</h1>
-      <p>Malarabeedu, Salethoor, Bantwal, Karnataka 574323 · E-Kanike Devotee Acknowledgement</p>
-    </div>
-    <table class="grid">
-      <tr><td>Reference ID</td><td>${escapeHtml(rec.refId)}</td></tr>
-      <tr><td>Date &amp; Time</td><td>${escapeHtml(rec.dateStr)}</td></tr>
-      <tr><td>Devotee Name</td><td>${escapeHtml(rec.name)}</td></tr>
-      <tr><td>Contact</td><td>${escapeHtml(rec.contact)}</td></tr>
-      <tr><td>Kanike Purpose</td><td>${escapeHtml(rec.purpose)}</td></tr>
-      <tr><td>Amount</td><td>&#8377;${escapeHtml(rec.amount)}</td></tr>
-      <tr><td>Payment Mode</td><td>${escapeHtml(rec.mode)}</td></tr>
-      <tr><td>UTR / Transaction Ref</td><td>${escapeHtml(rec.utr)}</td></tr>
-    </table>
-    <p class="foot">Self-recorded E-Kanike receipt · Subject to verification against Daivasthana bank/UPI statement. Contact: kavyasamani1@gmail.com</p>
-  </div>
-</body>
-</html>`;
-    }
-
-    function downloadReceiptPdf(rec) {
-      if (window.jspdf && typeof window.jspdf.jsPDF === 'function') {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-
-        // Outer & inner temple border
-        doc.setFillColor(252, 249, 242);
-        doc.rect(12, 12, 186, 178, 'F');
-        doc.setDrawColor(201, 158, 44);
-        doc.setLineWidth(0.9);
-        doc.rect(12, 12, 186, 178);
-        doc.setLineWidth(0.3);
-        doc.rect(14.5, 14.5, 181, 173);
-
-        // Maroon header banner
-        doc.setFillColor(59, 5, 11);
-        doc.rect(14.5, 14.5, 181, 30, 'F');
-        doc.setTextColor(243, 226, 169);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(15);
-        doc.text('SRI ADI MALARA BOODU', 105, 26, { align: 'center' });
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9.5);
-        doc.setTextColor(252, 249, 242);
-        doc.text('Adi Malaraya Daivasthana · Malarabeedu, Salethoor, Karnataka 574323', 105, 33, { align: 'center' });
-        doc.setTextColor(223, 190, 130);
-        doc.setFontSize(9);
-        doc.text('E-KANIKE DEVOTEE ACKNOWLEDGEMENT RECEIPT', 105, 40, { align: 'center' });
-
-        // Receipt rows
-        const rows = [
-          ['Reference ID', String(rec.refId || '')],
-          ['Date & Time', String(rec.dateStr || '')],
-          ['Devotee Name', String(rec.name || '')],
-          ['Phone / Email', String(rec.contact || '')],
-          ['Kanike Purpose', String(rec.purpose || '')],
-          ['Amount Offered', `Rs. ${String(rec.amount || '')}`],
-          ['Payment Mode', String(rec.mode || '')],
-          ['UTR / Transaction Ref', String(rec.utr || '')],
-          ['Status', rec.status === 'approved' ? 'APPROVED BY DAIVASTHANA ADMINISTRATION' : 'Pending Verification']
-        ];
-
-        let y = 55;
-        rows.forEach(([label, value], idx) => {
-          if (idx % 2 === 0) {
-            doc.setFillColor(244, 235, 218);
-            doc.rect(20, y - 5.5, 170, 10, 'F');
-          }
-          doc.setDrawColor(223, 190, 130);
-          doc.setLineWidth(0.2);
-          doc.line(20, y + 4.5, 190, y + 4.5);
-
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(10);
-          doc.setTextColor(91, 45, 50);
-          doc.text(label, 24, y);
-
-          doc.setFont('helvetica', idx === 5 ? 'bold' : 'normal');
-          doc.setTextColor(29, 7, 9);
-          const wrapped = doc.splitTextToSize(value, 102);
-          doc.text(wrapped[0] || '', 84, y);
-          y += 11.5;
-        });
-
-        // Footer note
-        doc.setFont('helvetica', 'italic');
-        doc.setFontSize(8.5);
-        doc.setTextColor(91, 45, 50);
-        doc.text('Self-recorded E-Kanike acknowledgement · Subject to verification against Daivasthana statement.', 105, 168, { align: 'center' });
-        doc.text('Daivasthana Administration Contact: kavyasamani1@gmail.com', 105, 174, { align: 'center' });
-
-        doc.save(`E-Kanike-Receipt-${rec.refId}.pdf`);
-        return;
-      }
-
-      // Fallback if jsPDF CDN is unreachable: open printable receipt for Save as PDF
-      const printWin = window.open('', '_blank', 'width=720,height=640');
-      if (printWin) {
-        printWin.document.open();
-        printWin.document.write(buildPrintableReceiptHtml(rec));
-        printWin.document.close();
-        printWin.focus();
-        setTimeout(() => { printWin.print(); }, 250);
-      }
     }
 
     function encodeClaimToken(rec) {
@@ -2182,27 +2254,7 @@ document.addEventListener('DOMContentLoaded', function () {
       saveReceipts(list);
       renderReceiptBox(approvedRec);
       downloadReceiptPdf(approvedRec);
-
-      // Optional automated email delivery via configured Apps Script / backend webhook
-      if (KANIKE_CONFIG.emailWebhookUrl && isValidEmail(approvedRec.contact) && typeof fetch === 'function') {
-        try {
-          fetch(KANIKE_CONFIG.emailWebhookUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            body: new URLSearchParams({
-              action: 'send_kanike_receipt',
-              refId: approvedRec.refId,
-              name: approvedRec.name,
-              email: approvedRec.contact,
-              purpose: approvedRec.purpose,
-              amount: approvedRec.amount,
-              mode: approvedRec.mode,
-              utr: approvedRec.utr,
-              dateStr: approvedRec.dateStr
-            })
-          }).catch(() => {});
-        } catch (err) { /* ignore webhook errors */ }
-      }
+      triggerKanikeEmailWebhook(approvedRec);
 
       if (typeof receiptBox.scrollIntoView === 'function') {
         receiptBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2435,6 +2487,968 @@ document.addEventListener('DOMContentLoaded', function () {
         setStars(5);
       });
     }
+  })();
+
+  /* =========================================
+     DIRECT PHOTO UPLOAD IN GALLERY
+     ========================================= */
+  (function initDirectGalleryUpload() {
+    const PHOTO_STORAGE_KEY = 'adi_malara_gallery_photos';
+    const masonryGrid = document.getElementById('photo-masonry-grid');
+    const uploadForm = document.getElementById('gallery-upload-form');
+    if (!masonryGrid || !uploadForm) return;
+
+    const fileInput = document.getElementById('gallery-photo-files');
+    const dropzone = document.getElementById('gallery-dropzone');
+    const previewsEl = document.getElementById('gallery-upload-previews');
+    const errorEl = document.getElementById('gallery-upload-error');
+    const statusEl = document.getElementById('gallery-upload-status');
+    const catSelect = document.getElementById('gallery-photo-cat');
+    const authorInput = document.getElementById('gallery-photo-author');
+    const captionInput = document.getElementById('gallery-photo-caption');
+
+    let pendingFiles = [];
+
+    const CAT_LABELS = {
+      festivals: { en: 'Festivals & Community', kn: 'ಉತ್ಸವ ಮತ್ತು ಭಕ್ತರು', hi: 'उत्सव एवं भक्तगण' },
+      'temple-old': { en: 'Old Temple', kn: 'ಹಳೆಯ ದೈವಸ್ಥಾನ', hi: 'प्राचीन मंदिर' },
+      jeernoddhara: { en: 'Jeernoddhara', kn: 'ಜೀರ್ಣೋದ್ಧಾರ', hi: 'जीर्णोद्धार' }
+    };
+
+    function loadSavedPhotos() {
+      try {
+        const raw = localStorage.getItem(PHOTO_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePhotos(list) {
+      localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Read failed'));
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          const img = new Image();
+          img.onerror = () => resolve(dataUrl);
+          img.onload = () => {
+            try {
+              const maxDim = 1100;
+              let w = img.width || 800;
+              let h = img.height || 600;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) { resolve(dataUrl); return; }
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', 0.82));
+            } catch (err) {
+              resolve(dataUrl);
+            }
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function createGalleryPhotoCard(photo) {
+      const cat = CAT_LABELS[photo.cat] ? photo.cat : 'festivals';
+      const labels = CAT_LABELS[cat];
+      const baseCaption = (photo.caption || '').trim() || (labels.en + ' Photo');
+      const fullCaption = photo.author ? `${baseCaption} — Shared by ${photo.author}` : baseCaption;
+
+      const card = document.createElement('div');
+      card.className = 'masonry-item user-uploaded-photo';
+      card.dataset.cat = cat;
+      card.dataset.src = photo.dataUrl;
+      card.dataset.photoId = photo.id;
+      card.setAttribute('data-caption-en', fullCaption);
+      card.setAttribute('data-caption-kn', fullCaption);
+      card.setAttribute('data-caption-hi', fullCaption);
+
+      const tag = document.createElement('span');
+      tag.className = 'gallery-tag';
+      tag.setAttribute('data-en', labels.en);
+      tag.setAttribute('data-kn', labels.kn);
+      tag.setAttribute('data-hi', labels.hi);
+      const lang = getSavedLang();
+      tag.textContent = labels[lang] || labels.en;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'gallery-user-remove';
+      removeBtn.setAttribute('aria-label', 'Remove uploaded photo');
+      removeBtn.title = lang === 'kn' ? 'ತೆಗೆದುಹಾಕಿ' : lang === 'hi' ? 'हटाएँ' : 'Remove photo';
+      removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+      removeBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const updated = loadSavedPhotos().filter(p => p.id !== photo.id);
+        savePhotos(updated);
+        card.remove();
+      });
+
+      const img = document.createElement('img');
+      img.src = photo.dataUrl;
+      img.alt = baseCaption;
+      img.loading = 'lazy';
+
+      const overlay = document.createElement('div');
+      overlay.className = 'masonry-overlay';
+      const zoom = document.createElement('div');
+      zoom.className = 'masonry-zoom';
+      zoom.innerHTML = '<i class="fas fa-expand"></i>';
+      const capEl = document.createElement('p');
+      capEl.className = 'masonry-caption';
+      capEl.textContent = baseCaption;
+      overlay.appendChild(zoom);
+      overlay.appendChild(capEl);
+
+      card.appendChild(tag);
+      card.appendChild(removeBtn);
+      card.appendChild(img);
+      card.appendChild(overlay);
+      return card;
+    }
+
+    function renderPreviews(files) {
+      if (!previewsEl) return;
+      previewsEl.innerHTML = '';
+      files.forEach(file => {
+        const wrap = document.createElement('div');
+        wrap.className = 'gallery-preview-thumb';
+        const img = document.createElement('img');
+        img.alt = file.name;
+        const reader = new FileReader();
+        reader.onload = () => { img.src = reader.result; };
+        reader.readAsDataURL(file);
+        wrap.appendChild(img);
+        previewsEl.appendChild(wrap);
+      });
+    }
+
+    function setSelectedFiles(fileList) {
+      const lang = getSavedLang();
+      const valid = Array.from(fileList || []).filter(f => f && /^image\//i.test(f.type));
+      if (errorEl) {
+        errorEl.textContent = valid.length === 0 && fileList && fileList.length > 0
+          ? (lang === 'kn' ? 'ದಯವಿಟ್ಟು JPG, PNG ಅಥವಾ WebP ಚಿತ್ರವನ್ನು ಮಾತ್ರ ಆಯ್ಕೆ ಮಾಡಿ.' : lang === 'hi' ? 'कृपया केवल JPG, PNG या WebP छवि चुनें।' : 'Please choose valid image files (JPG, PNG, or WebP).')
+          : '';
+      }
+      pendingFiles = valid;
+      renderPreviews(pendingFiles);
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener('change', () => setSelectedFiles(fileInput.files));
+    }
+
+    if (dropzone) {
+      ['dragenter', 'dragover'].forEach(evtName => {
+        dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evtName => {
+        dropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+        });
+      });
+      dropzone.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files) {
+          setSelectedFiles(e.dataTransfer.files);
+        }
+      });
+    }
+
+    // Load only admin-approved uploaded photos publicly
+    loadSavedPhotos()
+      .filter(photo => photo && photo.status === 'approved')
+      .forEach(photo => {
+        masonryGrid.appendChild(createGalleryPhotoCard(photo));
+      });
+
+    uploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const lang = getSavedLang();
+      if (statusEl) statusEl.classList.remove('visible');
+
+      if (!pendingFiles.length) {
+        if (errorEl) {
+          errorEl.textContent = lang === 'kn'
+            ? 'ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಂದು ಚಿತ್ರವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.'
+            : lang === 'hi'
+            ? 'कृपया कम से कम एक तस्वीर चुनें।'
+            : 'Please select at least one photo to add to the gallery.';
+        }
+        return;
+      }
+
+      if (errorEl) errorEl.textContent = '';
+
+      const submitBtn = uploadForm.querySelector('button[type="submit"]');
+      const origHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = lang === 'kn' ? 'ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ...' : lang === 'hi' ? 'सबमिट किया जा रहा है...' : 'Submitting Photo(s)...';
+      }
+
+      try {
+        const chosenCat = (catSelect && catSelect.value) || 'festivals';
+        const author = (authorInput ? authorInput.value : '').trim();
+        const customCaption = (captionInput ? captionInput.value : '').trim();
+        const saved = loadSavedPhotos();
+        const newPhotos = [];
+
+        for (let i = 0; i < pendingFiles.length; i++) {
+          const f = pendingFiles[i];
+          const dataUrl = await compressImageFile(f);
+          const cleanName = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+          const caption = customCaption
+            ? (pendingFiles.length > 1 ? `${customCaption} (${i + 1})` : customCaption)
+            : (cleanName || CAT_LABELS[chosenCat].en);
+          newPhotos.push({
+            id: 'PHOTO-' + Date.now() + '-' + i,
+            cat: chosenCat,
+            author,
+            caption,
+            dataUrl,
+            status: 'pending',
+            createdAt: new Date().toISOString()
+          });
+        }
+
+        savePhotos([...saved, ...newPhotos]);
+
+        if (statusEl) {
+          statusEl.innerHTML = '';
+          const msg = document.createElement('span');
+          msg.textContent = lang === 'kn'
+            ? `${newPhotos.length} ಚಿತ್ರ(ಗಳನ್ನು) ಆಡಳಿತ ಮಂಡಳಿಯ ಅನುಮೋದನೆಗಾಗಿ ಸಲ್ಲಿಸಲಾಗಿದೆ! ಅನುಮೋದನೆಯ ನಂತರ ಅವು ಗ್ಯಾಲರಿಯಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.`
+            : lang === 'hi'
+            ? `${newPhotos.length} तस्वीर(ें) एडमिन स्वीकृति के लिए भेज दी गई हैं! स्वीकृति के बाद वे गैलरी में दिखाई देंगी।`
+            : `${newPhotos.length} photo(s) submitted for Admin approval! They will appear in the public gallery once approved by an Admin or Respected Member.`;
+          statusEl.appendChild(msg);
+          statusEl.classList.add('visible');
+        }
+
+        pendingFiles = [];
+        uploadForm.reset();
+        if (previewsEl) previewsEl.innerHTML = '';
+      } catch (err) {
+        if (errorEl) {
+          errorEl.textContent = lang === 'kn'
+            ? 'ಬ್ರೌಸರ್ ಸಂಗ್ರಹಣೆ ತುಂಬಿದೆ. ದಯವಿಟ್ಟು ಹಳೆಯ ಅಪ್‌ಲೋಡ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಅಥವಾ ಚಿಕ್ಕ ಚಿತ್ರವನ್ನು ಪ್ರಯತ್ನಿಸಿ.'
+            : lang === 'hi'
+            ? 'ब्राउज़र स्टोरेज भर गया है। कृपया पुरानी अपलोड हटाएँ या छोटी तस्वीर चुनें।'
+            : 'Browser storage limit reached. Please remove an older uploaded photo or try a smaller image.';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origHtml;
+        }
+      }
+    });
+  })();
+
+  /* =========================================
+     ADMIN & RESPECTED MEMBERS PORTAL
+     ========================================= */
+  (function initAdminPortal() {
+    const loginSection = document.getElementById('admin-login-section');
+    const dashboardSection = document.getElementById('admin-dashboard-section');
+    const loginForm = document.getElementById('admin-login-form');
+    if (!loginSection || !dashboardSection || !loginForm) return;
+
+    const KEYS = {
+      photos: 'adi_malara_gallery_photos',
+      payments: 'adi_malara_kanike_receipts',
+      queries: 'adi_malara_inquiries',
+      experiences: 'adi_malara_experiences',
+      members: 'adi_malara_admin_members',
+      session: 'adi_malara_admin_session'
+    };
+
+    function fallbackHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fnv1a_' + (h >>> 0).toString(16);
+    }
+
+    async function hashPasscode(pass) {
+      const clean = String(pass || '').trim();
+      if (window.crypto && window.crypto.subtle && typeof TextEncoder === 'function') {
+        try {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(clean));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        } catch (e) { /* fallback below */ }
+      }
+      return fallbackHash(clean);
+    }
+
+    async function verifyPasscode(entered, storedHash) {
+      if (!storedHash) return false;
+      const clean = String(entered || '').trim();
+      if (storedHash.startsWith('fnv1a_')) {
+        return fallbackHash(clean) === storedHash;
+      }
+      const sha = await hashPasscode(clean);
+      return sha === storedHash || fallbackHash(clean) === storedHash;
+    }
+
+    async function ensureDefaultMembers() {
+      let list = readStore(KEYS.members);
+      if (!list.length) {
+        list = [
+          {
+            id: 'MEM-ADMIN-1',
+            username: 'admin',
+            name: 'Daivasthana Admin',
+            role: 'admin',
+            passHash: await hashPasscode('amb@admin2026'),
+            protected: true
+          },
+          {
+            id: 'MEM-RESPECTED-1',
+            username: 'member1',
+            name: 'Respected Committee Member',
+            role: 'member',
+            passHash: await hashPasscode('amb@member2026'),
+            protected: false
+          }
+        ];
+        writeStore(KEYS.members, list);
+      }
+      return list;
+    }
+
+    function readStore(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeStore(key, data) {
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    function getSession() {
+      try {
+        const raw = sessionStorage.getItem(KEYS.session);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setSession(sess) {
+      if (!sess) sessionStorage.removeItem(KEYS.session);
+      else sessionStorage.setItem(KEYS.session, JSON.stringify(sess));
+    }
+
+    const filterState = { photos: 'pending', payments: 'pending', queries: 'pending', paymentSearch: '' };
+    const loginErrorEl = document.getElementById('admin-login-error');
+    const logoutBtn = document.getElementById('admin-logout-btn');
+    const refreshBtn = document.getElementById('admin-refresh-btn');
+    const paymentSearchEl = document.getElementById('admin-payment-search');
+
+    function updateKpis() {
+      const photos = readStore(KEYS.photos);
+      const payments = readStore(KEYS.payments);
+      const queries = readStore(KEYS.queries);
+
+      const pPhotos = photos.filter(p => (p.status || 'pending') === 'pending').length;
+      const aPhotos = photos.filter(p => p.status === 'approved').length;
+
+      const pPayments = payments.filter(p => (p.status || 'pending') === 'pending');
+      const aPayments = payments.filter(p => p.status === 'approved');
+      const pSum = pPayments.reduce((acc, r) => acc + (parseFloat(r.amount) || 0), 0);
+      const aSum = aPayments.reduce((acc, r) => acc + (parseFloat(r.amount) || 0), 0);
+
+      const pQueries = queries.filter(q => (q.status || 'pending') === 'pending').length;
+      const rQueries = queries.filter(q => q.status === 'resolved').length;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+      setTxt('kpi-pending-photos', pPhotos);
+      setTxt('kpi-approved-photos', `${aPhotos} approved in gallery`);
+      setTxt('kpi-pending-payments', pPayments.length);
+      setTxt('kpi-pending-amount', `₹${pSum.toLocaleString('en-IN')} awaiting verification`);
+      setTxt('kpi-pending-queries', pQueries);
+      setTxt('kpi-resolved-queries', `${rQueries} resolved inquiries`);
+      setTxt('kpi-approved-amount', `₹${aSum.toLocaleString('en-IN')}`);
+      setTxt('kpi-approved-count', `${aPayments.length} verified offerings`);
+
+      setTxt('badge-tab-photos', pPhotos);
+      setTxt('badge-tab-payments', pPayments.length);
+      setTxt('badge-tab-queries', pQueries);
+    }
+
+    function renderPhotosPanel() {
+      const container = document.getElementById('admin-photos-container');
+      if (!container) return;
+      const all = readStore(KEYS.photos);
+      const want = filterState.photos;
+      const filtered = all.filter(p => want === 'all' || (p.status || 'pending') === want);
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="admin-empty-box">No ${escapeHtml(want)} photo submissions found.</div>`;
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'admin-photo-grid';
+
+      filtered.forEach(photo => {
+        const status = photo.status || 'pending';
+        const card = document.createElement('div');
+        card.className = 'admin-photo-card';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'admin-photo-thumb masonry-item';
+        thumb.dataset.src = photo.dataUrl;
+        thumb.setAttribute('data-caption-en', photo.caption || 'Devotee Photo');
+        const img = document.createElement('img');
+        img.src = photo.dataUrl;
+        img.alt = photo.caption || 'Uploaded photo';
+        thumb.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'admin-photo-body';
+        const top = document.createElement('div');
+        top.style.display = 'flex';
+        top.style.justifyContent = 'space-between';
+        top.style.gap = '6px';
+        top.style.alignItems = 'center';
+        const catSpan = document.createElement('strong');
+        catSpan.style.fontSize = '0.86rem';
+        catSpan.textContent = photo.caption || 'Devotee Photo';
+        const badge = document.createElement('span');
+        badge.className = `admin-status-badge ${status}`;
+        badge.textContent = status;
+        top.appendChild(catSpan);
+        top.appendChild(badge);
+
+        const meta = document.createElement('div');
+        meta.className = 'admin-photo-meta';
+        meta.textContent = `Category: ${photo.cat || 'festivals'}${photo.author ? ' · By ' + photo.author : ''}`;
+
+        const actions = document.createElement('div');
+        actions.className = 'admin-actions-row';
+
+        if (status !== 'approved') {
+          const appBtn = document.createElement('button');
+          appBtn.type = 'button';
+          appBtn.className = 'admin-btn-approve';
+          appBtn.innerHTML = '<i class="fas fa-check"></i> Approve';
+          appBtn.addEventListener('click', () => {
+            const list = readStore(KEYS.photos).map(p => p.id === photo.id ? { ...p, status: 'approved', reviewedAt: new Date().toISOString() } : p);
+            writeStore(KEYS.photos, list);
+            renderAllPanels();
+          });
+          actions.appendChild(appBtn);
+        }
+
+        if (status !== 'rejected') {
+          const rejBtn = document.createElement('button');
+          rejBtn.type = 'button';
+          rejBtn.className = 'admin-btn-reject';
+          rejBtn.innerHTML = '<i class="fas fa-times"></i> Reject';
+          rejBtn.addEventListener('click', () => {
+            const list = readStore(KEYS.photos).map(p => p.id === photo.id ? { ...p, status: 'rejected', reviewedAt: new Date().toISOString() } : p);
+            writeStore(KEYS.photos, list);
+            renderAllPanels();
+          });
+          actions.appendChild(rejBtn);
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'admin-btn-neutral';
+        delBtn.innerHTML = '<i class="fas fa-trash"></i> Delete';
+        delBtn.addEventListener('click', () => {
+          writeStore(KEYS.photos, readStore(KEYS.photos).filter(p => p.id !== photo.id));
+          renderAllPanels();
+        });
+        actions.appendChild(delBtn);
+
+        body.appendChild(top);
+        body.appendChild(meta);
+        body.appendChild(actions);
+        card.appendChild(thumb);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(grid);
+    }
+
+    function renderPaymentsPanel() {
+      const container = document.getElementById('admin-payments-container');
+      if (!container) return;
+      const all = readStore(KEYS.payments);
+      const want = filterState.payments;
+      const q = (filterState.paymentSearch || '').toLowerCase().trim();
+
+      const filtered = all.filter(rec => {
+        const statusOk = want === 'all' || (rec.status || 'pending') === want;
+        if (!statusOk) return false;
+        if (!q) return true;
+        return [rec.refId, rec.utr, rec.name, rec.contact, rec.purpose].some(v => String(v || '').toLowerCase().includes(q));
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="admin-empty-box">No ${escapeHtml(want)} E-Kanike records found.</div>`;
+        return;
+      }
+
+      const listEl = document.createElement('div');
+      listEl.className = 'admin-record-list';
+
+      filtered.forEach(rec => {
+        const status = rec.status || 'pending';
+        const card = document.createElement('div');
+        card.className = 'admin-record-card';
+
+        const top = document.createElement('div');
+        top.className = 'admin-record-top';
+        const title = document.createElement('div');
+        title.innerHTML = `<strong>${escapeHtml(rec.refId)} · ₹${escapeHtml(rec.amount)}</strong> <span style="color:var(--text-light); font-size:0.84rem;">(${escapeHtml(rec.dateStr)})</span>`;
+        const badge = document.createElement('span');
+        badge.className = `admin-status-badge ${status}`;
+        badge.textContent = status;
+        top.appendChild(title);
+        top.appendChild(badge);
+
+        const grid = document.createElement('div');
+        grid.className = 'admin-record-grid';
+        [
+          ['Devotee Name', rec.name],
+          ['Contact', rec.contact],
+          ['UTR / Ref', rec.utr],
+          ['Purpose', rec.purpose],
+          ['Mode', rec.mode]
+        ].forEach(([lbl, val]) => {
+          const cell = document.createElement('div');
+          const st = document.createElement('strong');
+          st.textContent = lbl;
+          const sp = document.createElement('span');
+          sp.textContent = val || '-';
+          cell.appendChild(st);
+          cell.appendChild(sp);
+          grid.appendChild(cell);
+        });
+
+        const actions = document.createElement('div');
+        actions.className = 'admin-actions-row';
+
+        if (status !== 'approved') {
+          const appBtn = document.createElement('button');
+          appBtn.type = 'button';
+          appBtn.className = 'admin-btn-approve';
+          appBtn.innerHTML = '<i class="fas fa-check-circle"></i> Approve Payment';
+          appBtn.addEventListener('click', () => {
+            const updatedRec = { ...rec, status: 'approved', approvedAt: new Date().toISOString() };
+            const list = readStore(KEYS.payments).map(r => r.refId === rec.refId ? updatedRec : r);
+            writeStore(KEYS.payments, list);
+            triggerKanikeEmailWebhook(updatedRec);
+            renderAllPanels();
+          });
+          actions.appendChild(appBtn);
+        }
+
+        if (status !== 'rejected') {
+          const rejBtn = document.createElement('button');
+          rejBtn.type = 'button';
+          rejBtn.className = 'admin-btn-reject';
+          rejBtn.innerHTML = '<i class="fas fa-ban"></i> Reject';
+          rejBtn.addEventListener('click', () => {
+            const list = readStore(KEYS.payments).map(r => r.refId === rec.refId ? { ...r, status: 'rejected' } : r);
+            writeStore(KEYS.payments, list);
+            renderAllPanels();
+          });
+          actions.appendChild(rejBtn);
+        }
+
+        if (status === 'approved') {
+          const pdfBtn = document.createElement('button');
+          pdfBtn.type = 'button';
+          pdfBtn.className = 'admin-btn-neutral';
+          pdfBtn.innerHTML = '<i class="fas fa-file-pdf"></i> Official PDF';
+          pdfBtn.addEventListener('click', () => downloadReceiptPdf(rec));
+          actions.appendChild(pdfBtn);
+
+          if (isValidEmail(rec.contact)) {
+            const mailSub = `Adi Malara Boodu – Official E-Kanike Receipt (${rec.refId})`;
+            const mailBody = `Namaskara ${rec.name},\n\nYour E-Kanike offering of Rs. ${rec.amount} (Ref: ${rec.refId}, UTR: ${rec.utr}) for ${rec.purpose} has been verified and approved by Administration.\n\nMay Sri Adi Malaraya Daiva bless you and your family.`;
+            const mailA = document.createElement('a');
+            mailA.className = 'admin-btn-neutral';
+            mailA.target = '_blank';
+            mailA.rel = 'noopener noreferrer';
+            mailA.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(rec.contact)}&su=${encodeURIComponent(mailSub)}&body=${encodeURIComponent(mailBody)}`;
+            mailA.innerHTML = '<i class="fas fa-envelope"></i> Email Devotee';
+            actions.appendChild(mailA);
+          } else if (isValidPhone(rec.contact)) {
+            const digits = rec.contact.replace(/[^\d]/g, '');
+            const waPhone = digits.length === 10 ? `91${digits}` : digits;
+            const waMsg = `Namaskara ${rec.name}, your E-Kanike offering of Rs. ${rec.amount} (Ref: ${rec.refId}, UTR: ${rec.utr}) at Sri Adi Malara Boodu has been verified & approved. Thank you!`;
+            const waA = document.createElement('a');
+            waA.className = 'admin-btn-neutral';
+            waA.target = '_blank';
+            waA.rel = 'noopener noreferrer';
+            waA.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waMsg)}`;
+            waA.innerHTML = '<i class="fab fa-whatsapp"></i> WhatsApp Devotee';
+            actions.appendChild(waA);
+          }
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'admin-btn-neutral';
+        delBtn.innerHTML = '<i class="fas fa-trash"></i> Delete';
+        delBtn.addEventListener('click', () => {
+          writeStore(KEYS.payments, readStore(KEYS.payments).filter(r => r.refId !== rec.refId));
+          renderAllPanels();
+        });
+        actions.appendChild(delBtn);
+
+        card.appendChild(top);
+        card.appendChild(grid);
+        card.appendChild(actions);
+        listEl.appendChild(card);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(listEl);
+    }
+
+    function renderQueriesPanel() {
+      const container = document.getElementById('admin-queries-container');
+      if (!container) return;
+      const all = readStore(KEYS.queries);
+      const want = filterState.queries;
+      const filtered = all.filter(qry => want === 'all' || (qry.status || 'pending') === want);
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="admin-empty-box">No ${escapeHtml(want === 'pending' ? 'open' : want)} devotee queries found.</div>`;
+        return;
+      }
+
+      const listEl = document.createElement('div');
+      listEl.className = 'admin-record-list';
+
+      filtered.forEach(qry => {
+        const status = qry.status || 'pending';
+        const card = document.createElement('div');
+        card.className = 'admin-record-card';
+
+        const top = document.createElement('div');
+        top.className = 'admin-record-top';
+        const title = document.createElement('div');
+        title.innerHTML = `<strong>${escapeHtml(qry.name)}</strong> · <span style="font-size:0.84rem; color:var(--maroon-primary); font-weight:600;">${escapeHtml(qry.inquiry_type || 'Inquiry')}</span>`;
+        const badge = document.createElement('span');
+        badge.className = `admin-status-badge ${status}`;
+        badge.textContent = status === 'resolved' ? 'Resolved' : 'Open';
+        top.appendChild(title);
+        top.appendChild(badge);
+
+        const grid = document.createElement('div');
+        grid.className = 'admin-record-grid';
+        [
+          ['Phone', qry.phone],
+          ['Email', qry.email],
+          ['Submitted', qry.createdAt ? new Date(qry.createdAt).toLocaleString() : '-']
+        ].forEach(([lbl, val]) => {
+          const cell = document.createElement('div');
+          const st = document.createElement('strong');
+          st.textContent = lbl;
+          const sp = document.createElement('span');
+          sp.textContent = val || '-';
+          cell.appendChild(st);
+          cell.appendChild(sp);
+          grid.appendChild(cell);
+        });
+
+        const msgBox = document.createElement('p');
+        msgBox.style.margin = '0';
+        msgBox.style.fontSize = '0.9rem';
+        msgBox.style.color = 'var(--text-dark)';
+        msgBox.textContent = qry.message || '';
+
+        const actions = document.createElement('div');
+        actions.className = 'admin-actions-row';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = status === 'resolved' ? 'admin-btn-neutral' : 'admin-btn-approve';
+        toggleBtn.innerHTML = status === 'resolved' ? '<i class="fas fa-undo"></i> Reopen' : '<i class="fas fa-check"></i> Mark Resolved';
+        toggleBtn.addEventListener('click', () => {
+          const next = status === 'resolved' ? 'pending' : 'resolved';
+          writeStore(KEYS.queries, readStore(KEYS.queries).map(x => x.id === qry.id ? { ...x, status: next } : x));
+          renderAllPanels();
+        });
+        actions.appendChild(toggleBtn);
+
+        if (qry.email) {
+          const mailA = document.createElement('a');
+          mailA.className = 'admin-btn-neutral';
+          mailA.target = '_blank';
+          mailA.rel = 'noopener noreferrer';
+          mailA.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(qry.email)}&su=${encodeURIComponent('Re: Adi Malara Boodu – ' + (qry.inquiry_type || 'Inquiry'))}`;
+          mailA.innerHTML = '<i class="fas fa-envelope"></i> Reply Email';
+          actions.appendChild(mailA);
+        }
+
+        if (qry.phone) {
+          const digits = String(qry.phone).replace(/[^\d]/g, '');
+          const waPhone = digits.length === 10 ? `91${digits}` : digits;
+          const waA = document.createElement('a');
+          waA.className = 'admin-btn-neutral';
+          waA.target = '_blank';
+          waA.rel = 'noopener noreferrer';
+          waA.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(`Namaskara ${qry.name}, regarding your inquiry at Sri Adi Malara Boodu:`)}`;
+          waA.innerHTML = '<i class="fab fa-whatsapp"></i> Reply WhatsApp';
+          actions.appendChild(waA);
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'admin-btn-neutral';
+        delBtn.innerHTML = '<i class="fas fa-trash"></i> Delete';
+        delBtn.addEventListener('click', () => {
+          writeStore(KEYS.queries, readStore(KEYS.queries).filter(x => x.id !== qry.id));
+          renderAllPanels();
+        });
+        actions.appendChild(delBtn);
+
+        card.appendChild(top);
+        card.appendChild(grid);
+        card.appendChild(msgBox);
+        card.appendChild(actions);
+        listEl.appendChild(card);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(listEl);
+    }
+
+    function renderMembersAndExperiencesPanel() {
+      const sess = getSession();
+      const membersBlock = document.getElementById('admin-only-members-block');
+      const membersListEl = document.getElementById('admin-members-list');
+      if (membersBlock && membersListEl) {
+        if (sess && sess.role === 'admin') {
+          membersBlock.style.display = 'block';
+          const members = readStore(KEYS.members);
+          membersListEl.innerHTML = '';
+          members.forEach(m => {
+            const row = document.createElement('div');
+            row.className = 'admin-record-card';
+            row.style.flexDirection = 'row';
+            row.style.alignItems = 'center';
+            row.style.justifyContent = 'space-between';
+            row.style.flexWrap = 'wrap';
+
+            const info = document.createElement('div');
+            info.innerHTML = `<strong>${escapeHtml(m.name)}</strong> <span style="color:var(--text-light); font-size:0.84rem;">(@${escapeHtml(m.username)})</span> <span class="admin-status-badge ${m.role === 'admin' ? 'approved' : 'pending'}">${m.role === 'admin' ? 'Admin' : 'Respected Member'}</span>`;
+            row.appendChild(info);
+
+            if (!m.protected) {
+              const delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.className = 'admin-btn-neutral';
+              delBtn.innerHTML = '<i class="fas fa-user-times"></i> Remove';
+              delBtn.addEventListener('click', () => {
+                writeStore(KEYS.members, readStore(KEYS.members).filter(x => x.id !== m.id));
+                renderMembersAndExperiencesPanel();
+              });
+              row.appendChild(delBtn);
+            }
+            membersListEl.appendChild(row);
+          });
+        } else {
+          membersBlock.style.display = 'none';
+        }
+      }
+
+      const expContainer = document.getElementById('admin-experiences-container');
+      if (!expContainer) return;
+      const exps = readStore(KEYS.experiences);
+      if (!exps.length) {
+        expContainer.innerHTML = '<div class="admin-empty-box">No devotee experiences submitted yet.</div>';
+        return;
+      }
+
+      const listEl = document.createElement('div');
+      listEl.className = 'admin-record-list';
+      exps.forEach(exp => {
+        const card = document.createElement('div');
+        card.className = 'admin-record-card';
+        const top = document.createElement('div');
+        top.className = 'admin-record-top';
+        top.innerHTML = `<strong>${escapeHtml(exp.name)}</strong><span style="font-size:0.8rem; color:var(--text-light);">${escapeHtml(exp.dateStr || '')}</span>`;
+        const msg = document.createElement('p');
+        msg.style.margin = '0';
+        msg.style.fontSize = '0.9rem';
+        msg.textContent = exp.message || '';
+        const actions = document.createElement('div');
+        actions.className = 'admin-actions-row';
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'admin-btn-reject';
+        delBtn.innerHTML = '<i class="fas fa-trash"></i> Remove Experience';
+        delBtn.addEventListener('click', () => {
+          writeStore(KEYS.experiences, readStore(KEYS.experiences).filter(x => x.id !== exp.id));
+          renderAllPanels();
+        });
+        actions.appendChild(delBtn);
+        card.appendChild(top);
+        card.appendChild(msg);
+        card.appendChild(actions);
+        listEl.appendChild(card);
+      });
+      expContainer.innerHTML = '';
+      expContainer.appendChild(listEl);
+    }
+
+    function renderAllPanels() {
+      updateKpis();
+      renderPhotosPanel();
+      renderPaymentsPanel();
+      renderQueriesPanel();
+      renderMembersAndExperiencesPanel();
+    }
+
+    function showDashboard(sess) {
+      loginSection.style.display = 'none';
+      dashboardSection.style.display = 'block';
+      const nameEl = document.getElementById('admin-active-name');
+      const roleEl = document.getElementById('admin-active-role');
+      if (nameEl) nameEl.textContent = sess.name || sess.username;
+      if (roleEl) roleEl.textContent = sess.role === 'admin' ? 'Administrator' : 'Respected Member';
+      renderAllPanels();
+    }
+
+    function showLogin() {
+      dashboardSection.style.display = 'none';
+      loginSection.style.display = 'block';
+      loginForm.reset();
+      if (loginErrorEl) loginErrorEl.textContent = '';
+    }
+
+    // Tab switching
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.adminTab;
+        document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.admin-panel').forEach(p => p.classList.toggle('active', p.id === `admin-panel-${target}`));
+      });
+    });
+
+    // Subfilters
+    document.querySelectorAll('.admin-filter-row').forEach(row => {
+      const group = row.dataset.filterGroup;
+      row.querySelectorAll('.admin-subfilter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          row.querySelectorAll('.admin-subfilter').forEach(b => b.classList.toggle('active', b === btn));
+          filterState[group] = btn.dataset.subfilter;
+          renderAllPanels();
+        });
+      });
+    });
+
+    if (paymentSearchEl) {
+      paymentSearchEl.addEventListener('input', () => {
+        filterState.paymentSearch = paymentSearchEl.value || '';
+        renderPaymentsPanel();
+      });
+    }
+
+    if (refreshBtn) refreshBtn.addEventListener('click', renderAllPanels);
+    if (logoutBtn) logoutBtn.addEventListener('click', () => {
+      setSession(null);
+      showLogin();
+    });
+
+    const addMemberForm = document.getElementById('admin-add-member-form');
+    if (addMemberForm) {
+      addMemberForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(addMemberForm);
+        const mName = (fd.get('m_name') || '').toString().trim();
+        const mUser = (fd.get('m_user') || '').toString().trim().toLowerCase();
+        const mPass = (fd.get('m_pass') || '').toString().trim();
+        const mRole = (fd.get('m_role') || 'member').toString() === 'admin' ? 'admin' : 'member';
+        if (!mName || !mUser || mPass.length < 4) return;
+        const list = readStore(KEYS.members);
+        if (list.some(m => m.username.toLowerCase() === mUser)) return;
+        list.push({
+          id: 'MEM-' + Date.now(),
+          username: mUser,
+          name: mName,
+          role: mRole,
+          passHash: await hashPasscode(mPass),
+          protected: false
+        });
+        writeStore(KEYS.members, list);
+        addMemberForm.reset();
+        renderMembersAndExperiencesPanel();
+      });
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (loginErrorEl) loginErrorEl.textContent = '';
+      const fd = new FormData(loginForm);
+      const user = (fd.get('username') || '').toString().trim().toLowerCase();
+      const pass = (fd.get('passcode') || '').toString();
+
+      const members = await ensureDefaultMembers();
+      const matched = members.find(m => m.username.toLowerCase() === user);
+      const ok = matched ? await verifyPasscode(pass, matched.passHash) : false;
+
+      if (!ok) {
+        if (loginErrorEl) {
+          loginErrorEl.textContent = 'Invalid Member ID or Passcode. Access restricted to authorized Admins & Respected Members.';
+        }
+        return;
+      }
+
+      const sess = { id: matched.id, username: matched.username, name: matched.name, role: matched.role, loggedInAt: new Date().toISOString() };
+      setSession(sess);
+      showDashboard(sess);
+    });
+
+    ensureDefaultMembers().then(() => {
+      const existing = getSession();
+      if (existing) showDashboard(existing);
+    });
   })();
 
 });

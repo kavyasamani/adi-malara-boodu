@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=23" />
+  <link rel="stylesheet" href="../css/style.css?v=24" />
   <style>
     .filter-bar {
       display: flex;
@@ -144,7 +144,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .upload-invite i {
+    .upload-invite > i {
       font-size: 2.2rem;
       color: var(--gold-deep);
       margin-bottom: 0.85rem;
@@ -155,10 +155,122 @@
       margin-bottom: 0.65rem;
     }
 
-    .upload-invite p {
+    .upload-invite > p {
       color: var(--text-light);
       margin: 0 auto 1.35rem;
       max-width: 58ch;
+    }
+
+    .gallery-upload-form {
+      max-width: 720px;
+      margin: 1.5rem auto 0;
+      text-align: left;
+    }
+
+    .gallery-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 1.75rem 1.25rem;
+      border: 2px dashed var(--border-gold-strong);
+      border-radius: var(--radius-md);
+      background: var(--cream);
+      cursor: pointer;
+      text-align: center;
+      transition: border-color var(--transition), background var(--transition);
+      margin-bottom: 1.15rem;
+    }
+
+    .gallery-dropzone:hover,
+    .gallery-dropzone.dragover {
+      border-color: var(--maroon-primary);
+      background: rgba(201, 158, 44, 0.12);
+    }
+
+    .gallery-dropzone i {
+      font-size: 1.9rem;
+      color: var(--maroon-primary);
+    }
+
+    .gallery-dropzone strong {
+      color: var(--maroon-deep);
+      font-size: 0.96rem;
+    }
+
+    .gallery-dropzone small {
+      color: var(--text-light);
+      font-size: 0.82rem;
+    }
+
+    .gallery-upload-previews {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .gallery-upload-previews:empty {
+      display: none;
+    }
+
+    .gallery-preview-thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1.5px solid var(--gold-primary);
+      position: relative;
+      background: #1a0406;
+    }
+
+    .gallery-preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-upload-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .gallery-upload-fields .form-group,
+    .gallery-upload-form .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .gallery-user-remove {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 4;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(34, 5, 8, 0.88);
+      color: var(--gold-light);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .gallery-user-remove:hover {
+      background: #b91c1c;
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 640px) {
+      .gallery-upload-fields { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 900px) {
@@ -259,7 +371,7 @@
         <button class="filter-btn" data-filter="festivals" data-en="Festivals & Community" data-kn="ಉತ್ಸವ ಮತ್ತು ಭಕ್ತರು" data-hi="उत्सव एवं भक्तगण">Festivals &amp; Community</button>
       </div>
 
-      <div class="masonry-grid reveal">
+      <div class="masonry-grid reveal" id="photo-masonry-grid">
         <div class="masonry-item media-contain" data-cat="temple-old" data-src="../images/temple-old/logo.png" data-caption-en="Sacred Silver Mukhavarna (Bimba) of Sri Adi Malaraya Daiva" data-caption-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವದ ರಜತ ಮುಖವರ್ಣ / ಬಿಂಬ" data-caption-hi="श्री आदि मलराय दैव का पवित्र रजत मुखवर्ण (बिंब)">
           <span class="gallery-tag" data-en="Silver Bimba" data-kn="ರಜತ ಬಿಂಬ" data-hi="रजत बिंब">Silver Bimba</span>
           <img src="../images/temple-old/logo.png" alt="Sri Adi Malaraya Silver Mukhavarna" loading="lazy" />
@@ -369,17 +481,51 @@
         </div>
       </div>
 
-      <div class="upload-invite reveal">
+      <div class="upload-invite reveal" id="share-photos">
         <i class="fas fa-camera"></i>
-        <h3 data-en="Share Your Old Photographs" data-kn="ನಿಮ್ಮ ಬಳಿಯಿರುವ ಹಳೆಯ ಚಿತ್ರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ">Share Your Old Photographs</h3>
-        <p data-en="Do you have old or recent photographs of Adi Malara Boodu, Kola ceremonies, or Malarabeedu village? We warmly invite you to share them for preservation in this heritage archive." data-kn="ಆದಿ ಮಲಾರ ಬೂಡು ದೈವಸ್ಥಾನ, ಹಳೆಯ ಕೋಲ ಆಚರಣೆಗಳು ಅಥವಾ ಮಲಾರಬೀಡು ಗ್ರಾಮದ ಅಪರೂಪದ ಛಾಯಾಚಿತ್ರಗಳು ನಿಮ್ಮ ಬಳಿ ಇದ್ದರೆ ದಯವಿಟ್ಟು ನಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.">
-          Do you have old or recent photographs of Adi Malara Boodu, the Daivasthana,
-          Kola ceremonies, or Malarabeedu village? We warmly invite you to share them
-          for preservation in this heritage archive.
+        <h3 data-en="Add &amp; Share Your Photographs" data-kn="ನಿಮ್ಮ ಚಿತ್ರಗಳನ್ನು ನೇರವಾಗಿ ಸೇರಿಸಿ ಮತ್ತು ಹಂಚಿಕೊಳ್ಳಿ" data-hi="अपनी तस्वीरें सीधे जोड़ें और साझा करें">Add &amp; Share Your Photographs</h3>
+        <p data-en="Have old or recent photographs of Adi Malara Boodu, Kola ceremonies, Jeernoddhara, or Malarabeedu village? Upload them directly below to view them in the gallery right away." data-kn="ಆದಿ ಮಲಾರ ಬೂಡು ದೈವಸ್ಥಾನ, ಕೋಲ-ನೇಮ, ಜೀರ್ಣೋದ್ಧಾರ ಅಥವಾ ಮಲಾರಬೀಡು ಗ್ರಾಮದ ಚಿತ್ರಗಳು ನಿಮ್ಮ ಬಳಿ ಇದ್ದರೆ ನೇರವಾಗಿ ಇಲ್ಲಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ತಕ್ಷಣ ಗ್ಯಾಲರಿಯಲ್ಲಿ ವೀಕ್ಷಿಸಿ." data-hi="यदि आपके पास आदि मलार बूड़ू दैवस्थान, कोला उत्सव, जीर्णोद्धार या मलारबीडु गाँव की तस्वीरें हैं, तो उन्हें सीधे यहाँ अपलोड करें और तुरंत गैलरी में देखें।">
+          Have old or recent photographs of Adi Malara Boodu, Kola ceremonies, Jeernoddhara, or Malarabeedu village? Upload them directly below to view them in the gallery right away.
         </p>
-        <a href="contact.html" class="btn btn-primary">
-          <i class="fas fa-paper-plane"></i> <span data-en="Share Photographs" data-kn="ಚಿತ್ರಗಳನ್ನು ಕಳುಹಿಸಿ">Share Photographs</span>
-        </a>
+
+        <form id="gallery-upload-form" class="gallery-upload-form" novalidate>
+          <label for="gallery-photo-files" class="gallery-dropzone" id="gallery-dropzone">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <strong data-en="Click to choose photos or drag &amp; drop here" data-kn="ಚಿತ್ರಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ ಅಥವಾ ಇಲ್ಲಿ ಎಳೆಯಿರಿ" data-hi="तस्वीरें चुनने के लिए क्लिक करें या यहाँ खींचकर छोड़ें">Click to choose photos or drag &amp; drop here</strong>
+            <small data-en="Supports JPG, PNG, WebP · Multiple photos allowed" data-kn="JPG, PNG, WebP · ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಚಿತ್ರಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದು" data-hi="JPG, PNG, WebP · एक साथ कई तस्वीरें चुन सकते हैं">Supports JPG, PNG, WebP · Multiple photos allowed</small>
+            <input type="file" id="gallery-photo-files" accept="image/*" multiple style="display:none;" />
+          </label>
+
+          <div id="gallery-upload-previews" class="gallery-upload-previews" aria-live="polite"></div>
+
+          <div class="gallery-upload-fields">
+            <div class="form-group">
+              <label for="gallery-photo-cat" data-en="Category" data-kn="ವಿಭಾಗ" data-hi="श्रेणी">Category</label>
+              <select id="gallery-photo-cat" name="photo_cat">
+                <option value="festivals" data-en="Festivals &amp; Community" data-kn="ಉತ್ಸವ ಮತ್ತು ಭಕ್ತರು" data-hi="उत्सव एवं भक्तगण">Festivals &amp; Community</option>
+                <option value="temple-old" data-en="Old Temple &amp; Sanctum" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ" data-hi="प्राचीन मंदिर एवं गर्भगृह">Old Temple &amp; Sanctum</option>
+                <option value="jeernoddhara" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gallery-photo-author" data-en="Your Name (Optional)" data-kn="ನಿಮ್ಮ ಹೆಸರು (ಐಚ್ಛಿಕ)" data-hi="आपका नाम (वैकल्पिक)">Your Name (Optional)</label>
+              <input type="text" id="gallery-photo-author" name="photo_author" placeholder="e.g. Devotee Name" data-placeholder-en="e.g. Devotee Name" data-placeholder-kn="ಉದಾ: ಭಕ್ತರ ಹೆಸರು" data-placeholder-hi="जैसे: भक्त का नाम" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="gallery-photo-caption" data-en="Photo Description / Caption (Optional)" data-kn="ಚಿತ್ರದ ವಿವರಣೆ / ಶೀರ್ಷಿಕೆ (ಐಚ್ಛಿಕ)" data-hi="तस्वीर का विवरण / शीर्षक (वैकल्पिक)">Photo Description / Caption (Optional)</label>
+            <input type="text" id="gallery-photo-caption" name="photo_caption" placeholder="e.g. Kola ceremony at Malarabeedu, 2026" data-placeholder-en="e.g. Kola ceremony at Malarabeedu, 2026" data-placeholder-kn="ಉದಾ: ಮಲಾರಬೀಡು ಕೋಲೋತ್ಸವ ಚಿತ್ರ" data-placeholder-hi="जैसे: मलारबीडु कोला उत्सव दृश्य" />
+          </div>
+
+          <div id="gallery-upload-error" class="kanike-field-error" role="alert" aria-live="polite" style="margin-bottom:0.85rem;"></div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+            <i class="fas fa-plus-circle"></i> <span data-en="Add Photo(s) to Gallery" data-kn="ಗ್ಯಾಲರಿಗೆ ಚಿತ್ರಗಳನ್ನು ಸೇರಿಸಿ" data-hi="गैलरी में तस्वीरें जोड़ें">Add Photo(s) to Gallery</span>
+          </button>
+
+          <div id="gallery-upload-status" class="distance-result" role="status" aria-live="polite"></div>
+        </form>
       </div>
 
     </div>
@@ -447,10 +593,10 @@
     <div class="footer-divider"></div>
     <div class="footer-bottom">
       <p>© <span class="footer-year"></span> Adi Malaraya Daivasthana, Malarabeedu. All rights reserved.</p>
-      <div class="footer-bottom-links"><a href="contact.html" data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</a></div>
+      <div class="footer-bottom-links"><a href="contact.html" data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</a> · <a href="admin.html">Admin Portal</a></div>
     </div>
   </footer>
 
-  <script src="../js/main.js?v=38"></script>
+  <script src="../js/main.js?v=41"></script>
 </body>
 </html>

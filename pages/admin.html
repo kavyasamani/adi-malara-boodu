@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin &amp; Committee Portal | Adi Malara Boodu – Adi Malaraya Daivasthana</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=24" />
+  <style>
+    .admin-login-card {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: var(--radius-lg);
+      padding: 2.35rem 2rem;
+      box-shadow: var(--shadow-lg);
+      color: var(--text-dark);
+    }
+
+    .admin-login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(110, 14, 26, 0.08);
+      color: var(--maroon-deep);
+      border: 1px solid rgba(110, 14, 26, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(201, 158, 44, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .admin-user-meta h3 {
+      color: var(--gold-light);
+      margin: 0 0 0.25rem;
+      font-size: 1.2rem;
+    }
+
+    .admin-user-meta p {
+      margin: 0;
+      color: rgba(252, 249, 242, 0.85);
+      font-size: 0.88rem;
+    }
+
+    .admin-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-primary);
+      color: var(--brown-deep);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-left: 8px;
+    }
+
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .admin-kpi-card {
+      background: var(--white);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .admin-kpi-value {
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      line-height: 1.2;
+    }
+
+    .admin-kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 0.25rem;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .admin-tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(201, 158, 44, 0.5);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-light);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition);
+    }
+
+    .admin-tab-btn.active,
+    .admin-tab-btn:hover {
+      background: var(--gold-primary);
+      color: var(--brown-deep);
+      border-color: var(--gold-primary);
+    }
+
+    .admin-tab-count {
+      background: rgba(59, 5, 11, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .admin-panel {
+      background: var(--white);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      color: var(--text-dark);
+      display: none;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .admin-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .admin-panel-head h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .admin-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .admin-subfilter {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-strong);
+      background: var(--cream);
+      color: var(--maroon-deep);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .admin-subfilter.active,
+    .admin-subfilter:hover {
+      background: var(--maroon-primary);
+      color: var(--gold-light);
+      border-color: var(--maroon-primary);
+    }
+
+    .admin-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .admin-photo-card {
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-photo-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #140204;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .admin-photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .admin-photo-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .admin-photo-meta {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .admin-record-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .admin-record-card {
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      background: var(--cream);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .admin-record-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .admin-record-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.55rem 1rem;
+      font-size: 0.86rem;
+    }
+
+    .admin-record-grid div strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+    }
+
+    .admin-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed rgba(201, 158, 44, 0.35);
+    }
+
+    .admin-btn-approve {
+      background: #22662e;
+      color: #fff;
+      border: 1px solid #1b5225;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .admin-btn-approve:hover { background: #1a5023; }
+
+    .admin-btn-reject {
+      background: #b91c1c;
+      color: #fff;
+      border: 1px solid #991b1b;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .admin-btn-reject:hover { background: #991b1b; }
+
+    .admin-btn-neutral {
+      background: var(--white);
+      color: var(--maroon-deep);
+      border: 1px solid var(--border-gold-strong);
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .admin-btn-neutral:hover {
+      background: var(--gold-pale);
+      color: var(--maroon-deep);
+    }
+
+    .admin-status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .admin-status-badge.pending { background: rgba(201, 158, 44, 0.22); color: #7a5806; }
+    .admin-status-badge.approved,
+    .admin-status-badge.resolved { background: rgba(45, 122, 58, 0.16); color: #1f642b; }
+    .admin-status-badge.rejected { background: rgba(185, 28, 28, 0.14); color: #991b1b; }
+
+    .admin-empty-box {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-gold);
+    }
+
+    .admin-member-form {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      align-items: end;
+      background: var(--cream);
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 960px) {
+      .admin-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-member-form { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .admin-kpi-grid,
+      .admin-photo-grid,
+      .admin-member-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-overlay"></div>
+
+  <nav class="navbar">
+    <div class="navbar-top">
+      <span class="kannada" data-en="॥ Sri Adi Malara Boodu – Adi Malaraya Daivasthana ॥" data-kn="॥ ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ ॥" data-hi="॥ श्री आदि मलार बूड़ू – आदि मलराय दैवस्थान ॥">॥ Sri Adi Malara Boodu – Adi Malaraya Daivasthana ॥</span>
+    </div>
+    <div class="navbar-main">
+      <div class="navbar-inner">
+        <a href="../index.html" class="navbar-brand">
+          <div class="brand-emblem"><img src="../images/logo.png" alt="Adi Malaraya Daivasthana Logo" /></div>
+          <div class="brand-text">
+            <span class="brand-name">ADI MALARA BOODU</span>
+            <span class="brand-sub" data-en="Adi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adi Malaraya Daivasthana</span>
+          </div>
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="../index.html" class="nav-link" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="history.html" class="nav-link"><span data-en="Our Heritage" data-kn="ಇತಿಹಾಸ" data-hi="हमारी विरासत">Our Heritage</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="history.html" class="dropdown-item" data-en="History" data-kn="ಕ್ಷೇತ್ರದ ಇತಿಹಾಸ" data-hi="इतिहास">History</a></li>
+              <li><a href="history.html#daiva" class="dropdown-item" data-en="Adi Malaraya Daiva" data-kn="ಆದಿ ಮಲರಾಯ ದೈವ" data-hi="आदि मलराय दैव">Adi Malaraya Daiva</a></li>
+              <li><a href="history.html#traditions" class="dropdown-item" data-en="Traditions &amp; Culture" data-kn="ಪರಂಪರೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ" data-hi="परंपरा और संस्कृति">Traditions &amp; Culture</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="pooja.html" class="nav-link"><span data-en="Worship" data-kn="ಆರಾಧನೆ" data-hi="पूजा और सेवा">Worship</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="pooja.html" class="dropdown-item" data-en="Pooja Timings" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा का समय">Pooja Timings</a></li>
+              <li><a href="occasions.html" class="dropdown-item" data-en="Annual Occasions" data-kn="ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು" data-hi="वार्षिक उत्सव">Annual Occasions</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="jeernodhara.html" class="nav-link" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</a></li>
+          <li class="nav-item"><a href="kanike.html" class="nav-link" data-en="E-Kanike" data-kn="ಇ-ಕಾಣಿಕೆ" data-hi="ई-कानिके">E-Kanike</a></li>
+          <li class="nav-item"><a href="experiences.html" class="nav-link" data-en="Experiences" data-kn="ಅನುಭವಗಳು" data-hi="अनुभव">Experiences</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link" data-en="Contact" data-kn="ಸಂಪರ್ಕಿಸಿ" data-hi="संपर्क">Contact</a></li>
+        </ul>
+        <div class="nav-right-controls">
+          <div class="lang-switcher">
+            <button type="button" class="lang-switch-btn" data-lang-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Select Language">
+              <i class="fas fa-globe"></i>
+              <span data-en="Languages" data-kn="ಭಾಷೆ" data-hi="भाषाएँ">Languages</span>:
+              <strong class="lang-label">English</strong>
+              <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i>
+            </button>
+            <div class="lang-dropdown" role="menu">
+              <button type="button" class="lang-option active" data-set-lang="en" role="menuitem"><span>English</span><i class="fas fa-check lang-check"></i></button>
+              <button type="button" class="lang-option" data-set-lang="kn" role="menuitem"><span data-en="Kannada" data-kn="ಕನ್ನಡ" data-hi="कन्नड़">Kannada</span><i class="fas fa-check lang-check"></i></button>
+              <button type="button" class="lang-option" data-set-lang="hi" role="menuitem"><span data-en="Hindi" data-kn="ಹಿಂದಿ" data-hi="हिन्दी">Hindi</span><i class="fas fa-check lang-check"></i></button>
+            </div>
+          </div>
+          <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="page-header-ornament kannada" data-en="Restricted Administration Portal" data-kn="ಆಡಳಿತ ಮಂಡಳಿ ಮತ್ತು ಗಣ್ಯ ಸದಸ್ಯರ ವಿಭಾಗ" data-hi="प्रशासन एवं समिति पोर्टल">Restricted Administration Portal</span>
+    <h1 data-en="Admin &amp; Committee Dashboard" data-kn="ಆಡಳಿತ ಮತ್ತು ಸಮಿತಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್" data-hi="प्रशासन एवं समिति डैशबोर्ड">Admin &amp; Committee Dashboard</h1>
+    <p data-en="Authorized portal for Daivasthana Administrators and Respected Committee Members to approve photos, verify E-Kanike payments, and respond to devotee queries." data-kn="ದೈವಸ್ಥಾನದ ಆಡಳಿತಗಾರರು ಮತ್ತು ಗೌರವಾನ್ವಿತ ಸದಸ್ಯರು ಚಿತ್ರಗಳನ್ನು ಅನುಮೋದಿಸಲು, ಇ-ಕಾಣಿಕೆ ಪಾವತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಮತ್ತು ಭಕ್ತರ ವಿಚಾರಣೆಗಳಿಗೆ ಉತ್ತರಿಸಲು ಅಧಿಕೃತ ಪೋರ್ಟಲ್." data-hi="फोटो स्वीकृति, ई-कानिके भुगतान सत्यापन एवं भक्त पूछताछ प्रबंधन हेतु अधिकृत प्रशासन व समिति पोर्टल।">Authorized portal for Daivasthana Administrators and Respected Committee Members to approve photos, verify E-Kanike payments, and respond to devotee queries.</p>
+    <div class="breadcrumb">
+      <a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a>
+      <span>›</span>
+      <span data-en="Admin Portal" data-kn="ಆಡಳಿತ ಪೋರ್ಟಲ್" data-hi="प्रशासन पोर्टल">Admin Portal</span>
+    </div>
+  </div>
+
+  <section class="section-pad">
+    <div class="container">
+
+      <!-- Login Gate -->
+      <div id="admin-login-section">
+        <div class="admin-login-card">
+          <div class="admin-login-badge"><i class="fas fa-shield-alt"></i> <span data-en="Authorized Members Only" data-kn="ಅಧಿಕೃತ ಸದಸ್ಯರಿಗೆ ಮಾತ್ರ" data-hi="केवल अधिकृत सदस्य">Authorized Members Only</span></div>
+          <h2 style="font-size:1.45rem; margin-bottom:0.35rem;" data-en="Committee Sign In" data-kn="ಸಮಿತಿ ಲಾಗಿನ್" data-hi="समिति लॉगिन">Committee Sign In</h2>
+          <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:1.35rem;" data-en="Enter your assigned Admin or Respected Member ID and Passcode to access approvals." data-kn="ಅನುಮೋದನೆಗಳನ್ನು ನಿರ್ವಹಿಸಲು ನಿಮ್ಮ ಆಡಳಿತ ಅಥವಾ ಗೌರವಾನ್ವಿತ ಸದಸ್ಯ ಐಡಿ ಮತ್ತು ಪಾಸ್‌ಕೋಡ್ ನಮೂದಿಸಿ." data-hi="स्वीकृति प्रबंधन के लिए अपनी एडमिन या सम्मानित सदस्य आईडी और पासकोड दर्ज करें।">Enter your assigned Admin or Respected Member ID and Passcode to access approvals.</p>
+
+          <form id="admin-login-form" novalidate>
+            <div class="form-group">
+              <label for="admin-username" data-en="Member ID / Username *" data-kn="ಸದಸ್ಯ ಐಡಿ / ಯೂಸರ್‌ನೇಮ್ *" data-hi="सदस्य आईडी / यूज़रनेम *">Member ID / Username *</label>
+              <input type="text" id="admin-username" name="username" autocomplete="username" placeholder="e.g. admin or member1" required />
+            </div>
+            <div class="form-group">
+              <label for="admin-passcode" data-en="Passcode *" data-kn="ಪಾಸ್‌ಕೋಡ್ *" data-hi="पासकोड *">Passcode *</label>
+              <input type="password" id="admin-passcode" name="passcode" autocomplete="current-password" placeholder="Enter passcode" required />
+            </div>
+            <div id="admin-login-error" class="kanike-field-error" role="alert" aria-live="polite" style="margin-bottom:0.9rem;"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+              <i class="fas fa-lock-open"></i> <span data-en="Sign In to Dashboard" data-kn="ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಪ್ರವೇಶಿಸಿ" data-hi="डैशबोर्ड में लॉगिन करें">Sign In to Dashboard</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Authenticated Dashboard -->
+      <div id="admin-dashboard-section" style="display:none;">
+        <div class="admin-topbar">
+          <div class="admin-user-meta">
+            <h3>
+              <i class="fas fa-user-shield" style="color:var(--gold-primary);"></i>
+              <span id="admin-active-name">Admin</span>
+              <span id="admin-active-role" class="admin-role-pill">Administrator</span>
+            </h3>
+            <p id="admin-active-subtitle">Adi Malara Boodu – Daivasthana Management Console</p>
+          </div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button type="button" id="admin-refresh-btn" class="btn btn-gold btn-sm">
+              <i class="fas fa-sync-alt"></i> <span>Refresh</span>
+            </button>
+            <button type="button" id="admin-logout-btn" class="btn btn-outline-light btn-sm">
+              <i class="fas fa-sign-out-alt"></i> <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Pending Photos</span>
+            <div class="admin-kpi-value" id="kpi-pending-photos">0</div>
+            <div class="admin-kpi-sub" id="kpi-approved-photos">0 approved in gallery</div>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Pending E-Kanike</span>
+            <div class="admin-kpi-value" id="kpi-pending-payments">0</div>
+            <div class="admin-kpi-sub" id="kpi-pending-amount">₹0 awaiting verification</div>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Open Queries</span>
+            <div class="admin-kpi-value" id="kpi-pending-queries">0</div>
+            <div class="admin-kpi-sub" id="kpi-resolved-queries">0 resolved inquiries</div>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Approved E-Kanike</span>
+            <div class="admin-kpi-value" id="kpi-approved-amount">₹0</div>
+            <div class="admin-kpi-sub" id="kpi-approved-count">0 verified offerings</div>
+          </div>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab-btn active" data-admin-tab="photos">
+            <i class="fas fa-images"></i> Photo Approvals <span class="admin-tab-count" id="badge-tab-photos">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="payments">
+            <i class="fas fa-hand-holding-heart"></i> Payment Approvals <span class="admin-tab-count" id="badge-tab-payments">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="queries">
+            <i class="fas fa-envelope-open-text"></i> Devotee Queries <span class="admin-tab-count" id="badge-tab-queries">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="members">
+            <i class="fas fa-users-cog"></i> Experiences &amp; Members
+          </button>
+        </div>
+
+        <!-- Tab 1: Photos -->
+        <div class="admin-panel active" id="admin-panel-photos">
+          <div class="admin-panel-head">
+            <h3><i class="fas fa-camera" style="color:var(--gold-deep);"></i> Photo Gallery Moderation</h3>
+            <div class="admin-filter-row" data-filter-group="photos">
+              <button type="button" class="admin-subfilter active" data-subfilter="pending">Pending</button>
+              <button type="button" class="admin-subfilter" data-subfilter="approved">Approved</button>
+              <button type="button" class="admin-subfilter" data-subfilter="rejected">Rejected</button>
+              <button type="button" class="admin-subfilter" data-subfilter="all">All</button>
+            </div>
+          </div>
+          <div id="admin-photos-container"></div>
+        </div>
+
+        <!-- Tab 2: Payments -->
+        <div class="admin-panel" id="admin-panel-payments">
+          <div class="admin-panel-head">
+            <h3><i class="fas fa-rupee-sign" style="color:var(--gold-deep);"></i> E-Kanike Payment Verification</h3>
+            <div class="admin-filter-row" data-filter-group="payments">
+              <input type="text" id="admin-payment-search" placeholder="Search Ref ID, UTR, Name, Phone..." style="padding:6px 12px; border:1px solid var(--border-gold-strong); border-radius:999px; font-size:0.82rem; min-width:210px;" />
+              <button type="button" class="admin-subfilter active" data-subfilter="pending">Pending</button>
+              <button type="button" class="admin-subfilter" data-subfilter="approved">Approved</button>
+              <button type="button" class="admin-subfilter" data-subfilter="rejected">Rejected</button>
+              <button type="button" class="admin-subfilter" data-subfilter="all">All</button>
+            </div>
+          </div>
+          <div id="admin-payments-container"></div>
+        </div>
+
+        <!-- Tab 3: Queries -->
+        <div class="admin-panel" id="admin-panel-queries">
+          <div class="admin-panel-head">
+            <h3><i class="fas fa-comments" style="color:var(--gold-deep);"></i> Devotee Contact Queries</h3>
+            <div class="admin-filter-row" data-filter-group="queries">
+              <button type="button" class="admin-subfilter active" data-subfilter="pending">Open</button>
+              <button type="button" class="admin-subfilter" data-subfilter="resolved">Resolved</button>
+              <button type="button" class="admin-subfilter" data-subfilter="all">All</button>
+            </div>
+          </div>
+          <div id="admin-queries-container"></div>
+        </div>
+
+        <!-- Tab 4: Experiences & Committee Members -->
+        <div class="admin-panel" id="admin-panel-members">
+          <div id="admin-only-members-block" style="display:none; margin-bottom:2rem;">
+            <div class="admin-panel-head">
+              <h3><i class="fas fa-user-check" style="color:var(--gold-deep);"></i> Authorized Admins &amp; Respected Members</h3>
+            </div>
+            <form id="admin-add-member-form" class="admin-member-form">
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Full Name *</label>
+                <input type="text" name="m_name" placeholder="e.g. Sri Rajesh Rai" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Member ID *</label>
+                <input type="text" name="m_user" placeholder="e.g. member2" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Passcode *</label>
+                <input type="text" name="m_pass" placeholder="Min 4 chars" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Role</label>
+                <div style="display:flex; gap:6px;">
+                  <select name="m_role" style="flex:1; padding:8px 8px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);">
+                    <option value="member">Respected Member</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                </div>
+              </div>
+            </form>
+            <div id="admin-members-list" class="admin-record-list"></div>
+          </div>
+
+          <div class="admin-panel-head">
+            <h3><i class="fas fa-heart" style="color:var(--gold-deep);"></i> Devotee Experiences Moderation</h3>
+          </div>
+          <div id="admin-experiences-container"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+      <img src="" alt="Preview" />
+      <p class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <button class="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="brand-logo">
+              <div class="brand-emblem"><img src="../images/logo.png" alt="Adi Malaraya Daivasthana Logo" /></div>
+              <div>
+                <span class="footer-brand-name">ADI MALARA BOODU</span>
+                <span class="footer-brand-sub" data-en="Adi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adi Malaraya Daivasthana</span>
+              </div>
+            </a>
+            <p data-en="The official website of Adi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu." data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ, ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು, ತುಳುನಾಡು.">The official website of Adi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu.</p>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Quick Links" data-kn="ತ್ವರಿತ ಕೊಂಡಿಗಳು" data-hi="त्वरित लिंक">Quick Links</h4>
+            <ul>
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="gallery.html">Photo Gallery</a></li>
+              <li><a href="kanike.html">E-Kanike</a></li>
+              <li><a href="occasions.html">Annual Occasions</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</h4>
+            <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Adi Malara Boodu, Malarabeedu,<br/>Salethoor, Tulunadu, Karnataka</span></div>
+            <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>kavyasamani1@gmail.com</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p>© <span class="footer-year"></span> Adi Malaraya Daivasthana, Malarabeedu. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="contact.html">Contact</a> · <a href="admin.html">Admin Portal</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="../js/main.js?v=41"></script>
+</body>
+</html>
