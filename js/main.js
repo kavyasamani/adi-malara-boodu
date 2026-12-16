@@ -1244,7 +1244,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Administration: official/test UPI & bank details
     upiId: 'kavyasamani17-1@okhdfcbank',
     payeeName: 'Adi Malara Boodu',
-    qrImagePath: '../images/kanike-qr.png',
+    qrImagePath: '../images/kanike-qr.png?v=2',
     accountName: 'Sri Adi Malara Boodu – Adhi Malaraya Daivasthana',
     bankBranch: '',   // e.g. 'State Bank of India, Salethoor Branch'
     accountNo: '',    // e.g. 'XXXXXXXXXXXX'
