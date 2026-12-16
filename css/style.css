@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ADI MALARA BOODU – ADHI MALARAYA DAIVASTHANA, MALARABEEDU, SALETHOOR
+   ADI MALARA BOODU – ADI MALARAYA DAIVASTHANA, MALARABEEDU, SALETHOOR
    Unified Traditional Tulunadu Temple Stylesheet
    ========================================================================== */
 
@@ -80,8 +80,8 @@ body {
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.7;
-  color: var(--text-medium);
-  background-color: var(--cream);
+  color: var(--cream);
+  background-color: var(--maroon-deep);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -198,14 +198,14 @@ p:last-child {
   font-family: var(--font-kannada);
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--gold-deep);
+  color: var(--gold-light);
   letter-spacing: 0.08em;
   margin-bottom: 0.45rem;
 }
 
 .section-title h2 {
   font-family: var(--font-heading);
-  color: var(--maroon-deep);
+  color: var(--gold-light);
   position: relative;
   display: block;
   padding-bottom: 0.9rem;
@@ -226,7 +226,7 @@ p:last-child {
 .section-title p {
   max-width: 640px;
   margin: 1rem auto 0;
-  color: var(--text-light);
+  color: rgba(252, 249, 242, 0.88);
   font-size: 1rem;
   font-family: var(--font-body);
   line-height: 1.7;
@@ -277,7 +277,7 @@ p:last-child {
   background: linear-gradient(135deg, var(--maroon-primary), var(--maroon-deep));
   color: var(--gold-pale);
   box-shadow: var(--shadow-sm);
-  border-color: var(--maroon-light);
+  border-color: rgba(201, 158, 44, 0.55);
 }
 
 .btn-primary:hover {
@@ -302,13 +302,41 @@ p:last-child {
 
 .btn-outline {
   background: transparent;
+  color: var(--gold-light);
+  border-color: var(--gold-primary);
+}
+
+.btn-outline:hover {
+  background: var(--gold-primary);
+  color: var(--brown-deep);
+  border-color: var(--gold-primary);
+}
+
+.occasion-body-side .btn-outline,
+.kanike-panel .btn-outline,
+.kanike-card .btn-outline,
+.directions-card .btn-outline,
+.contact-form .btn-outline,
+.upcoming-banner .btn-outline,
+.experience-submit-wrap .btn-outline,
+.history-toc .btn-outline,
+.youtube-banner .btn-outline {
   color: var(--maroon-primary);
   border-color: var(--maroon-primary);
 }
 
-.btn-outline:hover {
+.occasion-body-side .btn-outline:hover,
+.kanike-panel .btn-outline:hover,
+.kanike-card .btn-outline:hover,
+.directions-card .btn-outline:hover,
+.contact-form .btn-outline:hover,
+.upcoming-banner .btn-outline:hover,
+.experience-submit-wrap .btn-outline:hover,
+.history-toc .btn-outline:hover,
+.youtube-banner .btn-outline:hover {
   background: var(--maroon-primary);
   color: var(--gold-pale);
+  border-color: var(--maroon-primary);
 }
 
 .btn-outline-gold {
@@ -972,7 +1000,7 @@ p:last-child {
    ========================================= */
 .welcome-section {
   padding: var(--section-pad) 0;
-  background: var(--cream);
+  background: var(--maroon-deep);
   position: relative;
   overflow: hidden;
 }
@@ -1050,7 +1078,7 @@ p:last-child {
   font-family: var(--font-kannada);
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--gold-deep);
+  color: var(--gold-light);
   letter-spacing: 0.08em;
   margin-bottom: 0.65rem;
 }
@@ -1058,24 +1086,24 @@ p:last-child {
 .welcome-text h2 {
   font-family: var(--font-heading);
   font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-  color: var(--maroon-deep);
+  color: var(--gold-light);
   margin-bottom: 1.1rem;
 }
 
 .welcome-text .lead-text {
   font-family: var(--font-display);
   font-size: 1.08rem;
-  color: var(--text-dark);
+  color: var(--cream);
   line-height: 1.8;
   border-left: 3px solid var(--gold-primary);
-  padding: 0.35rem 0 0.35rem 1.1rem;
+  padding: 0.5rem 0.9rem 0.5rem 1.1rem;
   margin-bottom: 1.25rem;
-  background: rgba(201, 158, 44, 0.06);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 .welcome-text p {
-  color: var(--text-medium);
+  color: rgba(252, 249, 242, 0.88);
   font-size: 1rem;
   line-height: 1.8;
   margin-bottom: 1rem;
@@ -1166,7 +1194,8 @@ p:last-child {
    ========================================= */
 .gallery-preview {
   padding: var(--section-pad) 0;
-  background: var(--cream-dark);
+  background: var(--maroon-deep);
+  border-top: 1px solid rgba(201, 158, 44, 0.14);
 }
 
 .gallery-tabs {
@@ -1184,16 +1213,17 @@ p:last-child {
   font-weight: 600;
   border-radius: 999px;
   cursor: pointer;
-  border: 1.5px solid var(--maroon-primary);
-  color: var(--maroon-primary);
+  border: 1.5px solid rgba(201, 158, 44, 0.55);
+  color: var(--gold-light);
   background: transparent;
   transition: all var(--transition);
 }
 
 .gallery-tab.active,
 .gallery-tab:hover {
-  background: var(--maroon-primary);
-  color: var(--gold-pale);
+  background: var(--gold-primary);
+  color: var(--brown-deep);
+  border-color: var(--gold-primary);
 }
 
 .gallery-grid {
@@ -1434,7 +1464,8 @@ p:last-child {
    ========================================= */
 .pooja-section {
   padding: var(--section-pad) 0;
-  background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+  background: var(--maroon-deep);
+  border-top: 1px solid rgba(201, 158, 44, 0.14);
 }
 
 .pooja-grid {
@@ -1651,7 +1682,8 @@ p:last-child {
    ========================================= */
 .jeernodhara-section {
   padding: var(--section-pad) 0;
-  background: var(--off-white);
+  background: var(--maroon-deep);
+  border-top: 1px solid rgba(201, 158, 44, 0.14);
 }
 
 .jeernodhara-intro {
@@ -1686,13 +1718,13 @@ p:last-child {
 
 .jeern-text h3 {
   font-family: var(--font-heading);
-  color: var(--maroon-deep);
+  color: var(--gold-light);
   font-size: 1.4rem;
   margin-bottom: 1rem;
 }
 
 .jeern-text p {
-  color: var(--text-medium);
+  color: rgba(252, 249, 242, 0.88);
   font-size: 0.98rem;
   line-height: 1.8;
   margin-bottom: 1rem;
@@ -1712,13 +1744,13 @@ p:last-child {
   font-family: var(--font-body);
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--maroon-deep);
+  color: var(--gold-pale);
   margin-bottom: 6px;
 }
 
 .progress-bar {
   height: 9px;
-  background: rgba(110, 14, 26, 0.12);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -1778,7 +1810,8 @@ p:last-child {
    ========================================= */
 .daiva-section {
   padding: var(--section-pad) 0;
-  background: linear-gradient(135deg, var(--cream-dark) 0%, var(--cream) 100%);
+  background: var(--maroon-deep);
+  border-top: 1px solid rgba(201, 158, 44, 0.14);
 }
 
 .daiva-content {
@@ -1863,7 +1896,7 @@ p:last-child {
    ========================================= */
 .contact-section {
   padding: var(--section-pad) 0;
-  background: var(--cream);
+  background: var(--maroon-deep);
 }
 
 .contact-grid {
@@ -2935,20 +2968,20 @@ p:last-child {
   height: 3px;
   border-radius: 999px;
   margin: 0 auto 1.25rem;
-  background: linear-gradient(90deg, var(--maroon-primary), var(--gold-primary));
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-light));
 }
 
 .kanike-quote {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.18rem;
-  color: var(--text-dark);
+  color: var(--gold-light);
   margin-bottom: 0.45rem;
 }
 
 .kanike-subquote {
   font-size: 0.96rem;
-  color: var(--text-light);
+  color: rgba(252, 249, 242, 0.86);
   margin-bottom: 1.5rem;
 }
 
@@ -3602,4 +3635,193 @@ p:last-child {
   .experience-submit-wrap {
     padding: 1.5rem;
   }
+}
+
+/* =========================================
+   UPCOMING INVITATION · KALAVADHI PAICHIL NEMA
+   ========================================= */
+.paichil-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--maroon-deep);
+  color: var(--gold-light);
+  border: 1px solid rgba(201, 158, 44, 0.55);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.paichil-countdown-pill strong {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.paichil-schedule-box {
+  margin-top: 1.25rem;
+  background: var(--cream);
+  border: 1px solid var(--border-gold-strong);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.paichil-schedule-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.paichil-schedule-title h5 {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--maroon-deep);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.paichil-schedule-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.paichil-schedule-item {
+  background: var(--white);
+  border: 1px solid var(--border-gold);
+  border-left: 3px solid var(--gold-deep);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+}
+
+.paichil-time {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--maroon-deep);
+  background: rgba(201, 158, 44, 0.16);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 0.35rem;
+}
+
+.paichil-event-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  line-height: 1.35;
+}
+
+.paichil-event-note {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.paichil-home-card {
+  background: linear-gradient(135deg, var(--maroon-dark) 0%, #3E0B0B 60%, #4E1212 100%);
+  border: 2px solid var(--gold-primary);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  color: var(--white);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.paichil-home-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.paichil-home-title h3 {
+  color: var(--gold-light);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  margin: 0.35rem 0 0.25rem;
+}
+
+.paichil-home-sub {
+  color: var(--sandalwood);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.paichil-home-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.paichil-home-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.paichil-home-slot {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(227, 188, 75, 0.32);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+}
+
+.paichil-home-slot span {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  color: var(--gold-light);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.paichil-home-slot strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #fff;
+  line-height: 1.35;
+}
+
+.paichil-home-slot small {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(252, 249, 242, 0.78);
+  margin-top: 2px;
+}
+
+.paichil-home-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(227, 188, 75, 0.28);
+}
+
+.paichil-home-meta {
+  font-size: 0.84rem;
+  color: rgba(252, 249, 242, 0.85);
+  line-height: 1.6;
+}
+
+.paichil-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }

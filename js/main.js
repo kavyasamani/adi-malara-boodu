@@ -1,5 +1,5 @@
 /**
- * ADI MALARA BOODU – ADHI MALARAYA DAIVASTHANA
+ * ADI MALARA BOODU – ADI MALARAYA DAIVASTHANA
  * Main JavaScript (English / Kannada / Hindi Switcher, Navigation, Lightbox, Darshan Status)
  */
 
@@ -852,7 +852,7 @@ document.addEventListener('DOMContentLoaded', function () {
       resetLabel: 'Reset chat',
       closeLabel: 'Close chat',
       welcome: [
-        'Namaskara! Welcome to Sri Adi Malara Boodu – Adhi Malaraya Daivasthana, Malarabeedu, Salethoor.',
+        'Namaskara! Welcome to Sri Adi Malara Boodu – Adi Malaraya Daivasthana, Malarabeedu, Salethoor.',
         'How can I assist you today? You can ask about Tuesday Darshan & Pooja timings, directions, Sevas, Jeernoddhara updates, or annual Kola & Nema.'
       ],
       chips: [
@@ -866,7 +866,7 @@ document.addEventListener('DOMContentLoaded', function () {
         { query: 'Contact administration', label: '✉️ Contact' }
       ],
       fallback: [
-        'I can help you with information about Adhi Malaraya Daivasthana — including Tuesday Pooja timings, directions to Salethoor, Sevas, Jeernoddhara updates, annual Kola/Nema, and administration contact.',
+        'I can help you with information about Adi Malaraya Daivasthana — including Tuesday Pooja timings, directions to Salethoor, Sevas, Jeernoddhara updates, annual Kola/Nema, and administration contact.',
         'Try tapping one of the quick topics below, or reach out via our Contact page for specific inquiries.'
       ]
     },
@@ -1086,23 +1086,24 @@ document.addEventListener('DOMContentLoaded', function () {
       };
     }
 
-    // Annual Occasions / Kola / Nema / Festivals
-    if (hasAny(['kola', 'nema', 'festival', 'occasion', 'event', 'utsava', 'navratri', 'annasantarpana', 'ಕೋಲ', 'ನೇಮ', 'ಉತ್ಸವ', 'ಹಬ್ಬ', 'ನವರಾತ್ರಿ', 'कोला', 'नेमा', 'उत्सव', 'पर्व', 'त्योहार'])) {
+    // Annual Occasions / Kola / Nema / Paichil Nema / Festivals
+    if (hasAny(['paichil', 'kola', 'nema', 'festival', 'occasion', 'event', 'utsava', 'navratri', 'annasantarpana', 'december', '31', 'bhandara', 'uliyathadda', 'ಪೈಚಿಲ್', 'ಕೋಲ', 'ನೇಮ', 'ಉತ್ಸವ', 'ಹಬ್ಬ', 'ನವರಾತ್ರಿ', 'ಭಂಡಾರ', 'ಅನ್ನಸಂತರ್ಪಣೆ', 'पैचिल', 'कोला', 'नेमा', 'उत्सव', 'पर्व', 'त्योहार', 'दिसंबर'])) {
       const p1 = lang === 'kn'
-        ? 'ಪ್ರಮುಖ ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು: ಶ್ರೀ ಆದಿ ಮಲರಾಯ ಕೋಲ (ರಾತ್ರಿಯಿಡೀ ನಡೆಯುವ ಪವಿತ್ರ ಆಚರಣೆ), ನೇಮ ಉತ್ಸವ, ಗ್ರಾಮೋತ್ಸವ (ಅನ್ನಸಂತರ್ಪಣೆ ಸಹಿತ), ನವರಾತ್ರಿ ಮತ್ತು ಮುಂಬರುವ ಜೀರ್ಣೋದ್ಧಾರ ಪ್ರತಿಷ್ಠಾ ಮಹೋತ್ಸವ.'
+        ? 'ಮುಂಬರುವ ಮಹೋತ್ಸವ: ಕಾಲಾವಧಿ ಪೈಚಿಲ್ ನೇಮ — ದಿನಾಂಕ 31-12-2026ನೇ ಗುರುವಾರ, ಮಲಾರಬೀಡಿನ ಉಳಿಯತ್ತಡ್ಡದಲ್ಲಿ (ಶ್ರೀ ಆದಿ ಮಲರಾಯ ಕ್ಷೇತ್ರಾಭಿವೃದ್ಧಿ ಪ್ರತಿಷ್ಠಾನ (ರಿ.) ವತಿಯಿಂದ, ಬ್ರಹ್ಮಶ್ರೀ ಪದ್ಮನಾಭ ತಂತ್ರಿಗಳ ನಿರ್ದೇಶನದಲ್ಲಿ).'
         : lang === 'hi'
-        ? 'प्रमुख वार्षिक उत्सव: श्री आदि मलराय कोला, नेमा उत्सव, ग्रामोत्सव (अन्नसंतर्पण सहित), नवरात्रि तथा आगामी जीर्णोद्धार प्रतिष्ठा महोत्सव।'
-        : 'Major Annual Occasions: Adhi Malaraya Kola (overnight sacred ritual with Paddanas and Tembr drums), Nema Utsava, Village Utsava (with Annasantarpana community feast), Navratri, and the upcoming Jeernoddhara Pratishtha Mahotsava.';
+        ? 'आगामी महोत्सव: कालावाधि पैचिल नेमा — गुरुवार, 31 दिसंबर 2026 को मलारबीडु के उलियत्तड्डा में (ब्रह्मश्री पद्मनाभ तंत्री जी के मार्गदर्शन में)।'
+        : 'Upcoming Event: Kalavadhi Paichil Nema on Thursday, 31 December 2026 (Dhanu Masa Day 15) at Uliyathadda, Malarabeedu, Salethoor (guided by Brahmashri Padmanabha Tantri).';
       const p2 = lang === 'kn'
-        ? 'ನಿಖರ ದಿನಾಂಕಗಳನ್ನು ಆಡಳಿತ ಮಂಡಳಿ ಪ್ರಕಟಿಸಲಿದೆ.'
+        ? 'ಕಾರ್ಯಕ್ರಮ: ಬೆಳಿಗ್ಗೆ 5:30 ಭಂಡಾರ ಹೊರಡುವಿಕೆ (ಮಲಾರಬೀಡು ಮತ್ತು ದೈಲ ಸ್ಥಾನ) | ಬೆಳಿಗ್ಗೆ 11:30 ಶ್ರೀ ಮಲರಾಯ ದೈವದ ನೇಮ, ಪ್ರಸಾದ ಮತ್ತು ಅನ್ನಸಂತರ್ಪಣೆ | ಮಧ್ಯಾಹ್ನ 3:00 ಶ್ರೀ ಪಿಲಿಚಾಮುಂಡಿ ದೈವದ ನೇಮ | ಸಂಜೆ 7:00 ಶ್ರೀ ಧೂಮಾವತಿ ಬಂಟ ದೈವದ ನೇಮ | ರಾತ್ರಿ 10:00 ಭಂಡಾರ ನಿರ್ಗಮನ.'
         : lang === 'hi'
-        ? 'सटीक तिथियाँ दैवस्थान प्रशासन द्वारा घोषित की जाएंगी।'
-        : 'Exact upcoming festival dates are confirmed and announced by the Daivasthana administration.';
+        ? 'कार्यक्रम: प्रातः 5:30 भंडार प्रस्थान | प्रातः 11:30 श्री मलराय दैव नेमा, प्रसाद व अन्नसंतर्पण | दोपहर 3:00 श्री पिलिचामुंडी दैव नेमा | सायं 7:00 श्री धूमावती बंट दैव नेमा | रात्रि 10:00 भंडार निर्गमन।'
+        : 'Schedule (31 Dec 2026): 5:30 AM Bhandara departure (Malarabeedu & Daila Sthana) | 11:30 AM Sri Malaraya Daiva Nema, Prasada & Annasantarpana | 3:00 PM Sri Pilichamundi Daiva Nema | 7:00 PM Sri Dhoomavati Banta Daiva Nema | 10:00 PM Bhandara Departure.';
 
       return {
         paragraphs: [p1, p2],
         links: [
-          { label: lang === 'kn' ? 'ವಾರ್ಷಿಕ ಉತ್ಸವಗಳು' : lang === 'hi' ? 'वार्षिक उत्सव' : 'Annual Occasions', href: resolvePagePath('occasions.html') }
+          { label: lang === 'kn' ? 'ಪೈಚಿಲ್ ನೇಮ ವೇಳಾಪಟ್ಟಿ' : lang === 'hi' ? 'पैचिल नेमा कार्यक्रम' : 'Paichil Nema Schedule', href: resolvePagePath('occasions.html') + '#paichil-nema' },
+          { label: lang === 'kn' ? 'ಆಹ್ವಾನ ಪತ್ರಿಕೆ (PDF)' : lang === 'hi' ? 'आमंत्रण पत्र (PDF)' : 'Invitation PDF', href: isSubPage ? '../docs/kalavadhi-paichil-nema-2026-invitation.pdf' : 'docs/kalavadhi-paichil-nema-2026-invitation.pdf' }
         ]
       };
     }
@@ -1113,7 +1114,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ? 'ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು ತುಳುನಾಡಿನ ಸಾಲೆತ್ತೂರು ಗ್ರಾಮದ ಮಲಾರಬೀಡಿನಲ್ಲಿರುವ ಪ್ರಾಚೀನ ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನವಾಗಿದೆ. ಇದು ತಲೆತಲಾಂತರಗಳಿಂದ ತುಳು ದೈವಾರಾಧನೆ, ಕೋಲ ಮತ್ತು ನೇಮ ಪರಂಪರೆಯನ್ನು ಸಂರಕ್ಷಿಸುತ್ತಿದೆ.'
         : lang === 'hi'
         ? 'श्री आदि मलार बूड़ू तुलुनाडु के सालेत्तूर ग्राम के मलारबीडु में स्थित प्राचीन श्री आदि मलराय दैवस्थान है, जो पीढ़ियों से तुलु दैवाराधना, कोला और नेमा की पवित्र परंपरा को संजोए हुए है।'
-        : 'Adi Malara Boodu is the ancient sacred seat of Adhi Malaraya Daiva in Malarabeedu, Salethoor, Tulunadu — preserving generations of traditional Tulu Daiva worship, Paddanas, Kola, and Nema.';
+        : 'Adi Malara Boodu is the ancient sacred seat of Adi Malaraya Daiva in Malarabeedu, Salethoor, Tulunadu — preserving generations of traditional Tulu Daiva worship, Paddanas, Kola, and Nema.';
 
       return {
         paragraphs: [p1],
@@ -1391,7 +1392,7 @@ document.addEventListener('DOMContentLoaded', function () {
     qrImagePath: '../images/kanike-qr.png?v=2',
     adminWhatsApp: '', // e.g. '9198XXXXXXXX' (country code + 10 digits) for 1-tap Admin WhatsApp approval
     emailWebhookUrl: '', // Optional Google Apps Script Web App URL to auto-email official receipt upon Admin approval
-    accountName: 'Sri Adi Malara Boodu – Adhi Malaraya Daivasthana',
+    accountName: 'Sri Adi Malara Boodu – Adi Malaraya Daivasthana',
     bankBranch: '',   // e.g. 'State Bank of India, Salethoor Branch'
     accountNo: '',    // e.g. 'XXXXXXXXXXXX'
     ifsc: ''          // e.g. 'SBIN0000000'
@@ -1579,7 +1580,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <body>
   <div class="card">
     <div class="head">
-      <h1>Sri Adi Malara Boodu – Adhi Malaraya Daivasthana</h1>
+      <h1>Sri Adi Malara Boodu – Adi Malaraya Daivasthana</h1>
       <p>Malarabeedu, Salethoor, Bantwal, Karnataka 574323 · E-Kanike Devotee Acknowledgement</p>
     </div>
     <table class="grid">
@@ -1622,7 +1623,7 @@ document.addEventListener('DOMContentLoaded', function () {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9.5);
         doc.setTextColor(252, 249, 242);
-        doc.text('Adhi Malaraya Daivasthana · Malarabeedu, Salethoor, Karnataka 574323', 105, 33, { align: 'center' });
+        doc.text('Adi Malaraya Daivasthana · Malarabeedu, Salethoor, Karnataka 574323', 105, 33, { align: 'center' });
         doc.setTextColor(223, 190, 130);
         doc.setFontSize(9);
         doc.text('E-KANIKE DEVOTEE ACKNOWLEDGEMENT RECEIPT', 105, 40, { align: 'center' });
@@ -1900,7 +1901,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const mailSub = `Adi Malara Boodu – Official E-Kanike Receipt (${rec.refId})`;
         const mailBody =
           `Namaskara ${rec.name},\n\n` +
-          `Your E-Kanike offering to Sri Adi Malara Boodu – Adhi Malaraya Daivasthana has been verified and approved by Administration.\n\n` +
+          `Your E-Kanike offering to Sri Adi Malara Boodu – Adi Malaraya Daivasthana has been verified and approved by Administration.\n\n` +
           `Reference ID: ${rec.refId}\n` +
           `Date: ${rec.dateStr}\n` +
           `Purpose: ${rec.purpose}\n` +
@@ -1908,7 +1909,7 @@ document.addEventListener('DOMContentLoaded', function () {
           `Payment Mode: ${rec.mode}\n` +
           `UTR / Ref: ${rec.utr}\n` +
           `Status: APPROVED BY DAIVASTHANA ADMINISTRATION\n\n` +
-          `May Sri Adhi Malaraya Daiva bless you and your family.`;
+          `May Sri Adi Malaraya Daiva bless you and your family.`;
         const emailBtn = document.createElement('a');
         emailBtn.className = 'btn btn-gold';
         emailBtn.style.padding = '8px 16px';

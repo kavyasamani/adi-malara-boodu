@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jeernoddhara (Renovation & Restoration) updates, progress, architectural restoration, and contributions for Adi Malara Boodu – Adhi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu." />
-  <title>Jeernoddhara Updates | Adi Malara Boodu – Adhi Malaraya Daivasthana</title>
+  <meta name="description" content="Jeernoddhara (Renovation & Restoration) updates, progress, architectural restoration, and contributions for Adi Malara Boodu – Adi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu." />
+  <title>Jeernoddhara Updates | Adi Malara Boodu – Adi Malaraya Daivasthana</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=19" />
+  <link rel="stylesheet" href="../css/style.css?v=23" />
   <style>
     .jeern-hero {
       background: linear-gradient(135deg, var(--maroon-deep), var(--brown-deep));
@@ -63,11 +63,13 @@
       height: 18px;
       border-radius: 50%;
       background: var(--gold-primary);
-      border: 3px solid var(--cream);
+      border: 3px solid var(--maroon-deep);
     }
     .phase-badge.done { background: #2d7a3a; }
     .phase-badge.current { background: var(--gold-primary); }
     .phase-badge.upcoming { background: var(--cream-dark); border-color: var(--gold-primary); }
+    .timeline-phase h3 { color: var(--gold-light); }
+    .timeline-phase p { color: rgba(252, 249, 242, 0.88) !important; }
     @media (max-width: 768px) {
       .jeern-hero { grid-template-columns: 1fr; padding: 1.75rem; }
       .jeern-stat-grid { grid-template-columns: 1fr; }
@@ -79,15 +81,15 @@
 
   <nav class="navbar">
     <div class="navbar-top">
-      <span class="kannada" data-en="॥ Sri Adi Malara Boodu – Adhi Malaraya Daivasthana ॥" data-kn="॥ ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ ॥" data-hi="॥ श्री आदि मलार बूड़ू – आदि मलराय दैवस्थान ॥">॥ Sri Adi Malara Boodu – Adhi Malaraya Daivasthana ॥</span>
+      <span class="kannada" data-en="॥ Sri Adi Malara Boodu – Adi Malaraya Daivasthana ॥" data-kn="॥ ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ ॥" data-hi="॥ श्री आदि मलार बूड़ू – आदि मलराय दैवस्थान ॥">॥ Sri Adi Malara Boodu – Adi Malaraya Daivasthana ॥</span>
     </div>
     <div class="navbar-main">
       <div class="navbar-inner">
         <a href="../index.html" class="navbar-brand">
-          <div class="brand-emblem"><img src="../images/logo.png" alt="Adhi Malaraya Daivasthana Logo" /></div>
+          <div class="brand-emblem"><img src="../images/logo.png" alt="Adi Malaraya Daivasthana Logo" /></div>
           <div class="brand-text">
             <span class="brand-name">ADI MALARA BOODU</span>
-            <span class="brand-sub" data-en="Adhi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adhi Malaraya Daivasthana</span>
+            <span class="brand-sub" data-en="Adi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adi Malaraya Daivasthana</span>
           </div>
         </a>
         <ul class="nav-menu">
@@ -96,7 +98,7 @@
             <a href="history.html" class="nav-link"><span data-en="Our Heritage" data-kn="ಇತಿಹಾಸ" data-hi="हमारी विरासत">Our Heritage</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
             <ul class="dropdown-menu">
               <li><a href="history.html" class="dropdown-item" data-en="History" data-kn="ಕ್ಷೇತ್ರದ ಇತಿಹಾಸ" data-hi="इतिहास">History</a></li>
-              <li><a href="history.html#daiva" class="dropdown-item" data-en="Adhi Malaraya Daiva" data-kn="ಆದಿ ಮಲರಾಯ ದೈವ" data-hi="आदि मलराय दैव">Adhi Malaraya Daiva</a></li>
+              <li><a href="history.html#daiva" class="dropdown-item" data-en="Adi Malaraya Daiva" data-kn="ಆದಿ ಮಲರಾಯ ದೈವ" data-hi="आदि मलराय दैव">Adi Malaraya Daiva</a></li>
               <li><a href="history.html#traditions" class="dropdown-item" data-en="Traditions & Culture" data-kn="ಪರಂಪರೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ" data-hi="परंपरा और संस्कृति">Traditions &amp; Culture</a></li>
             </ul>
           </li>
@@ -136,7 +138,7 @@
   <div class="page-header">
     <span class="page-header-ornament kannada" data-en="Jeernoddhara Work Progress" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾರ್ಯ ಪ್ರಗತಿ" data-hi="जीर्णोद्धार कार्य प्रगति">Jeernoddhara Work Progress</span>
     <h1 data-en="Jeernoddhara Updates" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಪ್ರಗತಿ ಮಾಹಿತಿ" data-hi="जीर्णोद्धार अद्यतन">Jeernoddhara Updates</h1>
-    <p data-en="Documenting the sacred restoration, preservation of historical integrity, and re-consecration of Adhi Malaraya Daivasthana." data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನದ ಪವಿತ್ರ ಪುನರ್ ನಿರ್ಮಾಣ, ವಾಸ್ತುಶಿಲ್ಪ ಸಂರಕ್ಷಣೆ ಮತ್ತು ಪ್ರತಿಷ್ಠಾ ಮಹೋತ್ಸವದ ಮಾಹಿತಿ." data-hi="श्री आदि मलराय दैवस्थान के पावन पुनर्निर्माण, ऐतिहासिक संरक्षण और प्रतिष्ठा महोत्सव का विवरण।">Documenting the sacred restoration, preservation of historical integrity, and re-consecration of Adhi Malaraya Daivasthana.</p>
+    <p data-en="Documenting the sacred restoration, preservation of historical integrity, and re-consecration of Adi Malaraya Daivasthana." data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನದ ಪವಿತ್ರ ಪುನರ್ ನಿರ್ಮಾಣ, ವಾಸ್ತುಶಿಲ್ಪ ಸಂರಕ್ಷಣೆ ಮತ್ತು ಪ್ರತಿಷ್ಠಾ ಮಹೋತ್ಸವದ ಮಾಹಿತಿ." data-hi="श्री आदि मलराय दैवस्थान के पावन पुनर्निर्माण, ऐतिहासिक संरक्षण और प्रतिष्ठा महोत्सव का विवरण।">Documenting the sacred restoration, preservation of historical integrity, and re-consecration of Adi Malaraya Daivasthana.</p>
     <div class="breadcrumb">
       <a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a>
       <span>›</span>
@@ -144,14 +146,14 @@
     </div>
   </div>
 
-  <section class="section-pad" style="background:var(--cream);">
+  <section class="section-pad">
     <div class="container">
       <div class="jeern-hero reveal">
         <div>
           <span class="kannada" style="color:var(--gold-light); font-size:0.9rem;" data-en="Sacred Resolution of Revival" data-kn="ಪುನರುತ್ಥಾನ ಸಂಕಲ್ಪ" data-hi="पुनरुत्थान संकल्प">Sacred Resolution of Revival</span>
           <h2 style="color:var(--gold-light); margin:0.4rem 0 0.85rem; font-size:1.65rem;" data-en="Restoring Sacred Heritage for Generations" data-kn="ಮುಂದಿನ ಪೀಳಿಗೆಗಾಗಿ ಪವಿತ್ರ ಪರಂಪರೆಯ ಪುನರುತ್ಥಾನ">Restoring Sacred Heritage for Generations</h2>
-          <p style="font-size:1rem; color:rgba(252,249,242,0.9); line-height:1.75; margin:0;" data-en="Jeernoddhara represents our collective devotion to safeguarding the divine sanctum of Adhi Malaraya Daiva. The ongoing work balances authentic traditional coastal architecture with durable structural preservation." data-kn="ಜೀರ್ಣೋದ್ಧಾರವು ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವದ ಪವಿತ್ರ ಸನ್ನಿಧಿಯನ್ನು ಉಳಿಸುವ ಭಕ್ತರ ಸಾಮೂಹಿಕ ಸಂಕಲ್ಪವಾಗಿದೆ. ಸಾಂಪ್ರದಾಯಿಕ ತುಳುನಾಡಿನ ವಾಸ್ತುಶಿಲ್ಪವನ್ನು ಉಳಿಸಿಕೊಂಡು ದೃಢವಾದ ನವೀಕರಣ ಕಾರ್ಯ ನಡೆಯುತ್ತಿದೆ.">
-            Jeernoddhara represents our collective devotion to safeguarding the divine sanctum of Adhi Malaraya Daiva.
+          <p style="font-size:1rem; color:rgba(252,249,242,0.9); line-height:1.75; margin:0;" data-en="Jeernoddhara represents our collective devotion to safeguarding the divine sanctum of Adi Malaraya Daiva. The ongoing work balances authentic traditional coastal architecture with durable structural preservation." data-kn="ಜೀರ್ಣೋದ್ಧಾರವು ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವದ ಪವಿತ್ರ ಸನ್ನಿಧಿಯನ್ನು ಉಳಿಸುವ ಭಕ್ತರ ಸಾಮೂಹಿಕ ಸಂಕಲ್ಪವಾಗಿದೆ. ಸಾಂಪ್ರದಾಯಿಕ ತುಳುನಾಡಿನ ವಾಸ್ತುಶಿಲ್ಪವನ್ನು ಉಳಿಸಿಕೊಂಡು ದೃಢವಾದ ನವೀಕರಣ ಕಾರ್ಯ ನಡೆಯುತ್ತಿದೆ.">
+            Jeernoddhara represents our collective devotion to safeguarding the divine sanctum of Adi Malaraya Daiva.
             The ongoing work balances authentic traditional coastal architecture with durable structural preservation.
           </p>
         </div>
@@ -220,7 +222,7 @@
         <div class="timeline-phase">
           <div class="phase-badge done"></div>
           <h3 data-en="Phase 1: Foundation & Ancient Perimeter Protection" data-kn="ಹಂತ ೧: ಪಾಯ ಮತ್ತು ಮೂಲ ಪ್ರಾಂಗಣ ಸಂರಕ್ಷಣೆ">Phase 1: Foundation &amp; Ancient Perimeter Protection</h3>
-          <span style="font-size:0.8rem; color:#2d7a3a; font-weight:700; text-transform:uppercase;" data-en="Completed" data-kn="ಪೂರ್ಣಗೊಂಡಿದೆ">Completed</span>
+          <span style="font-size:0.8rem; color:#6fe085; font-weight:700; text-transform:uppercase;" data-en="Completed" data-kn="ಪೂರ್ಣಗೊಂಡಿದೆ">Completed</span>
           <p style="font-size:0.96rem; color:var(--text-medium); margin-top:0.45rem;" data-en="Reinforcement of the foundation stones, safeguarding the historic courtyard from rainwater seepage, and ritual prayers (Sankalpa) before commencing civil restoration." data-kn="ಪಾಯದ ಕಲ್ಲುಗಳ ಬಲವರ್ಧನೆ, ಮಳೆನೀರಿನಿಂದ ಪ್ರಾಂಗಣ ರಕ್ಷಣೆ ಮತ್ತು ಕಾಮಗಾರಿ ಆರಂಭಕ್ಕೂ ಮುನ್ನ ಶಾಸ್ತ್ರೋಕ್ತ ಸಂಕಲ್ಪ ಪೂಜೆ.">
             Reinforcement of the foundation stones, safeguarding the historic courtyard from rainwater seepage, and ritual prayers (Sankalpa) before commencing civil restoration.
           </p>
@@ -229,7 +231,7 @@
         <div class="timeline-phase">
           <div class="phase-badge current"></div>
           <h3 data-en="Phase 2: Sanctum Reconstruction & Traditional Masonry" data-kn="ಹಂತ ೨: ಗರ್ಭಗುಡಿ ಪುನರ್ ನಿರ್ಮಾಣ ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ಕಟ್ಟಡ ಕಾರ್ಯ">Phase 2: Sanctum Reconstruction &amp; Traditional Masonry</h3>
-          <span style="font-size:0.8rem; color:var(--gold-deep); font-weight:700; text-transform:uppercase;" data-en="Currently Active" data-kn="ಪ್ರಸ್ತುತ ಪ್ರಗತಿಯಲ್ಲಿದೆ">Currently Active</span>
+          <span style="font-size:0.8rem; color:var(--gold-light); font-weight:700; text-transform:uppercase;" data-en="Currently Active" data-kn="ಪ್ರಸ್ತುತ ಪ್ರಗತಿಯಲ್ಲಿದೆ">Currently Active</span>
           <p style="font-size:0.96rem; color:var(--text-medium); margin-top:0.45rem;" data-en="Reconstruction of the Garbhagriha walls following traditional Tulunadu dimensions, stone lintels, and specialized wood joinery crafted by regional artisans." data-kn="ತುಳುನಾಡಿನ ಸಾಂಪ್ರದಾಯಿಕ ಅಳತೆಗಳಂತೆ ಗರ್ಭಗುಡಿ ಗೋಡೆಗಳು, ಶಿಲಾ ಕೆತ್ತನೆ ಮತ್ತು ಕುಶಲಕರ್ಮಿಗಳಿಂದ ಮರದ ಜೋಡಣೆ ಕಾರ್ಯ.">
             Reconstruction of the Garbhagriha walls following traditional Tulunadu dimensions, stone lintels, and specialized wood joinery crafted by regional artisans.
           </p>
@@ -238,7 +240,7 @@
         <div class="timeline-phase">
           <div class="phase-badge upcoming"></div>
           <h3 data-en="Phase 3: Outer Mandapa & Roof Tile Installation" data-kn="ಹಂತ ೩: ಹೊರ ಮಂಟಪ ಮತ್ತು ಮಂಗಳೂರು ಹಂಚಿನ ಛಾವಣಿ">Phase 3: Outer Mandapa &amp; Roof Tile Installation</h3>
-          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;" data-en="Upcoming" data-kn="ಮುಂಬರುವ ಹಂತ">Upcoming</span>
+          <span style="font-size:0.8rem; color:rgba(252,249,242,0.75); font-weight:700; text-transform:uppercase;" data-en="Upcoming" data-kn="ಮುಂಬರುವ ಹಂತ">Upcoming</span>
           <p style="font-size:0.96rem; color:var(--text-medium); margin-top:0.45rem;" data-en="Erection of carved wooden pillars, classical Mangalore terracotta roof tile placement, brass ornamentation, and outer parikrama paving." data-kn="ಕೆತ್ತನೆಯ ಮರದ ಕಂಬಗಳು, ಸಾಂಪ್ರದಾಯಿಕ ಮಂಗಳೂರು ಹಂಚಿನ ಛಾವಣಿ, ಹಿತ್ತಾಳೆ ಅಲಂಕಾರ ಮತ್ತು ಹೊರ ಪ್ರದಕ್ಷಿಣಾ ಪಥ ನಿರ್ಮಾಣ.">
             Erection of carved wooden pillars, classical Mangalore terracotta roof tile placement, brass ornamentation, and outer parikrama paving.
           </p>
@@ -247,7 +249,7 @@
         <div class="timeline-phase">
           <div class="phase-badge upcoming"></div>
           <h3 data-en="Phase 4: Maha Samprokshana & Pratishtha Mahotsava" data-kn="ಹಂತ ೪: ಮಹಾ ಸಂಪ್ರೋಕ್ಷಣೆ ಮತ್ತು ಪ್ರತಿಷ್ಠಾ ಮಹೋತ್ಸವ">Phase 4: Maha Samprokshana &amp; Pratishtha Mahotsava</h3>
-          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;" data-en="Grand Culmination" data-kn="ಮಹೋತ್ಸವ">Grand Culmination</span>
+          <span style="font-size:0.8rem; color:rgba(252,249,242,0.75); font-weight:700; text-transform:uppercase;" data-en="Grand Culmination" data-kn="ಮಹೋತ್ಸವ">Grand Culmination</span>
           <p style="font-size:0.96rem; color:var(--text-medium); margin-top:0.45rem;" data-en="Final purification ceremonies, re-consecration of the sacred presence, grand Kola and Nema celebrations, and widespread Annasantarpana for devotees." data-kn="ಶುದ್ಧೀಕರಣ ವಿಧಿಗಳು, ಪುನರ್ ಪ್ರತಿಷ್ಠಾಪನೆ, ಭವ್ಯ ಕೋಲ ಹಾಗೂ ನೇಮೋತ್ಸವ ಮತ್ತು ಸಮಸ್ತ ಭಕ್ತರಿಗೆ ಅನ್ನಸಂತರ್ಪಣೆ.">
             Final purification ceremonies, re-consecration of the sacred presence, grand Kola and Nema celebrations, and widespread Annasantarpana for devotees.
           </p>
@@ -286,13 +288,13 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="../index.html" class="brand-logo">
-              <div class="brand-emblem"><img src="../images/logo.png" alt="Adhi Malaraya Daivasthana Logo" /></div>
+              <div class="brand-emblem"><img src="../images/logo.png" alt="Adi Malaraya Daivasthana Logo" /></div>
               <div>
                 <span class="footer-brand-name">ADI MALARA BOODU</span>
-                <span class="footer-brand-sub" data-en="Adhi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adhi Malaraya Daivasthana</span>
+                <span class="footer-brand-sub" data-en="Adi Malaraya Daivasthana" data-kn="ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ" data-hi="आदि मलराय दैवस्थान">Adi Malaraya Daivasthana</span>
               </div>
             </a>
-            <p data-en="The official website of Adhi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu — preserving sacred heritage for future generations." data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ, ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು, ತುಳುನಾಡು.">The official website of Adhi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu — preserving sacred heritage for future generations.</p>
+            <p data-en="The official website of Adi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu — preserving sacred heritage for future generations." data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನ, ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು, ತುಳುನಾಡು.">The official website of Adi Malaraya Daivasthana, Malarabeedu, Salethoor, Tulunadu — preserving sacred heritage for future generations.</p>
           </div>
           <div class="footer-col">
             <h4 data-en="Quick Links" data-kn="ತ್ವರಿತ ಕೊಂಡಿಗಳು" data-hi="त्वरित लिंक">Quick Links</h4>
@@ -322,10 +324,10 @@
     </div>
     <div class="footer-divider"></div>
     <div class="footer-bottom">
-      <p>© <span class="footer-year"></span> Adhi Malaraya Daivasthana, Malarabeedu. All rights reserved.</p>
+      <p>© <span class="footer-year"></span> Adi Malaraya Daivasthana, Malarabeedu. All rights reserved.</p>
       <div class="footer-bottom-links"><a href="contact.html" data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</a></div>
     </div>
   </footer>
-  <script src="../js/main.js?v=35"></script>
+  <script src="../js/main.js?v=38"></script>
 </body>
 </html>
