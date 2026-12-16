@@ -107,7 +107,7 @@
             <button type="button" class="kanike-amt-pill" data-kanike-amt="1">₹1</button>
             <button type="button" class="kanike-amt-pill" data-kanike-amt="101">₹101</button>
             <button type="button" class="kanike-amt-pill" data-kanike-amt="251">₹251</button>
-            <button type="button" class="kanike-amt-pill active" data-kanike-amt="501">₹501</button>
+            <button type="button" class="kanike-amt-pill" data-kanike-amt="501">₹501</button>
             <button type="button" class="kanike-amt-pill" data-kanike-amt="1001">₹1,001</button>
             <button type="button" class="kanike-amt-pill" data-kanike-amt="5001">₹5,001</button>
           </div>
@@ -196,7 +196,8 @@
             </div>
             <div class="form-group">
               <label data-en="Phone / Email *" data-kn="ದೂರವಾಣಿ / ಇಮೇಲ್ *" data-hi="फ़ोन / ईमेल *">Phone / Email *</label>
-              <input type="text" name="devotee_contact" placeholder="+91 XXXXX XXXXX or email" data-placeholder-en="+91 XXXXX XXXXX or email" data-placeholder-kn="ದೂರವಾಣಿ ಅಥವಾ ಇಮೇಲ್" data-placeholder-hi="फ़ोन नंबर या ईमेल" required />
+              <input type="text" id="kanike-contact-input" name="devotee_contact" placeholder="+91 XXXXX XXXXX or email" data-placeholder-en="+91 XXXXX XXXXX or email" data-placeholder-kn="ದೂರವಾಣಿ ಅಥವಾ ಇಮೇಲ್" data-placeholder-hi="फ़ोन नंबर या ईमेल" required />
+              <div id="kanike-contact-error" class="kanike-field-error" role="alert" aria-live="polite"></div>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.9rem;">
               <div class="form-group">
@@ -209,8 +210,9 @@
                 </select>
               </div>
               <div class="form-group">
-                <label data-en="Amount (₹) *" data-kn="ಮೊತ್ತ (₹) *" data-hi="राशि (₹) *">Amount (₹) *</label>
-                <input type="number" id="kanike-amount-input" name="amount" min="1" value="501" required />
+                <label data-en="Amount Paid (₹) *" data-kn="ಪಾವತಿಸಿದ ಮೊತ್ತ (₹) *" data-hi="भुगतान की गई राशि (₹) *">Amount Paid (₹) *</label>
+                <input type="number" id="kanike-amount-input" name="amount" min="1" step="any" placeholder="Enter exact amount paid (e.g. 1, 101)" data-placeholder-en="Enter exact amount paid (e.g. 1, 101)" data-placeholder-kn="ಪಾವತಿಸಿದ ನಿಖರ ಮೊತ್ತ ನಮೂದಿಸಿ" data-placeholder-hi="भुगतान की गई सही राशि दर्ज करें" required />
+                <div id="kanike-amount-error" class="kanike-field-error" role="alert" aria-live="polite"></div>
               </div>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.9rem;">
@@ -222,9 +224,9 @@
                 </select>
               </div>
               <div class="form-group">
-                <label data-en="UTR / Transaction Ref *" data-kn="UTR / ವಹಿವಾಟು ಸಂಖ್ಯೆ *" data-hi="UTR / ट्रांजैक्शन नंबर *">UTR / Transaction Ref *</label>
-                <input type="text" id="kanike-utr-input" name="utr" maxlength="30" placeholder="12-digit UTR (e.g. 535184920145)" data-placeholder-en="12-digit UTR (e.g. 535184920145)" data-placeholder-kn="12 ಅಂಕಿಯ UTR ಸಂಖ್ಯೆ" data-placeholder-hi="12 अंकों का UTR नंबर" required />
-                <small class="kanike-field-hint" data-en="UPI: 12-digit UTR / Ref No. · Bank: 12–22 char UTR" data-kn="ಯುಪಿಐ: 12 ಅಂಕಿಯ UTR · ಬ್ಯಾಂಕ್: 12–22 ಅಕ್ಷರ/ಅಂಕಿಯ UTR" data-hi="यूपीआई: 12 अंकों का UTR · बैंक: 12–22 अक्षर/अंक UTR">UPI: 12-digit UTR / Ref No. · Bank: 12–22 char UTR</small>
+                <label data-en="12-Digit UPI UTR / Transaction ID *" data-kn="12 ಅಂಕಿಯ UPI UTR / ವಹಿವಾಟು ಸಂಖ್ಯೆ *" data-hi="12 अंकों का UPI UTR / ट्रांजैक्शन आईडी *">12-Digit UPI UTR / Transaction ID *</label>
+                <input type="text" id="kanike-utr-input" name="utr" maxlength="30" placeholder="12-digit numbers only (e.g. 535184920145)" data-placeholder-en="12-digit numbers only (e.g. 535184920145)" data-placeholder-kn="12 ಅಂಕಿಯ UTR ಸಂಖ್ಯೆ ಮಾತ್ರ" data-placeholder-hi="केवल 12 अंकों का UTR नंबर" required />
+                <small class="kanike-field-hint" data-en="In GPay, use the 12-digit &quot;UPI transaction ID&quot; (not CICAg... Google ID). Bank: 12–22 char UTR." data-kn="GPay ನಲ್ಲಿರುವ 12 ಅಂಕಿಯ UPI Transaction ID ನಮೂದಿಸಿ (CICAg... ಅಲ್ಲ). ಬ್ಯಾಂಕ್: 12–22 ಅಕ್ಷರ/ಅಂಕಿ." data-hi="GPay में 12 अंकों की UPI Transaction ID दर्ज करें (CICAg... नहीं)। बैंक: 12–22 अक्षर/अंक।">In GPay, use the 12-digit "UPI transaction ID" (not CICAg... Google ID). Bank: 12–22 char UTR.</small>
                 <div id="kanike-utr-error" class="kanike-field-error" role="alert" aria-live="polite"></div>
               </div>
             </div>
@@ -319,6 +321,7 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=25"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="../js/main.js?v=30"></script>
 </body>
 </html>

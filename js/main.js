@@ -358,8 +358,89 @@ document.addEventListener('DOMContentLoaded', function () {
   const GOOGLE_SCRIPT_URL = '';
   // Option B (Web3Forms Access Key): get free key at https://web3forms.com using kavyasamani1@gmail.com
   const WEB3FORMS_ACCESS_KEY = '';
+  function setFieldError(inputEl, errEl, msg) {
+    if (inputEl) inputEl.classList.toggle('kanike-input-invalid', !!msg);
+    if (errEl) {
+      errEl.textContent = msg || '';
+      errEl.classList.toggle('visible', !!msg);
+    }
+  }
+
+  function isValidEmail(raw) {
+    const email = (raw || '').trim();
+    return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email) && !email.includes('..');
+  }
+
+  function isValidPhone(raw) {
+    const cleaned = (raw || '').trim().replace(/[\s()-]/g, '');
+    if (!/^\+?\d+$/.test(cleaned)) return false;
+    const dummyPhones = ['0123456789', '1234567890', '9876543210'];
+    let local10 = null;
+    if (/^\d{10}$/.test(cleaned)) local10 = cleaned;
+    else if (/^(?:\+91|91)\d{10}$/.test(cleaned)) local10 = cleaned.slice(-10);
+
+    if (local10 !== null) {
+      if (!/^[6-9]\d{9}$/.test(local10)) return false;
+      if (/^(\d)\1+$/.test(local10) || dummyPhones.includes(local10)) return false;
+      return true;
+    }
+
+    if (/^\+\d{8,15}$/.test(cleaned) && !cleaned.startsWith('+91')) {
+      const digits = cleaned.slice(1);
+      return !/^(\d)\1+$/.test(digits);
+    }
+    return false;
+  }
+
+  function getPhoneErrorMsg(lang) {
+    return lang === 'kn'
+      ? 'ಅಮಾನ್ಯ ದೂರವಾಣಿ ಸಂಖ್ಯೆ. ದಯವಿಟ್ಟು 10 ಅಂಕಿಯ ಮಾನ್ಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.'
+      : lang === 'hi'
+      ? 'अमान्य फ़ोन नंबर। कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।'
+      : 'Invalid phone number. Please enter a valid 10-digit mobile number.';
+  }
+
+  function getEmailErrorMsg(lang) {
+    return lang === 'kn'
+      ? 'ಅಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸ. ದಯವಿಟ್ಟು ಸರಿಯಾದ ಇಮೇಲ್ ನಮೂದಿಸಿ (ಉದಾ: name@example.com).'
+      : lang === 'hi'
+      ? 'अमान्य ईमेल पता। कृपया सही ईमेल दर्ज करें (जैसे: name@example.com)।'
+      : 'Invalid email address. Please enter a valid email (e.g., name@example.com).';
+  }
+
+  function getPhoneOrEmailError(raw, lang) {
+    const val = (raw || '').trim();
+    if (!val) {
+      return lang === 'kn'
+        ? 'ದಯವಿಟ್ಟು ಮಾನ್ಯ ದೂರವಾಣಿ ಸಂಖ್ಯೆ ಅಥವಾ ಇಮೇಲ್ ನಮೂದಿಸಿ.'
+        : lang === 'hi'
+        ? 'कृपया सही फ़ोन नंबर या ईमेल दर्ज करें।'
+        : 'Please enter a valid 10-digit phone number or email address.';
+    }
+    if (val.includes('@')) {
+      return isValidEmail(val) ? '' : getEmailErrorMsg(lang);
+    }
+    if (isValidPhone(val)) return '';
+    return lang === 'kn'
+      ? 'ಅಮಾನ್ಯ ದೂರವಾಣಿ ಅಥವಾ ಇಮೇಲ್. 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಸರಿಯಾದ ಇಮೇಲ್ ನಮೂದಿಸಿ.'
+      : lang === 'hi'
+      ? 'अमान्य फ़ोन या ईमेल। कृपया 10 अंकों का मोबाइल नंबर या सही ईमेल दर्ज करें।'
+      : 'Invalid Phone / Email. Enter a valid 10-digit mobile number or email address.';
+  }
+
   const contactForm = document.querySelector('.contact-form form');
   const inquiryStatus = document.getElementById('inquiry-status');
+  const contactPhoneInput = document.getElementById('contact-phone-input');
+  const contactPhoneError = document.getElementById('contact-phone-error');
+  const contactEmailInput = document.getElementById('contact-email-input');
+  const contactEmailError = document.getElementById('contact-email-error');
+
+  if (contactPhoneInput) {
+    contactPhoneInput.addEventListener('input', () => setFieldError(contactPhoneInput, contactPhoneError, ''));
+  }
+  if (contactEmailInput) {
+    contactEmailInput.addEventListener('input', () => setFieldError(contactEmailInput, contactEmailError, ''));
+  }
 
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
@@ -374,6 +455,19 @@ document.addEventListener('DOMContentLoaded', function () {
       const emailVal = (formData.get('email') || '').toString().trim();
       const typeVal = (formData.get('inquiry_type') || '').toString().trim();
       const msgVal = (formData.get('message') || '').toString().trim();
+
+      const phoneInvalid = !isValidPhone(phoneVal);
+      const emailInvalid = !isValidEmail(emailVal);
+      setFieldError(contactPhoneInput, contactPhoneError, phoneInvalid ? getPhoneErrorMsg(lang) : '');
+      setFieldError(contactEmailInput, contactEmailError, emailInvalid ? getEmailErrorMsg(lang) : '');
+      if (phoneInvalid) {
+        if (contactPhoneInput) contactPhoneInput.focus();
+        return;
+      }
+      if (emailInvalid) {
+        if (contactEmailInput) contactEmailInput.focus();
+        return;
+      }
 
       const subject = `Adi Malara Boodu Inquiry - ${typeVal}`;
       const bodyText = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nVisitor Email: ${emailVal}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
@@ -1338,6 +1432,7 @@ document.addEventListener('DOMContentLoaded', function () {
         pill.classList.add('active');
         const nextAmt = pill.getAttribute('data-kanike-amt');
         if (amtInput) amtInput.value = nextAmt;
+        setFieldError(amtInput, amountErrorEl, '');
         renderUpiQr(nextAmt);
       });
     });
@@ -1348,6 +1443,7 @@ document.addEventListener('DOMContentLoaded', function () {
         amtPills.forEach(p => {
           p.classList.toggle('active', p.getAttribute('data-kanike-amt') === currentVal);
         });
+        setFieldError(amtInput, amountErrorEl, '');
         renderUpiQr(currentVal);
       });
     }
@@ -1450,6 +1546,92 @@ document.addEventListener('DOMContentLoaded', function () {
 </html>`;
     }
 
+    function downloadReceiptPdf(rec) {
+      if (window.jspdf && typeof window.jspdf.jsPDF === 'function') {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+        // Outer & inner temple border
+        doc.setFillColor(252, 249, 242);
+        doc.rect(12, 12, 186, 178, 'F');
+        doc.setDrawColor(201, 158, 44);
+        doc.setLineWidth(0.9);
+        doc.rect(12, 12, 186, 178);
+        doc.setLineWidth(0.3);
+        doc.rect(14.5, 14.5, 181, 173);
+
+        // Maroon header banner
+        doc.setFillColor(59, 5, 11);
+        doc.rect(14.5, 14.5, 181, 30, 'F');
+        doc.setTextColor(243, 226, 169);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(15);
+        doc.text('SRI ADI MALARA BOODU', 105, 26, { align: 'center' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.setTextColor(252, 249, 242);
+        doc.text('Adhi Malaraya Daivasthana · Malarabeedu, Salethoor, Karnataka 574323', 105, 33, { align: 'center' });
+        doc.setTextColor(223, 190, 130);
+        doc.setFontSize(9);
+        doc.text('E-KANIKE DEVOTEE ACKNOWLEDGEMENT RECEIPT', 105, 40, { align: 'center' });
+
+        // Receipt rows
+        const rows = [
+          ['Reference ID', String(rec.refId || '')],
+          ['Date & Time', String(rec.dateStr || '')],
+          ['Devotee Name', String(rec.name || '')],
+          ['Phone / Email', String(rec.contact || '')],
+          ['Kanike Purpose', String(rec.purpose || '')],
+          ['Amount Offered', `Rs. ${String(rec.amount || '')}`],
+          ['Payment Mode', String(rec.mode || '')],
+          ['UTR / Transaction Ref', String(rec.utr || '')],
+          ['Status', 'Recorded (Pending Bank/UPI Statement Verification)']
+        ];
+
+        let y = 55;
+        rows.forEach(([label, value], idx) => {
+          if (idx % 2 === 0) {
+            doc.setFillColor(244, 235, 218);
+            doc.rect(20, y - 5.5, 170, 10, 'F');
+          }
+          doc.setDrawColor(223, 190, 130);
+          doc.setLineWidth(0.2);
+          doc.line(20, y + 4.5, 190, y + 4.5);
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10);
+          doc.setTextColor(91, 45, 50);
+          doc.text(label, 24, y);
+
+          doc.setFont('helvetica', idx === 5 ? 'bold' : 'normal');
+          doc.setTextColor(29, 7, 9);
+          const wrapped = doc.splitTextToSize(value, 102);
+          doc.text(wrapped[0] || '', 84, y);
+          y += 11.5;
+        });
+
+        // Footer note
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(8.5);
+        doc.setTextColor(91, 45, 50);
+        doc.text('Self-recorded E-Kanike acknowledgement · Subject to verification against Daivasthana statement.', 105, 168, { align: 'center' });
+        doc.text('Daivasthana Administration Contact: kavyasamani1@gmail.com', 105, 174, { align: 'center' });
+
+        doc.save(`E-Kanike-Receipt-${rec.refId}.pdf`);
+        return;
+      }
+
+      // Fallback if jsPDF CDN is unreachable: open printable receipt for Save as PDF
+      const printWin = window.open('', '_blank', 'width=720,height=640');
+      if (printWin) {
+        printWin.document.open();
+        printWin.document.write(buildPrintableReceiptHtml(rec));
+        printWin.document.close();
+        printWin.focus();
+        setTimeout(() => { printWin.print(); }, 250);
+      }
+    }
+
     function renderReceiptBox(rec) {
       const lang = getSavedLang();
       receiptBox.innerHTML = '';
@@ -1502,18 +1684,8 @@ document.addEventListener('DOMContentLoaded', function () {
       dlBtn.className = 'btn btn-primary';
       dlBtn.style.padding = '8px 16px';
       dlBtn.style.fontSize = '0.82rem';
-      dlBtn.innerHTML = `<i class="fas fa-download"></i> <span>${lang === 'kn' ? 'ರಶೀದಿ ಡೌನ್‌ಲೋಡ್' : lang === 'hi' ? 'रसीद डाउनलोड' : 'Download Receipt'}</span>`;
-      dlBtn.addEventListener('click', () => {
-        const blob = new Blob([buildPrintableReceiptHtml(rec)], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `E-Kanike-Receipt-${rec.refId}.html`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      });
+      dlBtn.innerHTML = `<i class="fas fa-file-pdf"></i> <span>${lang === 'kn' ? 'PDF ರಶೀದಿ ಡೌನ್‌ಲೋಡ್' : lang === 'hi' ? 'PDF रसीद डाउनलोड' : 'Download PDF Receipt'}</span>`;
+      dlBtn.addEventListener('click', () => downloadReceiptPdf(rec));
 
       const emailSubject = `E-Kanike Offering - ${rec.refId} (${rec.name})`;
       const emailBody = `Namaskara,\n\nI have submitted an E-Kanike offering for Adi Malara Boodu – Adhi Malaraya Daivasthana:\n\nReference ID: ${rec.refId}\nDate: ${rec.dateStr}\nDevotee Name: ${rec.name}\nContact: ${rec.contact}\nPurpose: ${rec.purpose}\nAmount: Rs. ${rec.amount}\nPayment Mode: ${rec.mode}\nUTR / Transaction Ref: ${rec.utr}\n\nKindly acknowledge at your convenience.`;
@@ -1583,21 +1755,31 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
+    const contactInput = document.getElementById('kanike-contact-input');
+    const contactErrorEl = document.getElementById('kanike-contact-error');
+    const amountErrorEl = document.getElementById('kanike-amount-error');
     const utrInput = document.getElementById('kanike-utr-input');
     const utrErrorEl = document.getElementById('kanike-utr-error');
 
     function setUtrError(msg) {
-      if (utrInput) {
-        utrInput.classList.toggle('kanike-input-invalid', !!msg);
+      setFieldError(utrInput, utrErrorEl, msg);
+    }
+
+    function validateKanikeAmount(rawAmt, lang) {
+      const valStr = (rawAmt || '').toString().trim();
+      const num = Number(valStr);
+      if (!valStr || !/^\d+(?:\.\d{1,2})?$/.test(valStr) || isNaN(num) || num < 1 || num > 10000000) {
+        return lang === 'kn'
+          ? 'ಅಮಾನ್ಯ ಮೊತ್ತ. ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ₹1 ಅಥವಾ ಪಾವತಿಸಿದ ನಿಖರ ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.'
+          : lang === 'hi'
+          ? 'अमान्य राशि। कृपया कम से कम ₹1 या भुगतान की गई सही राशि दर्ज करें।'
+          : 'Invalid amount. Please enter the exact amount paid (minimum ₹1).';
       }
-      if (utrErrorEl) {
-        utrErrorEl.textContent = msg || '';
-        utrErrorEl.classList.toggle('visible', !!msg);
-      }
+      return '';
     }
 
     function validateTransactionRef(utrRaw, mode, existingList, lang) {
-      const utr = (utrRaw || '').trim();
+      const utr = (utrRaw || '').trim().replace(/\s+/g, '');
       const isBank = (mode || '').toLowerCase().includes('bank');
 
       const dummySequences = [
@@ -1614,6 +1796,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       if (!isBank) {
+        if (/^cicag/i.test(utr)) {
+          return lang === 'kn'
+            ? 'ಅಮಾನ್ಯ: "CICAg..." ಎಂಬುದು ಗೂಗಲ್ ಪೇ ಐಡಿ ಆಗಿದೆ. ದಯವಿಟ್ಟು ಅದರ ಕೆಳಗಿರುವ 12 ಅಂಕಿಯ ಸಂಖ್ಯೆಯ UPI Transaction ID ನಮೂದಿಸಿ.'
+            : lang === 'hi'
+            ? 'अमान्य: "CICAg..." Google Pay ID है। कृपया उसके नीचे दी गई 12 अंकों की UPI Transaction ID दर्ज करें।'
+            : 'Invalid: "CICAg..." is a Google Transaction ID. Please enter the 12-digit numeric UPI Transaction ID / UTR.';
+        }
         if (!/^\d{12}$/.test(utr)) {
           return lang === 'kn'
             ? 'ಅಮಾನ್ಯ ಯುಪಿಐ UTR ಸಂಖ್ಯೆ. ದಯವಿಟ್ಟು 12 ಅಂಕಿಯ ನಿಖರ UPI UTR ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.'
@@ -1652,6 +1841,9 @@ document.addEventListener('DOMContentLoaded', function () {
       return '';
     }
 
+    if (contactInput) {
+      contactInput.addEventListener('input', () => setFieldError(contactInput, contactErrorEl, ''));
+    }
     if (utrInput) {
       utrInput.addEventListener('input', () => setUtrError(''));
     }
@@ -1660,9 +1852,27 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       const fd = new FormData(receiptForm);
       const lang = getSavedLang();
+      const contactVal = (fd.get('devotee_contact') || '').toString().trim();
+      const amountVal = (fd.get('amount') || '').toString().trim();
       const modeVal = (fd.get('mode') || '').toString().trim();
-      const utrVal = (fd.get('utr') || '').toString().trim();
+      const utrVal = (fd.get('utr') || '').toString().trim().replace(/\s+/g, '');
       const existing = loadReceipts();
+
+      const contactErr = getPhoneOrEmailError(contactVal, lang);
+      if (contactErr) {
+        setFieldError(contactInput, contactErrorEl, contactErr);
+        if (contactInput) contactInput.focus();
+        return;
+      }
+      setFieldError(contactInput, contactErrorEl, '');
+
+      const amountErr = validateKanikeAmount(amountVal, lang);
+      if (amountErr) {
+        setFieldError(amtInput, amountErrorEl, amountErr);
+        if (amtInput) amtInput.focus();
+        return;
+      }
+      setFieldError(amtInput, amountErrorEl, '');
 
       const utrErr = validateTransactionRef(utrVal, modeVal, existing, lang);
       if (utrErr) {
@@ -1678,9 +1888,9 @@ document.addEventListener('DOMContentLoaded', function () {
         refId: `AMB-${year}-${rand}`,
         dateStr: new Date().toLocaleString(),
         name: (fd.get('devotee_name') || '').toString().trim(),
-        contact: (fd.get('devotee_contact') || '').toString().trim(),
+        contact: contactVal,
         purpose: (fd.get('purpose') || '').toString().trim(),
-        amount: (fd.get('amount') || '').toString().trim(),
+        amount: String(Number(amountVal)),
         mode: modeVal,
         utr: utrVal
       };
@@ -1688,9 +1898,11 @@ document.addEventListener('DOMContentLoaded', function () {
       existing.unshift(rec);
       saveReceipts(existing);
       renderReceiptBox(rec);
+      downloadReceiptPdf(rec);
       renderHistory();
       receiptForm.reset();
-      if (amtInput) amtInput.value = '501';
+      amtPills.forEach(p => p.classList.remove('active'));
+      if (amtInput) amtInput.value = '';
     });
 
     if (trackForm && trackInput) {
