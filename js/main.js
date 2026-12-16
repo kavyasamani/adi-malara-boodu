@@ -234,8 +234,36 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* =========================================
-     SCROLL TO TOP & HERO SCROLL
+     SCROLL TO TOP, HERO SCROLL & BACKGROUND PARTICLES
      ========================================= */
+  (function initHeroParticles() {
+    const targets = document.querySelectorAll('.hero, .page-header');
+    targets.forEach(container => {
+      if (container.querySelector('.hero-particles')) return;
+      const layer = document.createElement('div');
+      layer.className = 'hero-particles';
+      layer.setAttribute('aria-hidden', 'true');
+      const count = container.classList.contains('hero') ? 22 : 12;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'hero-particle';
+        const size = (3 + (i % 5) * 1.4).toFixed(1);
+        const left = ((i * 19 + 7) % 96) + 2;
+        const dur = (10 + (i % 6) * 2.5).toFixed(1);
+        const delay = -((i * 1.7) % 14).toFixed(1);
+        const drift = ((i % 2 === 0 ? 1 : -1) * (12 + (i % 4) * 10)) + 'px';
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${left}%`;
+        dot.style.setProperty('--dur', `${dur}s`);
+        dot.style.setProperty('--delay', `${delay}s`);
+        dot.style.setProperty('--drift', drift);
+        layer.appendChild(dot);
+      }
+      container.insertBefore(layer, container.firstChild);
+    });
+  })();
+
   const scrollTopBtn = document.querySelector('.scroll-top');
   if (scrollTopBtn) {
     window.addEventListener('scroll', () => {
