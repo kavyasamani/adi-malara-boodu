@@ -714,8 +714,9 @@ document.addEventListener('DOMContentLoaded', function () {
       chips: [
         { query: 'Pooja & Darshan timings', label: '🕒 Pooja Timings' },
         { query: 'Is the temple open today?', label: '📅 Open Today?' },
+        { query: 'E-Kanike digital offerings', label: '🪔 E-Kanike' },
         { query: 'Location and Google Maps directions', label: '📍 Location & Map' },
-        { query: 'Seva and offerings', label: '🪔 Seva & Offerings' },
+        { query: 'Seva and offerings', label: '🌸 Seva & Offerings' },
         { query: 'Jeernoddhara renovation updates', label: '🛕 Jeernoddhara' },
         { query: 'Annual Kola and Nema festivals', label: '🥁 Kola & Nema' },
         { query: 'Contact administration', label: '✉️ Contact' }
@@ -740,8 +741,9 @@ document.addEventListener('DOMContentLoaded', function () {
       chips: [
         { query: 'ಪೂಜೆ ಮತ್ತು ದರ್ಶನ ಸಮಯ', label: '🕒 ಪೂಜೆ ಸಮಯ' },
         { query: 'ಇಂದು ದರ್ಶನಕ್ಕೆ ತೆರೆದಿದೆಯೇ?', label: '📅 ಇಂದು ತೆರೆದಿದೆಯೇ?' },
+        { query: 'ಇ-ಕಾಣಿಕೆ ಡಿಜಿಟಲ್ ಅರ್ಪಣೆ', label: '🪔 ಇ-ಕಾಣಿಕೆ' },
         { query: 'ಸ್ಥಳ ಮತ್ತು ಗೂಗಲ್ ನಕ್ಷೆ ದಾರಿ', label: '📍 ಸ್ಥಳ ಮತ್ತು ನಕ್ಷೆ' },
-        { query: 'ಸೇವೆ ಮತ್ತು ಅರ್ಪಣೆ', label: '🪔 ಸೇವೆಗಳು' },
+        { query: 'ಸೇವೆ ಮತ್ತು ಅರ್ಪಣೆ', label: '🌸 ಸೇವೆಗಳು' },
         { query: 'ಜೀರ್ಣೋದ್ಧಾರ ಪ್ರಗತಿ ಮಾಹಿತಿ', label: '🛕 ಜೀರ್ಣೋದ್ಧಾರ' },
         { query: 'ವಾರ್ಷಿಕ ಕೋಲ ಮತ್ತು ನೇಮ', label: '🥁 ಕೋಲ ಮತ್ತು ನೇಮ' },
         { query: 'ಆಡಳಿತ ಮಂಡಳಿ ಸಂಪರ್ಕ', label: '✉️ ಸಂಪರ್ಕಿಸಿ' }
@@ -766,8 +768,9 @@ document.addEventListener('DOMContentLoaded', function () {
       chips: [
         { query: 'पूजा और दर्शन समय', label: '🕒 पूजा समय' },
         { query: 'क्या आज मंदिर खुला है?', label: '📅 आज खुला है?' },
+        { query: 'ई-कानिके डिजिटल अर्पण', label: '🪔 ई-कानिके' },
         { query: 'स्थान और गूगल मैप्स मार्ग', label: '📍 स्थान एवं मैप' },
-        { query: 'सेवा और अर्पण', label: '🪔 सेवाएँ' },
+        { query: 'सेवा और अर्पण', label: '🌸 सेवाएँ' },
         { query: 'जीर्णोद्धार अद्यतन', label: '🛕 जीर्णोद्धार' },
         { query: 'वार्षिक कोला और नेमा', label: '🥁 कोला एवं नेमा' },
         { query: 'प्रशासन संपर्क', label: '✉️ संपर्क करें' }
@@ -854,6 +857,27 @@ document.addEventListener('DOMContentLoaded', function () {
         links: [
           { label: lang === 'kn' ? 'ಗೂಗಲ್ ನಕ್ಷೆ ತೆರೆಯಿರಿ' : lang === 'hi' ? 'गूगल मैप्स खोलें' : 'Open Google Maps', href: mapsUrl, external: true },
           { label: lang === 'kn' ? 'ದೂರ ಪರಿಶೀಲಿಸಿ' : lang === 'hi' ? 'दूरी देखें' : 'Distance Finder', href: resolvePagePath('contact.html') + '#map-directions' }
+        ]
+      };
+    }
+
+    // E-Kanike / Digital Offerings / Hundi / UPI / Receipt
+    if (hasAny(['kanike', 'hundi', 'e-hundi', 'e-kanike', 'ehundi', 'ekanike', 'upi', 'qr', 'bank', 'transfer', 'receipt', 'annadana', 'annasantarpana', 'ಕಾಣಿಕೆ', 'ಹುಂಡಿ', 'ರಶೀದಿ', 'ಯುಪಿಐ', 'कानिके', 'हुंडी', 'रसीद', 'यूपीआई'])) {
+      const p1 = lang === 'kn'
+        ? 'ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನದ ಜೀರ್ಣೋದ್ಧಾರ, ನಿತ್ಯ ಪೂಜೆ ಹಾಗೂ ಅನ್ನಸಂತರ್ಪಣೆಗಾಗಿ ಭಕ್ತರು ನಮ್ಮ ಇ-ಕಾಣಿಕೆ ಪುಟದ ಮೂಲಕ ಕಾಣಿಕೆ ಸಲ್ಲಿಸಬಹುದು.'
+        : lang === 'hi'
+        ? 'भक्त जीर्णोद्धार, पूजा एवं अन्नसंतर्पण हेतु हमारे ई-कानिके पृष्ठ के माध्यम से डिजिटल अर्पण कर सकते हैं।'
+        : 'Devotees can offer Kanike digitally via our E-Kanike page using UPI Scan & Pay or Direct Bank Transfer, and generate/track their E-Kanike receipt.';
+      const p2 = lang === 'kn'
+        ? 'ಕಾಣಿಕೆ ಸಲ್ಲಿಸಿದ ನಂತರ UTR ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ ರಶೀದಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು.'
+        : lang === 'hi'
+        ? 'भुगतान के बाद आप UTR नंबर दर्ज कर अपनी रसीद डाउनलोड व ट्रैक कर सकते हैं।'
+        : 'After payment, enter your UTR / Transaction reference on the E-Kanike page to download and track your receipt.';
+
+      return {
+        paragraphs: [p1, p2],
+        links: [
+          { label: lang === 'kn' ? 'ಇ-ಕಾಣಿಕೆ ತೆರೆಯಿರಿ' : lang === 'hi' ? 'ई-कानिके खोलें' : 'Open E-Kanike', href: resolvePagePath('kanike.html') }
         ]
       };
     }
@@ -1195,6 +1219,415 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     updateChatbotLanguage(getSavedLang());
+  })();
+
+  /* =========================================
+     E-KANIKE (DIGITAL TEMPLE OFFERINGS & RECEIPT TRACKER)
+     ========================================= */
+  const KANIKE_CONFIG = {
+    // Administration: official/test UPI & bank details
+    upiId: 'kavyasamnai17-1@okhdfcbank',
+    payeeName: 'Adi Malara Boodu',
+    qrImagePath: '../images/kanike-qr.png',
+    accountName: 'Sri Adi Malara Boodu – Adhi Malaraya Daivasthana',
+    bankBranch: '',   // e.g. 'State Bank of India, Salethoor Branch'
+    accountNo: '',    // e.g. 'XXXXXXXXXXXX'
+    ifsc: ''          // e.g. 'SBIN0000000'
+  };
+
+  (function initEKanike() {
+    const receiptForm = document.getElementById('kanike-receipt-form');
+    const receiptBox = document.getElementById('kanike-receipt-box');
+    const trackForm = document.getElementById('kanike-track-form');
+    const trackInput = document.getElementById('kanike-track-input');
+    const trackStatus = document.getElementById('kanike-track-status');
+    const historyListEl = document.getElementById('kanike-history-list');
+    if (!receiptForm || !receiptBox) return;
+
+    const STORAGE_KEY = 'adi_malara_kanike_receipts';
+    const amtInput = document.getElementById('kanike-amount-input');
+    const amtPills = document.querySelectorAll('[data-kanike-amt]');
+    const qrBox = document.getElementById('kanike-qr-box');
+    const upiTextEl = document.getElementById('kanike-upi-text');
+    const upiPayLinkEl = document.getElementById('kanike-upi-pay-link');
+    const copyUpiBtn = document.getElementById('copy-upi-btn');
+    const copyBankBtn = document.getElementById('copy-bank-btn');
+
+    function buildUpiUri(amountVal) {
+      const cleanAmt = parseFloat(amountVal);
+      let uri = `upi://pay?pa=${encodeURIComponent(KANIKE_CONFIG.upiId)}&pn=${encodeURIComponent(KANIKE_CONFIG.payeeName)}&cu=INR&tn=${encodeURIComponent('E-Kanike Offering')}`;
+      if (!isNaN(cleanAmt) && cleanAmt > 0) {
+        uri += `&am=${encodeURIComponent(String(cleanAmt))}`;
+      }
+      return uri;
+    }
+
+    function renderUpiQr(amountVal) {
+      if (!KANIKE_CONFIG.upiId || !qrBox) return;
+      const upiUri = buildUpiUri(amountVal);
+      if (upiPayLinkEl) upiPayLinkEl.href = upiUri;
+
+      if (KANIKE_CONFIG.qrImagePath) {
+        qrBox.classList.add('has-qr');
+        qrBox.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = KANIKE_CONFIG.qrImagePath;
+        img.alt = 'Official Adi Malara Boodu UPI QR Code';
+        qrBox.appendChild(img);
+        return;
+      }
+
+      qrBox.classList.add('has-qr');
+      qrBox.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrBox, {
+          text: upiUri,
+          width: 170,
+          height: 170,
+          colorDark: '#220508',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        const img = document.createElement('img');
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUri)}`;
+        img.alt = `UPI QR for ${KANIKE_CONFIG.upiId}`;
+        qrBox.appendChild(img);
+      }
+    }
+
+    // Apply configured official payment details if populated
+    if (KANIKE_CONFIG.upiId && upiTextEl) {
+      upiTextEl.removeAttribute('data-en');
+      upiTextEl.removeAttribute('data-kn');
+      upiTextEl.removeAttribute('data-hi');
+      upiTextEl.textContent = KANIKE_CONFIG.upiId;
+      renderUpiQr(amtInput ? amtInput.value : '501');
+    }
+    if (KANIKE_CONFIG.bankBranch) {
+      const el = document.getElementById('kanike-bank-name');
+      if (el) el.textContent = KANIKE_CONFIG.bankBranch;
+    }
+    if (KANIKE_CONFIG.accountNo) {
+      const el = document.getElementById('kanike-acc-no');
+      if (el) el.textContent = KANIKE_CONFIG.accountNo;
+    }
+    if (KANIKE_CONFIG.ifsc) {
+      const el = document.getElementById('kanike-ifsc');
+      if (el) el.textContent = KANIKE_CONFIG.ifsc;
+    }
+
+    // Amount pills sync
+    amtPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        amtPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const nextAmt = pill.getAttribute('data-kanike-amt');
+        if (amtInput) amtInput.value = nextAmt;
+        renderUpiQr(nextAmt);
+      });
+    });
+
+    if (amtInput) {
+      amtInput.addEventListener('input', () => {
+        const currentVal = amtInput.value.trim();
+        amtPills.forEach(p => {
+          p.classList.toggle('active', p.getAttribute('data-kanike-amt') === currentVal);
+        });
+        renderUpiQr(currentVal);
+      });
+    }
+
+    function flashCopyButton(btn) {
+      if (!btn) return;
+      const orig = btn.innerHTML;
+      const lang = getSavedLang();
+      btn.textContent = lang === 'kn' ? 'ನಕಲಿಸಲಾಗಿದೆ ✓' : lang === 'hi' ? 'कॉपी हो गया ✓' : 'Copied ✓';
+      setTimeout(() => { btn.innerHTML = orig; }, 1800);
+    }
+
+    function copyTextSafe(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => flashCopyButton(btn)).catch(() => {});
+      }
+    }
+
+    if (copyUpiBtn) {
+      copyUpiBtn.addEventListener('click', () => {
+        const val = KANIKE_CONFIG.upiId || (upiTextEl ? upiTextEl.textContent : '');
+        copyTextSafe(val, copyUpiBtn);
+      });
+    }
+
+    if (copyBankBtn) {
+      copyBankBtn.addEventListener('click', () => {
+        const accName = document.getElementById('kanike-acc-name')?.textContent || KANIKE_CONFIG.accountName;
+        const bank = document.getElementById('kanike-bank-name')?.textContent || '';
+        const accNo = document.getElementById('kanike-acc-no')?.textContent || '';
+        const ifsc = document.getElementById('kanike-ifsc')?.textContent || '';
+        const summary = `Account Name: ${accName}\nBank & Branch: ${bank}\nAccount No.: ${accNo}\nIFSC: ${ifsc}`;
+        copyTextSafe(summary, copyBankBtn);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[ch]);
+    }
+
+    function loadReceipts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveReceipts(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+
+    function buildPrintableReceiptHtml(rec) {
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>E-Kanike Receipt - ${escapeHtml(rec.refId)}</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #fcf9f2; color: #1d0709; padding: 32px; }
+  .card { max-width: 640px; margin: 0 auto; background: #fff; border: 2px solid #c99e2c; border-radius: 12px; padding: 28px; }
+  .head { text-align: center; border-bottom: 2px solid #6e0e1a; padding-bottom: 14px; margin-bottom: 18px; }
+  .head h1 { margin: 0 0 4px; font-size: 20px; color: #3b050b; }
+  .head p { margin: 0; font-size: 13px; color: #5b2d32; }
+  .grid { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+  .grid td { padding: 8px 6px; border-bottom: 1px dashed #dfbe82; font-size: 14px; }
+  .grid td:first-child { font-weight: bold; color: #5b2d32; width: 42%; }
+  .foot { font-size: 12px; color: #5b2d32; text-align: center; margin-top: 14px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <h1>Sri Adi Malara Boodu – Adhi Malaraya Daivasthana</h1>
+      <p>Malarabeedu, Salethoor, Bantwal, Karnataka 574323 · E-Kanike Devotee Acknowledgement</p>
+    </div>
+    <table class="grid">
+      <tr><td>Reference ID</td><td>${escapeHtml(rec.refId)}</td></tr>
+      <tr><td>Date &amp; Time</td><td>${escapeHtml(rec.dateStr)}</td></tr>
+      <tr><td>Devotee Name</td><td>${escapeHtml(rec.name)}</td></tr>
+      <tr><td>Contact</td><td>${escapeHtml(rec.contact)}</td></tr>
+      <tr><td>Kanike Purpose</td><td>${escapeHtml(rec.purpose)}</td></tr>
+      <tr><td>Amount</td><td>&#8377;${escapeHtml(rec.amount)}</td></tr>
+      <tr><td>Payment Mode</td><td>${escapeHtml(rec.mode)}</td></tr>
+      <tr><td>UTR / Transaction Ref</td><td>${escapeHtml(rec.utr)}</td></tr>
+    </table>
+    <p class="foot">Self-recorded E-Kanike receipt · Subject to verification against Daivasthana bank/UPI statement. Contact: kavyasamani1@gmail.com</p>
+  </div>
+</body>
+</html>`;
+    }
+
+    function renderReceiptBox(rec) {
+      const lang = getSavedLang();
+      receiptBox.innerHTML = '';
+
+      const head = document.createElement('div');
+      head.className = 'kanike-receipt-head';
+      const titleWrap = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.style.color = 'var(--maroon-deep)';
+      strong.textContent = lang === 'kn' ? 'ಇ-ಕಾಣಿಕೆ ರಶೀದಿ' : lang === 'hi' ? 'ई-कानिके रसीद' : 'E-Kanike Receipt';
+      const sub = document.createElement('div');
+      sub.style.fontSize = '0.78rem';
+      sub.style.color = 'var(--text-light)';
+      sub.textContent = `${rec.refId} · ${rec.dateStr}`;
+      titleWrap.appendChild(strong);
+      titleWrap.appendChild(sub);
+
+      const badge = document.createElement('span');
+      badge.className = 't-status open';
+      badge.textContent = lang === 'kn' ? 'ಉಳಿಸಲಾಗಿದೆ ✓' : lang === 'hi' ? 'सहेजा गया ✓' : 'Recorded ✓';
+      head.appendChild(titleWrap);
+      head.appendChild(badge);
+
+      const grid = document.createElement('div');
+      grid.className = 'kanike-receipt-grid';
+      const fields = [
+        [lang === 'kn' ? 'ಭಕ್ತರ ಹೆಸರು' : lang === 'hi' ? 'भक्त का नाम' : 'Devotee Name', rec.name],
+        [lang === 'kn' ? 'ಮೊತ್ತ' : lang === 'hi' ? 'राशि' : 'Amount', `₹${rec.amount}`],
+        [lang === 'kn' ? 'ಉದ್ದೇಶ' : lang === 'hi' ? 'उद्देश्य' : 'Purpose', rec.purpose],
+        [lang === 'kn' ? 'ಪಾವತಿ ವಿಧಾನ' : lang === 'hi' ? 'भुगतान माध्यम' : 'Payment Mode', rec.mode],
+        ['UTR / Ref', rec.utr],
+        [lang === 'kn' ? 'ಸಂಪರ್ಕ' : lang === 'hi' ? 'संपर्क' : 'Contact', rec.contact]
+      ];
+      fields.forEach(([lbl, val]) => {
+        const cell = document.createElement('div');
+        const st = document.createElement('strong');
+        st.textContent = lbl;
+        const sp = document.createElement('span');
+        sp.textContent = val;
+        cell.appendChild(st);
+        cell.appendChild(sp);
+        grid.appendChild(cell);
+      });
+
+      const actions = document.createElement('div');
+      actions.className = 'kanike-receipt-actions';
+
+      const dlBtn = document.createElement('button');
+      dlBtn.type = 'button';
+      dlBtn.className = 'btn btn-primary';
+      dlBtn.style.padding = '8px 16px';
+      dlBtn.style.fontSize = '0.82rem';
+      dlBtn.innerHTML = `<i class="fas fa-download"></i> <span>${lang === 'kn' ? 'ರಶೀದಿ ಡೌನ್‌ಲೋಡ್' : lang === 'hi' ? 'रसीद डाउनलोड' : 'Download Receipt'}</span>`;
+      dlBtn.addEventListener('click', () => {
+        const blob = new Blob([buildPrintableReceiptHtml(rec)], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `E-Kanike-Receipt-${rec.refId}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      const emailSubject = `E-Kanike Offering - ${rec.refId} (${rec.name})`;
+      const emailBody = `Namaskara,\n\nI have submitted an E-Kanike offering for Adi Malara Boodu – Adhi Malaraya Daivasthana:\n\nReference ID: ${rec.refId}\nDate: ${rec.dateStr}\nDevotee Name: ${rec.name}\nContact: ${rec.contact}\nPurpose: ${rec.purpose}\nAmount: Rs. ${rec.amount}\nPayment Mode: ${rec.mode}\nUTR / Transaction Ref: ${rec.utr}\n\nKindly acknowledge at your convenience.`;
+      const notifyLink = document.createElement('a');
+      notifyLink.className = 'btn btn-outline';
+      notifyLink.style.padding = '8px 16px';
+      notifyLink.style.fontSize = '0.82rem';
+      notifyLink.href = `mailto:kavyasamani1@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      notifyLink.innerHTML = `<i class="fas fa-envelope"></i> <span>${lang === 'kn' ? 'ಆಡಳಿತಕ್ಕೆ ತಿಳಿಸಿ' : lang === 'hi' ? 'प्रशासन को भेजें' : 'Notify Admin'}</span>`;
+
+      actions.appendChild(dlBtn);
+      actions.appendChild(notifyLink);
+
+      receiptBox.appendChild(head);
+      receiptBox.appendChild(grid);
+      receiptBox.appendChild(actions);
+      receiptBox.classList.add('visible');
+    }
+
+    function renderHistory() {
+      if (!historyListEl) return;
+      const list = loadReceipts();
+      const lang = getSavedLang();
+      historyListEl.innerHTML = '';
+
+      if (list.length === 0) {
+        const empty = document.createElement('p');
+        empty.style.fontSize = '0.84rem';
+        empty.style.color = 'var(--text-light)';
+        empty.style.margin = '0';
+        empty.textContent = lang === 'kn'
+          ? 'ಈ ಸಾಧನದಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಕಾಣಿಕೆ ರಶೀದಿ ದಾಖಲಾಗಿಲ್ಲ.'
+          : lang === 'hi'
+          ? 'इस डिवाइस पर अभी तक कोई ई-कानिके रसीद सहेजी नहीं गई है।'
+          : 'No E-Kanike receipts recorded on this device yet.';
+        historyListEl.appendChild(empty);
+        return;
+      }
+
+      list.slice(0, 5).forEach(rec => {
+        const row = document.createElement('div');
+        row.className = 'kanike-history-item';
+
+        const left = document.createElement('div');
+        const title = document.createElement('strong');
+        title.style.display = 'block';
+        title.style.color = 'var(--maroon-deep)';
+        title.textContent = `${rec.refId} · ₹${rec.amount}`;
+        const meta = document.createElement('span');
+        meta.style.color = 'var(--text-light)';
+        meta.textContent = `${rec.purpose} (UTR: ${rec.utr})`;
+        left.appendChild(title);
+        left.appendChild(meta);
+
+        const viewBtn = document.createElement('button');
+        viewBtn.type = 'button';
+        viewBtn.className = 'kanike-copy-btn';
+        viewBtn.textContent = lang === 'kn' ? 'ನೋಡಿ' : lang === 'hi' ? 'देखें' : 'View';
+        viewBtn.addEventListener('click', () => {
+          renderReceiptBox(rec);
+          receiptBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        row.appendChild(left);
+        row.appendChild(viewBtn);
+        historyListEl.appendChild(row);
+      });
+    }
+
+    receiptForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(receiptForm);
+      const year = new Date().getFullYear();
+      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const rec = {
+        refId: `AMB-${year}-${rand}`,
+        dateStr: new Date().toLocaleString(),
+        name: (fd.get('devotee_name') || '').toString().trim(),
+        contact: (fd.get('devotee_contact') || '').toString().trim(),
+        purpose: (fd.get('purpose') || '').toString().trim(),
+        amount: (fd.get('amount') || '').toString().trim(),
+        mode: (fd.get('mode') || '').toString().trim(),
+        utr: (fd.get('utr') || '').toString().trim()
+      };
+
+      const existing = loadReceipts();
+      existing.unshift(rec);
+      saveReceipts(existing);
+      renderReceiptBox(rec);
+      renderHistory();
+      receiptForm.reset();
+      if (amtInput) amtInput.value = '501';
+    });
+
+    if (trackForm && trackInput) {
+      trackForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = trackInput.value.trim().toLowerCase();
+        if (!q) return;
+        const lang = getSavedLang();
+        const list = loadReceipts();
+        const match = list.find(r =>
+          (r.refId && r.refId.toLowerCase() === q) ||
+          (r.utr && r.utr.toLowerCase() === q)
+        );
+        if (match) {
+          if (trackStatus) {
+            trackStatus.textContent = lang === 'kn'
+              ? `ರಶೀದಿ ಕಂಡುಬಂದಿದೆ: ${match.refId}`
+              : lang === 'hi'
+              ? `रसीद मिल गई: ${match.refId}`
+              : `Receipt found: ${match.refId} — displayed below.`;
+            trackStatus.classList.add('visible');
+          }
+          renderReceiptBox(match);
+          receiptBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else if (trackStatus) {
+          trackStatus.textContent = lang === 'kn'
+            ? `"${trackInput.value.trim()}" ಗೆ ಯಾವುದೇ ರಶೀದಿ ಕಂಡುಬಂದಿಲ್ಲ.`
+            : lang === 'hi'
+            ? `"${trackInput.value.trim()}" के लिए कोई रसीद नहीं मिली।`
+            : `No saved receipt found on this device for "${trackInput.value.trim()}".`;
+          trackStatus.classList.add('visible');
+        }
+      });
+    }
+
+    renderHistory();
   })();
 
 });
