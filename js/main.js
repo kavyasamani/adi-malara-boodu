@@ -1265,13 +1265,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const amtPills = document.querySelectorAll('[data-kanike-amt]');
     const qrBox = document.getElementById('kanike-qr-box');
     const upiTextEl = document.getElementById('kanike-upi-text');
-    const upiPayLinkEl = document.getElementById('kanike-upi-pay-link');
     const copyUpiBtn = document.getElementById('copy-upi-btn');
     const copyBankBtn = document.getElementById('copy-bank-btn');
 
     function buildUpiUri(amountVal) {
       const cleanAmt = parseFloat(amountVal);
-      let uri = `upi://pay?pa=${encodeURIComponent(KANIKE_CONFIG.upiId)}&pn=${encodeURIComponent(KANIKE_CONFIG.payeeName)}&cu=INR&tn=${encodeURIComponent('E-Kanike Offering')}`;
+      let uri = `upi://pay?pa=${encodeURIComponent(KANIKE_CONFIG.upiId)}&pn=${encodeURIComponent(KANIKE_CONFIG.payeeName)}&cu=INR&tn=${encodeURIComponent('Kanike Offering')}`;
       if (!isNaN(cleanAmt) && cleanAmt > 0) {
         uri += `&am=${encodeURIComponent(String(cleanAmt))}`;
       }
@@ -1281,7 +1280,6 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderUpiQr(amountVal) {
       if (!KANIKE_CONFIG.upiId || !qrBox) return;
       const upiUri = buildUpiUri(amountVal);
-      if (upiPayLinkEl) upiPayLinkEl.href = upiUri;
 
       if (KANIKE_CONFIG.qrImagePath) {
         qrBox.classList.add('has-qr');
