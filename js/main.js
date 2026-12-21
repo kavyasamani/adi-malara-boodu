@@ -323,31 +323,56 @@ document.addEventListener('DOMContentLoaded', function () {
      ========================================= */
   const galleryTabs = document.querySelectorAll('.gallery-tab');
   const galleryItems = document.querySelectorAll('.gallery-item');
+  const homeVideos = document.querySelectorAll('#home-video-grid .video-showcase-card');
+  const homeAfterEmpty = document.getElementById('home-after-renovation-empty');
 
   galleryTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       galleryTabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       const filter = tab.dataset.filter;
+      let visibleCount = 0;
       galleryItems.forEach(item => {
         const match = filter === 'all' || item.dataset.category === filter;
         item.style.display = match ? 'block' : 'none';
+        if (match) visibleCount++;
       });
+      homeVideos.forEach(vid => {
+        const match = filter === 'all' || vid.dataset.category === filter;
+        vid.style.display = match ? 'block' : 'none';
+        if (match) visibleCount++;
+      });
+      if (homeAfterEmpty) {
+        homeAfterEmpty.style.display = (filter === 'after-renovation' && visibleCount === 0) ? 'block' : 'none';
+      }
     });
   });
 
   const filterBtns = document.querySelectorAll('.filter-btn');
+  function applyGalleryPageFilter(filter) {
+    let visibleCount = 0;
+    document.querySelectorAll('#photo-masonry-grid .masonry-item').forEach(item => {
+      const match = filter === 'all' || item.dataset.cat === filter;
+      item.style.display = match ? 'block' : 'none';
+      item.style.opacity = match ? '1' : '0';
+      if (match) visibleCount++;
+    });
+    document.querySelectorAll('#gallery-video-grid .video-showcase-card').forEach(vid => {
+      const match = filter === 'all' || vid.dataset.cat === filter;
+      vid.style.display = match ? 'block' : 'none';
+      if (match) visibleCount++;
+    });
+    const afterEmpty = document.getElementById('after-renovation-empty');
+    if (afterEmpty) {
+      afterEmpty.style.display = (filter === 'after-renovation' && visibleCount === 0) ? 'block' : 'none';
+    }
+  }
   if (filterBtns.length > 0) {
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        document.querySelectorAll('.masonry-item').forEach(item => {
-          const match = filter === 'all' || item.dataset.cat === filter;
-          item.style.display = match ? 'block' : 'none';
-          item.style.opacity = match ? '1' : '0';
-        });
+        applyGalleryPageFilter(btn.dataset.filter);
       });
     });
   }
@@ -556,11 +581,12 @@ document.addEventListener('DOMContentLoaded', function () {
       if (emailInvalid) { if (contactEmailInput) contactEmailInput.focus(); return; }
       if (msgErr) { if (contactMsgInput) contactMsgInput.focus(); return; }
 
+      const qryRefId = 'QRY-2026-' + Math.random().toString(36).slice(2, 6).toUpperCase();
       try {
         const existingQ = JSON.parse(localStorage.getItem('adi_malara_inquiries') || '[]');
         const listQ = Array.isArray(existingQ) ? existingQ : [];
         listQ.unshift({
-          id: 'QRY-' + Date.now(),
+          id: qryRefId,
           name: nameVal,
           phone: phoneVal,
           email: emailVal,
@@ -572,7 +598,7 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.setItem('adi_malara_inquiries', JSON.stringify(listQ.slice(0, 50)));
       } catch (storageErr) { /* ignore storage limits */ }
 
-      const subject = `Adi Malara Boodu Inquiry - ${typeVal}`;
+      const subject = `Adi Malara Boodu Inquiry (${qryRefId}) - ${typeVal}`;
       const bodyText = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nVisitor Email: ${emailVal}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
       const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ADMIN_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
       const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
@@ -680,17 +706,25 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       }
 
-      // Reliable fallback / direct mode: open pre-filled Gmail Compose + show Email App link
-      window.open(gmailHref, '_blank', 'noopener,noreferrer');
+      // Direct submission mode: stored for Admin Approval + optional Email link
+      if (btn) {
+        btn.textContent = lang === 'kn' ? 'ವಿಚಾರಣೆ ಸಲ್ಲಿಸಲಾಗಿದೆ ✓' : lang === 'hi' ? 'पूछताछ सबमिट हो गई ✓' : 'Inquiry Submitted ✓';
+        btn.style.background = 'linear-gradient(135deg, #2d7a3a, #1e5428)';
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          btn.style.background = '';
+        }, 3500);
+      }
       if (inquiryStatus) {
         inquiryStatus.innerHTML =
           lang === 'kn'
-            ? `ನಿಮ್ಮ ವಿಚಾರಣಾ ವಿವರಗಳೊಂದಿಗೆ <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail</a> ತೆರೆಯಲಾಗಿದೆ (ಅಥವಾ <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">ಇಮೇಲ್ ಆ್ಯಪ್</a> ಮೂಲಕ ${ADMIN_EMAIL} ಗೆ ಕಳುಹಿಸಿ).`
+            ? `<strong>ವಿಚಾರಣೆ ಸಲ್ಲಿಸಲಾಗಿದೆ (${qryRefId})!</strong> ಪ್ರಸ್ತುತ ಆಡಳಿತ ಮಂಡಳಿ ಅನುಮೋದನೆಗೆ ಬಾಕಿ ಇದೆ. <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail ಮೂಲಕವೂ ಕಳುಹಿಸಿ</a>`
             : lang === 'hi'
-            ? `आपके विवरण के साथ <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail</a> खोला गया है (या <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">ईमेल ऐप</a> से ${ADMIN_EMAIL} पर भेजें)।`
-            : `Opened <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail</a> with your pre-filled inquiry to <strong>${ADMIN_EMAIL}</strong> — click Send in Gmail (or use your <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">Email App</a>).`;
+            ? `<strong>पूछताछ सबमिट हो गई (${qryRefId})!</strong> यह अभी एडमिन स्वीकृति के लिए लंबित है। <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">Gmail द्वारा भी भेजें</a>`
+            : `<strong>Inquiry Submitted (${qryRefId})!</strong> Your inquiry is currently <strong>pending admin approval</strong>. You can also <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" style="color:var(--maroon-primary); text-decoration:underline; font-weight:700;">email via Gmail</a> or <a href="${mailtoHref}" style="color:var(--maroon-primary); text-decoration:underline;">Email App</a>.`;
         inquiryStatus.classList.add('visible');
       }
+      contactForm.reset();
     });
   }
 
@@ -2510,9 +2544,16 @@ document.addEventListener('DOMContentLoaded', function () {
     let pendingFiles = [];
 
     const CAT_LABELS = {
-      festivals: { en: 'Festivals & Community', kn: 'ಉತ್ಸವ ಮತ್ತು ಭಕ್ತರು', hi: 'उत्सव एवं भक्तगण' },
-      'temple-old': { en: 'Old Temple', kn: 'ಹಳೆಯ ದೈವಸ್ಥಾನ', hi: 'प्राचीन मंदिर' },
-      jeernoddhara: { en: 'Jeernoddhara', kn: 'ಜೀರ್ಣೋದ್ಧಾರ', hi: 'जीर्णोद्धार' }
+      'old-daivastana': { en: 'Old Daivasthana', kn: 'ಹಳೆಯ ದೈವಸ್ಥಾನ', hi: 'प्राचीन दैवस्थान' },
+      'jeernodhara-works': { en: 'Jeernoddhara Works', kn: 'ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ', hi: 'जीर्णोद्धार कार्य' },
+      'after-renovation': { en: 'After Renovations', kn: 'ನಂತರದ ಪ್ರಸ್ತುತ ಚಿತ್ರಗಳು', hi: 'वर्तमान फोटो' },
+      'festivals-family': { en: 'Festivals & Family', kn: 'ಉತ್ಸವ ಮತ್ತು ಕುಟುಂಬ', hi: 'उत्सव एवं परिवार' }
+    };
+
+    const LEGACY_CAT_MAP = {
+      'temple-old': 'old-daivastana',
+      festivals: 'festivals-family',
+      jeernoddhara: 'jeernodhara-works'
     };
 
     function loadSavedPhotos() {
@@ -2569,7 +2610,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function createGalleryPhotoCard(photo) {
-      const cat = CAT_LABELS[photo.cat] ? photo.cat : 'festivals';
+      const normalized = LEGACY_CAT_MAP[photo.cat] || photo.cat;
+      const cat = CAT_LABELS[normalized] ? normalized : 'old-daivastana';
       const labels = CAT_LABELS[cat];
       const baseCaption = (photo.caption || '').trim() || (labels.en + ' Photo');
       const fullCaption = photo.author ? `${baseCaption} — Shared by ${photo.author}` : baseCaption;
@@ -2712,7 +2754,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       try {
-        const chosenCat = (catSelect && catSelect.value) || 'festivals';
+        const chosenCat = (catSelect && catSelect.value) || 'old-daivastana';
         const author = (authorInput ? authorInput.value : '').trim();
         const customCaption = (captionInput ? captionInput.value : '').trim();
         const saved = loadSavedPhotos();
@@ -2903,7 +2945,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const aSum = aPayments.reduce((acc, r) => acc + (parseFloat(r.amount) || 0), 0);
 
       const pQueries = queries.filter(q => (q.status || 'pending') === 'pending').length;
-      const rQueries = queries.filter(q => q.status === 'resolved').length;
+      const aQueries = queries.filter(q => q.status === 'approved' || q.status === 'resolved').length;
 
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
       setTxt('kpi-pending-photos', pPhotos);
@@ -2911,7 +2953,7 @@ document.addEventListener('DOMContentLoaded', function () {
       setTxt('kpi-pending-payments', pPayments.length);
       setTxt('kpi-pending-amount', `₹${pSum.toLocaleString('en-IN')} awaiting verification`);
       setTxt('kpi-pending-queries', pQueries);
-      setTxt('kpi-resolved-queries', `${rQueries} resolved inquiries`);
+      setTxt('kpi-resolved-queries', `${aQueries} approved inquiries`);
       setTxt('kpi-approved-amount', `₹${aSum.toLocaleString('en-IN')}`);
       setTxt('kpi-approved-count', `${aPayments.length} verified offerings`);
 
@@ -3164,10 +3206,11 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!container) return;
       const all = readStore(KEYS.queries);
       const want = filterState.queries;
-      const filtered = all.filter(qry => want === 'all' || (qry.status || 'pending') === want);
+      const normalizeQStatus = (st) => (st === 'resolved' ? 'approved' : (st || 'pending'));
+      const filtered = all.filter(qry => want === 'all' || normalizeQStatus(qry.status) === want);
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="admin-empty-box">No ${escapeHtml(want === 'pending' ? 'open' : want)} devotee queries found.</div>`;
+        container.innerHTML = `<div class="admin-empty-box">No ${escapeHtml(want)} devotee inquiries found.</div>`;
         return;
       }
 
@@ -3175,17 +3218,17 @@ document.addEventListener('DOMContentLoaded', function () {
       listEl.className = 'admin-record-list';
 
       filtered.forEach(qry => {
-        const status = qry.status || 'pending';
+        const status = normalizeQStatus(qry.status);
         const card = document.createElement('div');
         card.className = 'admin-record-card';
 
         const top = document.createElement('div');
         top.className = 'admin-record-top';
         const title = document.createElement('div');
-        title.innerHTML = `<strong>${escapeHtml(qry.name)}</strong> · <span style="font-size:0.84rem; color:var(--maroon-primary); font-weight:600;">${escapeHtml(qry.inquiry_type || 'Inquiry')}</span>`;
+        title.innerHTML = `<strong>${escapeHtml(qry.id || '')} · ${escapeHtml(qry.name)}</strong> · <span style="font-size:0.84rem; color:var(--maroon-primary); font-weight:600;">${escapeHtml(qry.inquiry_type || 'Inquiry')}</span>`;
         const badge = document.createElement('span');
         badge.className = `admin-status-badge ${status}`;
-        badge.textContent = status === 'resolved' ? 'Resolved' : 'Open';
+        badge.textContent = status;
         top.appendChild(title);
         top.appendChild(badge);
 
@@ -3215,23 +3258,40 @@ document.addEventListener('DOMContentLoaded', function () {
         const actions = document.createElement('div');
         actions.className = 'admin-actions-row';
 
-        const toggleBtn = document.createElement('button');
-        toggleBtn.type = 'button';
-        toggleBtn.className = status === 'resolved' ? 'admin-btn-neutral' : 'admin-btn-approve';
-        toggleBtn.innerHTML = status === 'resolved' ? '<i class="fas fa-undo"></i> Reopen' : '<i class="fas fa-check"></i> Mark Resolved';
-        toggleBtn.addEventListener('click', () => {
-          const next = status === 'resolved' ? 'pending' : 'resolved';
-          writeStore(KEYS.queries, readStore(KEYS.queries).map(x => x.id === qry.id ? { ...x, status: next } : x));
-          renderAllPanels();
-        });
-        actions.appendChild(toggleBtn);
+        if (status !== 'approved') {
+          const appBtn = document.createElement('button');
+          appBtn.type = 'button';
+          appBtn.className = 'admin-btn-approve';
+          appBtn.innerHTML = '<i class="fas fa-check-circle"></i> Approve Inquiry';
+          appBtn.addEventListener('click', () => {
+            writeStore(KEYS.queries, readStore(KEYS.queries).map(x => x.id === qry.id ? { ...x, status: 'approved', reviewedAt: new Date().toISOString() } : x));
+            renderAllPanels();
+          });
+          actions.appendChild(appBtn);
+        }
+
+        if (status !== 'rejected') {
+          const rejBtn = document.createElement('button');
+          rejBtn.type = 'button';
+          rejBtn.className = 'admin-btn-reject';
+          rejBtn.innerHTML = '<i class="fas fa-ban"></i> Reject';
+          rejBtn.addEventListener('click', () => {
+            writeStore(KEYS.queries, readStore(KEYS.queries).map(x => x.id === qry.id ? { ...x, status: 'rejected', reviewedAt: new Date().toISOString() } : x));
+            renderAllPanels();
+          });
+          actions.appendChild(rejBtn);
+        }
 
         if (qry.email) {
           const mailA = document.createElement('a');
           mailA.className = 'admin-btn-neutral';
           mailA.target = '_blank';
           mailA.rel = 'noopener noreferrer';
-          mailA.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(qry.email)}&su=${encodeURIComponent('Re: Adi Malara Boodu – ' + (qry.inquiry_type || 'Inquiry'))}`;
+          const mailSub = `Re: Adi Malara Boodu – ${qry.inquiry_type || 'Inquiry'} (${qry.id || ''})`;
+          const mailBody = status === 'approved'
+            ? `Namaskara ${qry.name},\n\nYour inquiry (${qry.id || ''}) regarding ${qry.inquiry_type || 'Daivasthana'} has been reviewed and approved by Adi Malara Boodu Administration.\n\nMay Sri Adi Malaraya Daiva bless you and your family.`
+            : `Namaskara ${qry.name},\n\nRegarding your inquiry (${qry.id || ''}) at Sri Adi Malara Boodu:`;
+          mailA.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(qry.email)}&su=${encodeURIComponent(mailSub)}&body=${encodeURIComponent(mailBody)}`;
           mailA.innerHTML = '<i class="fas fa-envelope"></i> Reply Email';
           actions.appendChild(mailA);
         }
@@ -3243,7 +3303,10 @@ document.addEventListener('DOMContentLoaded', function () {
           waA.className = 'admin-btn-neutral';
           waA.target = '_blank';
           waA.rel = 'noopener noreferrer';
-          waA.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(`Namaskara ${qry.name}, regarding your inquiry at Sri Adi Malara Boodu:`)}`;
+          const waText = status === 'approved'
+            ? `Namaskara ${qry.name}, your inquiry (${qry.id || ''}) for ${qry.inquiry_type || 'Daivasthana'} at Sri Adi Malara Boodu has been approved by Administration.`
+            : `Namaskara ${qry.name}, regarding your inquiry (${qry.id || ''}) at Sri Adi Malara Boodu:`;
+          waA.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`;
           waA.innerHTML = '<i class="fab fa-whatsapp"></i> Reply WhatsApp';
           actions.appendChild(waA);
         }
@@ -3406,6 +3469,50 @@ document.addEventListener('DOMContentLoaded', function () {
       setSession(null);
       showLogin();
     });
+
+    const changePassForm = document.getElementById('admin-change-pass-form');
+    const changePassErr = document.getElementById('admin-change-pass-error');
+    const changePassStatus = document.getElementById('admin-change-pass-status');
+    if (changePassForm) {
+      changePassForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (changePassErr) { changePassErr.textContent = ''; changePassErr.classList.remove('visible'); }
+        if (changePassStatus) { changePassStatus.textContent = ''; changePassStatus.classList.remove('visible'); }
+
+        const sess = getSession();
+        if (!sess) return;
+        const fd = new FormData(changePassForm);
+        const curPass = (fd.get('current_pass') || '').toString();
+        const newPass = (fd.get('new_pass') || '').toString().trim();
+        const confirmPass = (fd.get('confirm_pass') || '').toString().trim();
+
+        const members = await ensureDefaultMembers();
+        const me = members.find(m => m.id === sess.id || m.username.toLowerCase() === (sess.username || '').toLowerCase());
+        const curOk = me ? await verifyPasscode(curPass, me.passHash) : false;
+
+        if (!curOk) {
+          if (changePassErr) { changePassErr.textContent = 'Current passcode is incorrect.'; changePassErr.classList.add('visible'); }
+          return;
+        }
+        if (newPass.length < 4) {
+          if (changePassErr) { changePassErr.textContent = 'New passcode must be at least 4 characters.'; changePassErr.classList.add('visible'); }
+          return;
+        }
+        if (newPass !== confirmPass) {
+          if (changePassErr) { changePassErr.textContent = 'New passcode and confirmation do not match.'; changePassErr.classList.add('visible'); }
+          return;
+        }
+
+        const newHash = await hashPasscode(newPass);
+        const updated = members.map(m => m.id === me.id ? { ...m, passHash: newHash } : m);
+        writeStore(KEYS.members, updated);
+        changePassForm.reset();
+        if (changePassStatus) {
+          changePassStatus.textContent = 'Passcode updated successfully! Use your new passcode next time you sign in.';
+          changePassStatus.classList.add('visible');
+        }
+      });
+    }
 
     const addMemberForm = document.getElementById('admin-add-member-form');
     if (addMemberForm) {

@@ -662,7 +662,7 @@ p:last-child {
 .hero-bg-image {
   position: absolute;
   inset: 0;
-  background-image: url('../images/temple-old/image.jpeg');
+  background-image: url('../images/old-daivastana/old-daivastana-sanctum-pooja.jpeg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2098,7 +2098,7 @@ p:last-child {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('../images/temple-old/image.jpeg');
+  background-image: url('../images/old-daivastana/old-daivastana-sanctum-pooja.jpeg');
   background-size: cover;
   background-position: center;
   opacity: 0.16;

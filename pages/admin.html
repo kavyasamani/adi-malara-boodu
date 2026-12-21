@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=25" />
+  <link rel="stylesheet" href="../css/style.css?v=26" />
   <style>
     .admin-login-card {
       max-width: 460px;
@@ -536,9 +536,9 @@
             <div class="admin-kpi-sub" id="kpi-pending-amount">₹0 awaiting verification</div>
           </div>
           <div class="admin-kpi-card">
-            <span class="admin-kpi-label">Open Queries</span>
+            <span class="admin-kpi-label">Pending Inquiries</span>
             <div class="admin-kpi-value" id="kpi-pending-queries">0</div>
-            <div class="admin-kpi-sub" id="kpi-resolved-queries">0 resolved inquiries</div>
+            <div class="admin-kpi-sub" id="kpi-resolved-queries">0 approved inquiries</div>
           </div>
           <div class="admin-kpi-card">
             <span class="admin-kpi-label">Approved E-Kanike</span>
@@ -555,7 +555,7 @@
             <i class="fas fa-hand-holding-heart"></i> Payment Approvals <span class="admin-tab-count" id="badge-tab-payments">0</span>
           </button>
           <button type="button" class="admin-tab-btn" data-admin-tab="queries">
-            <i class="fas fa-envelope-open-text"></i> Devotee Queries <span class="admin-tab-count" id="badge-tab-queries">0</span>
+            <i class="fas fa-envelope-open-text"></i> Inquiry Approvals <span class="admin-tab-count" id="badge-tab-queries">0</span>
           </button>
           <button type="button" class="admin-tab-btn" data-admin-tab="members">
             <i class="fas fa-users-cog"></i> Experiences &amp; Members
@@ -594,10 +594,11 @@
         <!-- Tab 3: Queries -->
         <div class="admin-panel" id="admin-panel-queries">
           <div class="admin-panel-head">
-            <h3><i class="fas fa-comments" style="color:var(--gold-deep);"></i> Devotee Contact Queries</h3>
+            <h3><i class="fas fa-comments" style="color:var(--gold-deep);"></i> Devotee Inquiry Approvals</h3>
             <div class="admin-filter-row" data-filter-group="queries">
-              <button type="button" class="admin-subfilter active" data-subfilter="pending">Open</button>
-              <button type="button" class="admin-subfilter" data-subfilter="resolved">Resolved</button>
+              <button type="button" class="admin-subfilter active" data-subfilter="pending">Pending</button>
+              <button type="button" class="admin-subfilter" data-subfilter="approved">Approved</button>
+              <button type="button" class="admin-subfilter" data-subfilter="rejected">Rejected</button>
               <button type="button" class="admin-subfilter" data-subfilter="all">All</button>
             </div>
           </div>
@@ -606,6 +607,31 @@
 
         <!-- Tab 4: Experiences & Committee Members -->
         <div class="admin-panel" id="admin-panel-members">
+          <div style="margin-bottom:2rem;">
+            <div class="admin-panel-head">
+              <h3><i class="fas fa-key" style="color:var(--gold-deep);"></i> Change My Passcode</h3>
+            </div>
+            <form id="admin-change-pass-form" class="admin-member-form">
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Current Passcode *</label>
+                <input type="password" name="current_pass" autocomplete="off" placeholder="Current passcode" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">New Passcode *</label>
+                <input type="password" name="new_pass" autocomplete="new-password" placeholder="Min 4 characters" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Confirm New Passcode *</label>
+                <input type="password" name="confirm_pass" autocomplete="new-password" placeholder="Repeat new passcode" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">Update Passcode</button>
+              </div>
+            </form>
+            <div id="admin-change-pass-error" class="kanike-field-error" role="alert" aria-live="polite"></div>
+            <div id="admin-change-pass-status" class="distance-result" role="status" aria-live="polite"></div>
+          </div>
+
           <div id="admin-only-members-block" style="display:none; margin-bottom:2rem;">
             <div class="admin-panel-head">
               <h3><i class="fas fa-user-check" style="color:var(--gold-deep);"></i> Authorized Admins &amp; Respected Members</h3>
@@ -697,6 +723,6 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="../js/main.js?v=42"></script>
+  <script src="../js/main.js?v=45"></script>
 </body>
 </html>

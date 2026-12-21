@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=25" />
+  <link rel="stylesheet" href="css/style.css?v=26" />
 </head>
 
 <body>
@@ -206,7 +206,7 @@
       <div class="welcome-grid">
         <div class="welcome-image-wrap reveal-left">
           <div class="welcome-image-frame">
-            <img src="images/temple-old/logo.png" alt="Adi Malaraya Daiva Sacred Mukhavarna" />
+            <img src="images/old-daivastana/adi-malaraya-silver-mukhavarna.png" alt="Adi Malaraya Daiva Sacred Mukhavarna" />
             <div class="welcome-image-caption kannada" data-en="Sri Adi Malaraya Daiva, Malarabeedu" data-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವ, ಮಲಾರಬೀಡು" data-hi="श्री आदि मलराय दैव, मलारबीडु">Sri Adi Malaraya Daiva, Malarabeedu</div>
           </div>
           <div class="welcome-badge-corner" aria-hidden="true">🌺</div>
@@ -308,117 +308,180 @@
       </div>
 
       <div class="gallery-tabs reveal">
-        <button class="gallery-tab active" data-filter="all" data-en="All Photos" data-kn="ಎಲ್ಲಾ ಚಿತ್ರಗಳು" data-hi="सभी तस्वीरें">All Photos</button>
-        <button class="gallery-tab" data-filter="temple-old" data-en="Temple Heritage" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ" data-hi="प्राचीन दैवस्थान">Temple Heritage</button>
-        <button class="gallery-tab" data-filter="jeernoddhara" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</button>
-        <button class="gallery-tab" data-filter="festivals" data-en="Festivals & Devotees" data-kn="ಉತ್ಸವ ಮತ್ತು ಭಕ್ತರು" data-hi="उत्सव और भक्त">Festivals &amp; Devotees</button>
+        <button class="gallery-tab active" data-filter="all" data-en="All Photos &amp; Videos" data-kn="ಎಲ್ಲಾ ಚಿತ್ರಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು" data-hi="सभी फोटो और वीडियो">All Photos &amp; Videos</button>
+        <button class="gallery-tab" data-filter="old-daivastana" data-en="Old Daivasthana" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ" data-hi="प्राचीन दैवस्थान">Old Daivasthana</button>
+        <button class="gallery-tab" data-filter="jeernodhara-works" data-en="Jeernoddhara Works" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ" data-hi="जीर्णोद्धार कार्य">Jeernoddhara Works</button>
+        <button class="gallery-tab" data-filter="after-renovation" data-en="After Renovations" data-kn="ನಂತರದ ಪ್ರಸ್ತುತ ಚಿತ್ರಗಳು" data-hi="वर्तमान फोटो">After Renovations</button>
+        <button class="gallery-tab" data-filter="festivals-family" data-en="Festivals &amp; Family" data-kn="ಉತ್ಸವ ಮತ್ತು ಕುಟುಂಬ" data-hi="उत्सव एवं परिवार">Festivals &amp; Family</button>
       </div>
 
-      <div class="gallery-grid reveal">
-        <div class="gallery-item media-contain" data-category="temple-old"
-             data-src="images/temple-old/logo.png"
+      <div class="gallery-grid reveal" id="home-gallery-grid">
+        <div class="gallery-item media-contain" data-category="old-daivastana"
+             data-src="images/old-daivastana/adi-malaraya-silver-mukhavarna.png"
              data-caption-en="Sacred Silver Mukhavarna (Bimba) of Sri Adi Malaraya Daiva"
              data-caption-kn="ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವದ ರಜತ ಮುಖವರ್ಣ / ಬಿಂಬ"
              data-caption-hi="श्री आदि मलराय दैव का पवित्र रजत मुखवर्ण (बिंब)">
-          <span class="gallery-tag" data-en="Bimba" data-kn="ಬಿಂಬ" data-hi="बिंब">Bimba</span>
-          <img src="images/temple-old/logo.png" alt="Sri Adi Malaraya Silver Mukhavarna" loading="lazy" />
+          <span class="gallery-tag" data-en="Old Daivasthana" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ" data-hi="प्राचीन दैवस्थान">Old Daivasthana</span>
+          <img src="images/old-daivastana/adi-malaraya-silver-mukhavarna.png" alt="Adi Malaraya Silver Mukhavarna Bimba" loading="lazy" />
           <div class="gallery-overlay">
             <div class="gallery-overlay-icon"><i class="fas fa-expand"></i></div>
-            <p class="gallery-caption" data-en="Sacred Silver Mukhavarna (Bimba)" data-kn="ಪವಿತ್ರ ರಜತ ಮುಖವರ್ಣ (ಬಿಂಬ)" data-hi="पवित्र रजत मुखवर्ण (बिंब)">Sacred Silver Mukhavarna (Bimba)</p>
+            <p class="gallery-caption" data-en="Adi Malaraya Silver Mukhavarna (Bimba)" data-kn="ಪವಿತ್ರ ರಜತ ಮುಖವರ್ಣ (ಬಿಂಬ)" data-hi="पवित्र रजत मुखवर्ण (बिंब)">Adi Malaraya Silver Mukhavarna (Bimba)</p>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="temple-old"
-             data-src="images/temple-old/image.jpeg"
-             data-caption-en="Sri Adi Malara Boodu – Old Daivasthana Premises and Sanctum"
-             data-caption-kn="ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು – ಹಳೆಯ ದೈವಸ್ಥಾನ ಪರಿಸರ ಮತ್ತು ಗರ್ಭಗುಡಿ"
-             data-caption-hi="श्री आदि मलार बूड़ू – प्राचीन दैवस्थान परिसर एवं गर्भगृह">
-          <span class="gallery-tag" data-en="Old Temple" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ" data-hi="प्राचीन मंदिर">Old Temple</span>
-          <img src="images/temple-old/image.jpeg" alt="Daivasthana Premises" loading="lazy" />
+        <div class="gallery-item" data-category="old-daivastana"
+             data-src="images/old-daivastana/old-daivastana-sanctum-pooja.jpeg"
+             data-caption-en="Old Daivasthana Inner Sanctum &amp; Sacred Pooja"
+             data-caption-kn="ಹಳೆಯ ದೈವಸ್ಥಾನದ ಗರ್ಭಗುಡಿ ಮತ್ತು ಪೂಜಾ ದರ್ಶನ"
+             data-caption-hi="प्राचीन दैवस्थान गर्भगृह एवं पावन पूजा">
+          <span class="gallery-tag" data-en="Old Daivasthana" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ" data-hi="प्राचीन दैवस्थान">Old Daivasthana</span>
+          <img src="images/old-daivastana/old-daivastana-sanctum-pooja.jpeg" alt="Old Daivasthana Sanctum Pooja" loading="lazy" />
           <div class="gallery-overlay">
             <div class="gallery-overlay-icon"><i class="fas fa-expand"></i></div>
-            <p class="gallery-caption" data-en="Daivasthana Premises & Sanctum" data-kn="ದೈವಸ್ಥಾನ ಪರಿಸರ ಮತ್ತು ಗರ್ಭಗುಡಿ" data-hi="दैवस्थान परिसर एवं गर्भगृह">Daivasthana Premises &amp; Sanctum</p>
+            <p class="gallery-caption" data-en="Old Daivasthana Sanctum &amp; Pooja" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನದ ಗರ್ಭಗುಡಿ" data-hi="प्राचीन दैवस्थान गर्भगृह">Old Daivasthana Sanctum &amp; Pooja</p>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="jeernoddhara"
-             data-src="images/jeernoddhara/sanctum-restoration.jpeg"
-             data-caption-en="Jeernoddhara – Sanctum Restoration and Sacred Premises"
-             data-caption-kn="ಜೀರ್ಣೋದ್ಧಾರ – ಗರ್ಭಗುಡಿ ಪುನರ್ ನಿರ್ಮಾಣ ಮತ್ತು ಕ್ಷೇತ್ರ ಪರಿಸರ"
-             data-caption-hi="जीर्णोद्धार – गर्भगृह पुनर्निर्माण एवं क्षेत्र परिसर">
-          <span class="gallery-tag" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</span>
-          <img src="images/jeernoddhara/sanctum-restoration.jpeg" alt="Jeernoddhara Sanctum Restoration" loading="lazy" />
+        <div class="gallery-item" data-category="jeernodhara-works"
+             data-src="images/jeernodhara-works/jeernodhara-mandapa-carved-beams.jpeg"
+             data-caption-en="Jeernoddhara Works – Mandapa Carved Wooden Beams &amp; Pillars"
+             data-caption-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ – ಮಂಟಪದ ಕೆತ್ತನೆಯ ಮರದ ತೊಲೆ ಮತ್ತು ಕಂಬಗಳು"
+             data-caption-hi="जीर्णोद्धार कार्य – मंडप नक्काशीदार शहतीर व स्तंभ">
+          <span class="gallery-tag" data-en="Jeernoddhara Works" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ" data-hi="जीर्णोद्धार कार्य">Jeernoddhara Works</span>
+          <img src="images/jeernodhara-works/jeernodhara-mandapa-carved-beams.jpeg" alt="Jeernoddhara Mandapa Carved Beams" loading="lazy" />
           <div class="gallery-overlay">
             <div class="gallery-overlay-icon"><i class="fas fa-expand"></i></div>
-            <p class="gallery-caption" data-en="Jeernoddhara & Sanctum Conservation" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಮತ್ತು ಕ್ಷೇತ್ರ ಸಂರಕ್ಷಣೆ" data-hi="जीर्णोद्धार एवं क्षेत्र संरक्षण">Jeernoddhara &amp; Sanctum Conservation</p>
+            <p class="gallery-caption" data-en="Mandapa Carved Wooden Beams" data-kn="ಮಂಟಪದ ಕೆತ್ತನೆಯ ಮರದ ತೊಲೆಗಳು" data-hi="मंडप नक्काशीदार शहतीर">Mandapa Carved Wooden Beams</p>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="festivals"
-             data-src="images/festivals/family.jpeg"
-             data-caption-en="Gathering of Devotees and Family Members"
-             data-caption-kn="ಕುಟುಂಬಸ್ಥರು ಮತ್ತು ಭಕ್ತರ ಸಮಾಗಮ"
-             data-caption-hi="भक्तगण और परिवारजन का समागम">
-          <span class="gallery-tag" data-en="Community" data-kn="ಭಕ್ತ ಸಮೂಹ" data-hi="भक्तगण">Community</span>
-          <img src="images/festivals/family.jpeg" alt="Devotees and Family" loading="lazy" />
+        <div class="gallery-item" data-category="jeernodhara-works"
+             data-src="images/jeernodhara-works/jeernodhara-courtyard-facade-progress.jpeg"
+             data-caption-en="Jeernoddhara Works – Courtyard &amp; Front Facade Progress"
+             data-caption-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ – ಪ್ರಾಂಗಣ ಮತ್ತು ಮುಂಭಾಗದ ಪ್ರಗತಿ"
+             data-caption-hi="जीर्णोद्धार कार्य – प्रांगण व अग्रभाग प्रगति">
+          <span class="gallery-tag" data-en="Jeernoddhara Works" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ" data-hi="जीर्णोद्धार कार्य">Jeernoddhara Works</span>
+          <img src="images/jeernodhara-works/jeernodhara-courtyard-facade-progress.jpeg" alt="Jeernoddhara Courtyard Facade Progress" loading="lazy" />
           <div class="gallery-overlay">
             <div class="gallery-overlay-icon"><i class="fas fa-expand"></i></div>
-            <p class="gallery-caption" data-en="Devotees & Family Gathering" data-kn="ಭಕ್ತ ಸಮೂಹ ಮತ್ತು ಕುಟುಂಬಸ್ಥರು" data-hi="भक्त समूह और परिवारजन">Devotees &amp; Family Gathering</p>
+            <p class="gallery-caption" data-en="Courtyard &amp; Front Facade Progress" data-kn="ಪ್ರಾಂಗಣ ಮತ್ತು ಮುಂಭಾಗದ ಪ್ರಗತಿ" data-hi="प्रांगण व अग्रभाग प्रगति">Courtyard &amp; Front Facade Progress</p>
           </div>
         </div>
 
-        <div class="gallery-item" data-category="festivals"
-             data-src="images/festivals/cousins.jpeg"
-             data-caption-en="Villagers and Family Members Serving at the Daivasthana"
-             data-caption-kn="ಶ್ರೀ ಕ್ಷೇತ್ರದ ಸೇವೆಯಲ್ಲಿ ಗ್ರಾಮಸ್ಥರು ಹಾಗೂ ಕುಟುಂಬ ಸದಸ್ಯರು"
-             data-caption-hi="श्री क्षेत्र की सेवा में ग्रामवासी और परिवारजन">
-          <span class="gallery-tag" data-en="Seva" data-kn="ಸೇವೆ" data-hi="सेवा">Seva</span>
-          <img src="images/festivals/cousins.jpeg" alt="Villagers and Family Members" loading="lazy" />
+        <div class="gallery-item" data-category="jeernodhara-works"
+             data-src="images/jeernodhara-works/jeernodhara-works-sanctum.jpeg"
+             data-caption-en="Jeernoddhara Works – Sanctum Restoration Reference"
+             data-caption-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ – ಗರ್ಭಗುಡಿ ಪುನರ್ ನಿರ್ಮಾಣ"
+             data-caption-hi="जीर्णोद्धार कार्य – गर्भगृह पुनर्निर्माण">
+          <span class="gallery-tag" data-en="Jeernoddhara Works" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ" data-hi="जीर्णोद्धार कार्य">Jeernoddhara Works</span>
+          <img src="images/jeernodhara-works/jeernodhara-works-sanctum.jpeg" alt="Jeernoddhara Works Sanctum Restoration" loading="lazy" />
           <div class="gallery-overlay">
             <div class="gallery-overlay-icon"><i class="fas fa-expand"></i></div>
-            <p class="gallery-caption" data-en="Villagers & Family Members in Seva" data-kn="ಗ್ರಾಮಸ್ಥರು ಮತ್ತು ಕುಟುಂಬ ಸದಸ್ಯರು" data-hi="सेवा में ग्रामवासी और परिवारजन">Villagers &amp; Family Members in Seva</p>
+            <p class="gallery-caption" data-en="Jeernoddhara Works – Sanctum" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ" data-hi="जीर्णोद्धार कार्य">Jeernoddhara Works – Sanctum</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="festivals-family"
+             data-src="images/festivals-family/kutumba-family-gathering.jpeg"
+             data-caption-en="Kutumba Family Devotees at Daivasthana Courtyard"
+             data-caption-kn="ದೈವಸ್ಥಾನದ ಪ್ರಾಂಗಣದಲ್ಲಿ ಕುಟುಂಬಸ್ಥರು ಮತ್ತು ಭಕ್ತರು"
+             data-caption-hi="दैवस्थान में कुटुंबजन और भक्तगण">
+          <span class="gallery-tag" data-en="Festivals &amp; Family" data-kn="ಉತ್ಸವ ಮತ್ತು ಕುಟುಂಬ" data-hi="उत्सव एवं परिवार">Festivals &amp; Family</span>
+          <img src="images/festivals-family/kutumba-family-gathering.jpeg" alt="Kutumba Family Gathering" loading="lazy" />
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-expand"></i></div>
+            <p class="gallery-caption" data-en="Kutumba Family Gathering" data-kn="ಕುಟುಂಬ ಸಮಾಗಮ" data-hi="कुटुंब समागम">Kutumba Family Gathering</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="festivals-family"
+             data-src="images/festivals-family/family-devotees-gathering.jpeg"
+             data-caption-en="Family &amp; Devotees Gathering at Daivasthana"
+             data-caption-kn="ದೈವಸ್ಥಾನದಲ್ಲಿ ಕುಟುಂಬಸ್ಥರು ಹಾಗೂ ಭಕ್ತರು"
+             data-caption-hi="दैवस्थान में परिवारजन एवं भक्तगण">
+          <span class="gallery-tag" data-en="Festivals &amp; Family" data-kn="ಉತ್ಸವ ಮತ್ತು ಕುಟುಂಬ" data-hi="उत्सव एवं परिवार">Festivals &amp; Family</span>
+          <img src="images/festivals-family/family-devotees-gathering.jpeg" alt="Family &amp; Devotees Gathering" loading="lazy" />
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-expand"></i></div>
+            <p class="gallery-caption" data-en="Family &amp; Devotees Gathering" data-kn="ಕುಟುಂಬ ಮತ್ತು ಭಕ್ತರ ಸಮಾಗಮ" data-hi="परिवार एवं भक्त समागम">Family &amp; Devotees Gathering</p>
           </div>
         </div>
       </div>
 
+      <div id="home-after-renovation-empty" style="display:none; margin-top:1.25rem; background:rgba(255,255,255,0.07); border:1px dashed rgba(201,158,44,0.5); border-radius:var(--radius-md); padding:1.5rem; text-align:center;">
+        <p style="margin:0; color:rgba(252,249,242,0.88); font-size:0.94rem;" data-en="After Renovations Current Photos will appear here once uploaded and approved in the Photo Gallery." data-kn="ಜೀರ್ಣೋದ್ಧಾರದ ನಂತರದ ಪ್ರಸ್ತುತ ಚಿತ್ರಗಳು ಅಪ್‌ಲೋಡ್ ಮತ್ತು ಅನುಮೋದನೆಯ ನಂತರ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ." data-hi="जीर्णोद्धार के बाद की वर्तमान तस्वीरें अपलोड व स्वीकृति के बाद यहाँ दिखाई देंगी।">After Renovations Current Photos will appear here once uploaded and approved in the Photo Gallery.</p>
+      </div>
+
       <!-- Video Darshan & YouTube Showcase -->
-      <div class="video-showcase-grid reveal">
-        <div class="video-showcase-card">
+      <div class="video-showcase-grid reveal" id="home-video-grid">
+        <div class="video-showcase-card" data-category="old-daivastana">
           <div class="video-frame-16x9">
             <video controls preload="metadata">
-              <source src="images/festivals/video.mp4#t=0.5" type="video/mp4" />
+              <source src="images/old-daivastana/old-daivastana-video.mp4#t=0.5" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>
           <div class="video-card-footer">
-            <span><i class="fas fa-play-circle text-gold"></i> <span data-en="Sacred Darshan & Festival Video" data-kn="ಕ್ಷೇತ್ರ ದರ್ಶನ ಮತ್ತು ಉತ್ಸವ ವೀಡಿಯೊ" data-hi="पावन दर्शन एवं उत्सव वीडियो">Sacred Darshan &amp; Festival Video</span></span>
-            <span class="kannada" data-en="Sacred Darshan" data-kn="ಕ್ಷೇತ್ರ ದರ್ಶನ" data-hi="क्षेत्र दर्शन">Sacred Darshan</span>
+            <span><i class="fas fa-play-circle text-gold"></i> <span data-en="Old Daivasthana Ritual &amp; Premises Video" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ ದರ್ಶನ ವೀಡಿಯೊ" data-hi="प्राचीन दैवस्थान दर्शन वीडियो">Old Daivasthana Ritual &amp; Premises Video</span></span>
+            <span class="kannada" data-en="Old Daivasthana" data-kn="ಹಳೆಯ ದೈವಸ್ಥಾನ" data-hi="प्राचीन दैवस्थान">Old Daivasthana</span>
+          </div>
+        </div>
+
+        <div class="video-showcase-card" data-category="jeernodhara-works">
+          <div class="video-frame-16x9">
+            <video controls preload="metadata">
+              <source src="images/jeernodhara-works/jeernodhara-works-video-1.mp4#t=0.5" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-card-footer">
+            <span><i class="fas fa-hammer text-gold"></i> <span data-en="Jeernoddhara Works Video 1" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ ವೀಡಿಯೊ ೧" data-hi="जीर्णोद्धार कार्य वीडियो 1">Jeernoddhara Works Video 1</span></span>
+            <span class="kannada" data-en="Jeernoddhara Works" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ" data-hi="जीर्णोद्धार कार्य">Jeernoddhara Works</span>
+          </div>
+        </div>
+
+        <div class="video-showcase-card" data-category="jeernodhara-works">
+          <div class="video-frame-16x9">
+            <video controls preload="metadata">
+              <source src="images/jeernodhara-works/jeernodhara-works-video-2.mp4#t=0.5" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-card-footer">
+            <span><i class="fas fa-hammer text-gold"></i> <span data-en="Jeernoddhara Works Video 2" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ ವೀಡಿಯೊ ೨" data-hi="जीर्णोद्धार कार्य वीडियो 2">Jeernoddhara Works Video 2</span></span>
+            <span class="kannada" data-en="Jeernoddhara Works" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ" data-hi="जीर्णोद्धार कार्य">Jeernoddhara Works</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-showcase-grid reveal" id="home-youtube-grid" style="margin-top:1.75rem;">
+        <div class="video-showcase-card">
+          <div class="video-frame-16x9">
+            <iframe src="https://www.youtube.com/embed/qeuqgrNEpLg" title="Adi Malara Boodu Sacred Pooja Video 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="video-card-footer">
+            <span><i class="fab fa-youtube text-gold"></i> <span data-en="Sacred Pooja Video 1" data-kn="ಪವಿತ್ರ ಪೂಜಾ ವೀಡಿಯೊ ೧" data-hi="पावन पूजा वीडियो 1">Sacred Pooja Video 1</span></span>
+            <a href="https://youtu.be/qeuqgrNEpLg?si=8RN_PJ9DpUN9dzaB" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light); text-decoration:underline; font-size:0.82rem;">YouTube ↗</a>
           </div>
         </div>
 
         <div class="video-showcase-card">
           <div class="video-frame-16x9">
-            <video controls preload="metadata">
-              <source src="images/jeernoddhara/VIDEO.mp4#t=0.5" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+            <iframe src="https://www.youtube.com/embed/XebGczQ6j4Y" title="Adi Malara Boodu Sacred Pooja Video 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
           <div class="video-card-footer">
-            <span><i class="fas fa-hammer text-gold"></i> <span data-en="Jeernoddhara Renovation Video 1" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ ವೀಡಿಯೊ ೧" data-hi="जीर्णोद्धार कार्य वीडियो 1">Jeernoddhara Renovation Video 1</span></span>
-            <span class="kannada" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</span>
+            <span><i class="fab fa-youtube text-gold"></i> <span data-en="Sacred Pooja Video 2" data-kn="ಪವಿತ್ರ ಪೂಜಾ ವೀಡಿಯೊ ೨" data-hi="पावन पूजा वीडियो 2">Sacred Pooja Video 2</span></span>
+            <a href="https://youtu.be/XebGczQ6j4Y?si=oB1SBcQmU8IQROTx" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light); text-decoration:underline; font-size:0.82rem;">YouTube ↗</a>
           </div>
         </div>
 
         <div class="video-showcase-card">
           <div class="video-frame-16x9">
-            <video controls preload="metadata">
-              <source src="images/jeernoddhara/Jeernodhara.mp4#t=0.5" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+            <iframe src="https://www.youtube.com/embed/WmwvsA9Fj0s" title="Adi Malara Boodu Sacred Pooja Short" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
           <div class="video-card-footer">
-            <span><i class="fas fa-hammer text-gold"></i> <span data-en="Jeernoddhara Renovation Video 2" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ ವೀಡಿಯೊ ೨" data-hi="जीर्णोद्धार कार्य वीडियो 2">Jeernoddhara Renovation Video 2</span></span>
-            <span class="kannada" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</span>
+            <span><i class="fab fa-youtube text-gold"></i> <span data-en="Sacred Pooja Glimpse (Short)" data-kn="ಪವಿತ್ರ ಪೂಜಾ ದರ್ಶನ (ಶಾರ್ಟ್)" data-hi="पावन पूजा झलक (शॉर्ट)">Sacred Pooja Glimpse (Short)</span></span>
+            <a href="https://youtube.com/shorts/WmwvsA9Fj0s?si=Kiw6XXugOStmk4s4" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light); text-decoration:underline; font-size:0.82rem;">YouTube ↗</a>
           </div>
         </div>
       </div>
@@ -427,8 +490,8 @@
         <div class="youtube-banner-info">
           <i class="fab fa-youtube"></i>
           <div>
-            <h4 style="margin-bottom:2px;" data-en="YouTube Video Archive (Kola, Nema & Jeernoddhara)" data-kn="ಯೂಟ್ಯೂಬ್ ವೀಡಿಯೊ ಸಂಗ್ರಹ (ಕೋಲ, ನೇಮ ಮತ್ತು ಜೀರ್ಣೋದ್ಧಾರ)" data-hi="यूट्यूब वीडियो संग्रह (कोला, नेमा एवं जीर्णोद्धार)">YouTube Video Archive (Kola, Nema &amp; Jeernoddhara)</h4>
-            <p style="margin:0; font-size:0.9rem; color:var(--text-light);" data-en="Official YouTube channel videos and live event recordings will be linked here by the Daivasthana administration." data-kn="ದೈವಸ್ಥಾನದ ಅಧಿಕೃತ ಯೂಟ್ಯೂಬ್ ವಾಹಿನಿಯ ಕೋಲ, ನೇಮ ಮತ್ತು ಜೀರ್ಣೋದ್ಧಾರ ವೀಡಿಯೊಗಳನ್ನು ಆಡಳಿತ ಮಂಡಳಿ ಇಲ್ಲಿ ಪ್ರಕಟಿಸಲಿದೆ." data-hi="दैवस्थान प्रशासन द्वारा आधिकारिक यूट्यूब चैनल के कोला, नेमा और जीर्णोद्धार वीडियो यहाँ जोड़े जाएंगे।">Official YouTube channel videos and live event recordings will be linked here by the Daivasthana administration.</p>
+            <h4 style="margin-bottom:2px;" data-en="YouTube Pooja &amp; Festival Archive" data-kn="ಯೂಟ್ಯೂಬ್ ಪೂಜೆ ಮತ್ತು ಉತ್ಸವ ಸಂಗ್ರಹ" data-hi="यूट्यूब पूजा एवं उत्सव संग्रह">YouTube Pooja &amp; Festival Archive</h4>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-light);" data-en="Watch Sacred Pooja videos above and explore all Jeernoddhara &amp; Daivasthana recordings in the full Video Gallery." data-kn="ಮೇಲಿನ ಪವಿತ್ರ ಪೂಜಾ ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಿ ಹಾಗೂ ಜೀರ್ಣೋದ್ಧಾರ ಮತ್ತು ದೈವಸ್ಥಾನದ ಎಲ್ಲಾ ವೀಡಿಯೊಗಳನ್ನು ಪೂರ್ಣ ಗ್ಯಾಲರಿಯಲ್ಲಿ ನೋಡಿ." data-hi="ऊपर पावन पूजा वीडियो देखें तथा संपूर्ण वीडियो गैलरी में सभी जीर्णोद्धार व दैवस्थान वीडियो देखें।">Watch Sacred Pooja videos above and explore all Jeernoddhara &amp; Daivasthana recordings in the full Video Gallery.</p>
           </div>
         </div>
         <a href="pages/gallery.html#youtube" class="btn btn-primary">
@@ -720,25 +783,29 @@
         <div class="jeern-images reveal-right">
           <div class="jeern-img-item featured-video">
             <video controls preload="metadata">
-              <source src="images/jeernoddhara/VIDEO.mp4#t=0.5" type="video/mp4" />
+              <source src="images/jeernodhara-works/jeernodhara-works-video-1.mp4#t=0.5" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
-            <div class="jeern-img-label kannada" data-en="Jeernoddhara & Sacred Premises Video 1" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಮತ್ತು ಕ್ಷೇತ್ರ ವೀಡಿಯೊ ೧" data-hi="जीर्णोद्धार एवं क्षेत्र वीडियो 1">Jeernoddhara &amp; Sacred Premises Video 1</div>
+            <div class="jeern-img-label kannada" data-en="Jeernoddhara Works Video 1" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ ವೀಡಿಯೊ ೧" data-hi="जीर्णोद्धार कार्य वीडियो 1">Jeernoddhara Works Video 1</div>
           </div>
           <div class="jeern-img-item featured-video">
             <video controls preload="metadata">
-              <source src="images/jeernoddhara/Jeernodhara.mp4#t=0.5" type="video/mp4" />
+              <source src="images/jeernodhara-works/jeernodhara-works-video-2.mp4#t=0.5" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
-            <div class="jeern-img-label kannada" data-en="Jeernoddhara & Sacred Premises Video 2" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಮತ್ತು ಕ್ಷೇತ್ರ ವೀಡಿಯೊ ೨" data-hi="जीर्णोद्धार एवं क्षेत्र वीडियो 2">Jeernoddhara &amp; Sacred Premises Video 2</div>
+            <div class="jeern-img-label kannada" data-en="Jeernoddhara Works Video 2" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ ವೀಡಿಯೊ ೨" data-hi="जीर्णोद्धार कार्य वीडियो 2">Jeernoddhara Works Video 2</div>
           </div>
-          <div class="jeern-img-item" data-src="images/jeernoddhara/sanctum-restoration.jpeg" data-caption-en="Daivasthana Premises and Sanctum" data-caption-kn="ದೈವಸ್ಥಾನ ಪರಿಸರ ಮತ್ತು ಗರ್ಭಗುಡಿ" data-caption-hi="दैवस्थान परिसर एवं गर्भगृह">
-            <img src="images/jeernoddhara/sanctum-restoration.jpeg" alt="Daivasthana Premises" loading="lazy" />
-            <div class="jeern-img-label kannada" data-en="Daivasthana Premises" data-kn="ದೈವಸ್ಥಾನ ಪರಿಸರ" data-hi="दैवस्थान परिसर">Daivasthana Premises</div>
+          <div class="jeern-img-item" data-src="images/jeernodhara-works/jeernodhara-works-sanctum.jpeg" data-caption-en="Jeernoddhara Works – Sanctum Restoration" data-caption-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ – ಗರ್ಭಗುಡಿ" data-caption-hi="जीर्णोद्धार कार्य – गर्भगृह">
+            <img src="images/jeernodhara-works/jeernodhara-works-sanctum.jpeg" alt="Jeernoddhara Works Sanctum Restoration" loading="lazy" />
+            <div class="jeern-img-label kannada" data-en="Jeernoddhara Sanctum" data-kn="ಜೀರ್ಣೋದ್ಧಾರ ಗರ್ಭಗುಡಿ" data-hi="जीर्णोद्धार गर्भगृह">Jeernoddhara Sanctum</div>
           </div>
-          <div class="jeern-img-item" data-src="images/festivals/cousins.jpeg" data-caption-en="Devotees Serving at the Daivasthana" data-caption-kn="ಕ್ಷೇತ್ರ ಸೇವೆಯಲ್ಲಿ ಭಕ್ತರ ಸಹಯೋಗ" data-caption-hi="क्षेत्र सेवा में भक्तों का सहयोग">
-            <img src="images/festivals/cousins.jpeg" alt="Devotees at Daivasthana" loading="lazy" />
-            <div class="jeern-img-label kannada" data-en="Devotees in Seva" data-kn="ಭಕ್ತರ ಸಹಯೋಗ" data-hi="भक्तों का सहयोग">Devotees in Seva</div>
+          <div class="jeern-img-item" data-src="images/jeernodhara-works/jeernodhara-mandapa-carved-beams.jpeg" data-caption-en="Jeernoddhara Works – Mandapa Carved Wooden Beams" data-caption-kn="ಜೀರ್ಣೋದ್ಧಾರ ಕಾಮಗಾರಿ – ಮಂಟಪದ ಕೆತ್ತನೆಯ ತೊಲೆಗಳು" data-caption-hi="जीर्णोद्धार कार्य – मंडप नक्काशीदार शहतीर">
+            <img src="images/jeernodhara-works/jeernodhara-mandapa-carved-beams.jpeg" alt="Jeernoddhara Mandapa Carved Beams" loading="lazy" />
+            <div class="jeern-img-label kannada" data-en="Mandapa Carved Beams" data-kn="ಮಂಟಪದ ಕೆತ್ತನೆಯ ತೊಲೆಗಳು" data-hi="मंडप नक्काशीदार शहतीर">Mandapa Carved Beams</div>
+          </div>
+          <div class="jeern-img-item" data-src="images/festivals-family/family-devotees-gathering.jpeg" data-caption-en="Devotees &amp; Family Serving at the Daivasthana" data-caption-kn="ಕ್ಷೇತ್ರ ಸೇವೆಯಲ್ಲಿ ಕುಟುಂಬಸ್ಥರು ಹಾಗೂ ಭಕ್ತರ ಸಹಯೋಗ" data-caption-hi="क्षेत्र सेवा में परिवारजन एवं भक्तों का सहयोग">
+            <img src="images/festivals-family/family-devotees-gathering.jpeg" alt="Family &amp; Devotees at Daivasthana" loading="lazy" />
+            <div class="jeern-img-label kannada" data-en="Family &amp; Devotees in Seva" data-kn="ಕುಟುಂಬ ಮತ್ತು ಭಕ್ತರ ಸಹಯೋಗ" data-hi="परिवार एवं भक्तों का सहयोग">Family &amp; Devotees in Seva</div>
           </div>
         </div>
       </div>
@@ -918,6 +985,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=42"></script>
+  <script src="js/main.js?v=46"></script>
 </body>
 </html>
