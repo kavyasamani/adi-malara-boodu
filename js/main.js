@@ -1479,14 +1479,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const root = document.createElement('div');
     root.id = 'temple-chatbot-root';
 
+    const logoSrc = isSubPage ? '../images/logo.png' : 'images/logo.png';
     const fab = document.createElement('button');
     fab.type = 'button';
     fab.className = 'chatbot-fab';
     fab.setAttribute('aria-expanded', 'false');
     fab.setAttribute('aria-controls', 'temple-chatbot-window');
-    fab.innerHTML = '<span class="chatbot-fab-icon"><i class="fas fa-comments"></i></span><span class="chatbot-fab-label"></span>';
-
-    const logoSrc = isSubPage ? '../images/logo.png' : 'images/logo.png';
+    fab.innerHTML = `<span class="chatbot-fab-icon"><img src="${logoSrc}" alt="" class="chatbot-fab-logo" /><i class="fas fa-times chatbot-fab-close-icon" aria-hidden="true"></i></span><span class="chatbot-fab-label"></span>`;
     const win = document.createElement('section');
     win.id = 'temple-chatbot-window';
     win.className = 'chatbot-window';
@@ -1523,7 +1522,6 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.appendChild(root);
 
     const fabLabelEl = fab.querySelector('.chatbot-fab-label');
-    const fabIconEl = fab.querySelector('.chatbot-fab-icon i');
     const titleEl = win.querySelector('.chatbot-title');
     const subtitleEl = win.querySelector('.chatbot-subtitle-text');
     const resetBtn = win.querySelector('[data-chatbot-reset]');
@@ -1636,7 +1634,6 @@ document.addEventListener('DOMContentLoaded', function () {
       fab.classList.toggle('open', isOpen);
       fab.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       win.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-      fabIconEl.className = isOpen ? 'fas fa-times' : 'fas fa-comments';
       if (isOpen) {
         setTimeout(() => inputEl.focus(), 120);
       } else if (win.contains(document.activeElement)) {
@@ -2846,13 +2843,7 @@ document.addEventListener('DOMContentLoaded', function () {
       card.setAttribute('data-caption-kn', fullCaption);
       card.setAttribute('data-caption-hi', fullCaption);
 
-      const tag = document.createElement('span');
-      tag.className = 'gallery-tag';
-      tag.setAttribute('data-en', labels.en);
-      tag.setAttribute('data-kn', labels.kn);
-      tag.setAttribute('data-hi', labels.hi);
       const lang = getSavedLang();
-      tag.textContent = labels[lang] || labels.en;
 
       const removeBtn = document.createElement('button');
       removeBtn.type = 'button';
@@ -2883,7 +2874,6 @@ document.addEventListener('DOMContentLoaded', function () {
       overlay.appendChild(zoom);
       overlay.appendChild(capEl);
 
-      card.appendChild(tag);
       card.appendChild(removeBtn);
       card.appendChild(img);
       card.appendChild(overlay);
