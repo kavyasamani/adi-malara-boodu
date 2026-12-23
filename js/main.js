@@ -3,6 +3,38 @@
  * Main JavaScript (English / Kannada / Hindi Switcher, Navigation, Lightbox, Darshan Status)
  */
 
+(function handleRefreshToHome() {
+  let isReload = false;
+  try {
+    if (window.performance && typeof window.performance.getEntriesByType === 'function') {
+      const navEntries = window.performance.getEntriesByType('navigation');
+      if (navEntries && navEntries.length && navEntries[0].type === 'reload') {
+        isReload = true;
+      }
+    } else if (window.performance && window.performance.navigation && window.performance.navigation.type === 1) {
+      isReload = true;
+    }
+  } catch (e) { /* ignore performance API errors */ }
+
+  if (!isReload) return;
+
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+
+  const pathname = (window.location.pathname || '').replace(/\\/g, '/');
+  if (/\/pages\/[^/]+\.html?$/i.test(pathname)) {
+    window.location.replace('../index.html');
+    return;
+  }
+
+  if (window.location.hash && window.history && typeof window.history.replaceState === 'function') {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo(0, 0), { once: true });
+})();
+
 document.addEventListener('DOMContentLoaded', function () {
 
   /* =========================================
