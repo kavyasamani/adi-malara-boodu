@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=31" />
+  <link rel="stylesheet" href="../css/style.css?v=33" />
   <style>
     .admin-login-card {
       max-width: 460px;
@@ -485,18 +485,18 @@
         <div class="admin-login-card">
           <div class="admin-login-badge"><i class="fas fa-shield-alt"></i> <span data-en="Authorized Members Only" data-kn="ಅಧಿಕೃತ ಸದಸ್ಯರಿಗೆ ಮಾತ್ರ" data-hi="केवल अधिकृत सदस्य">Authorized Members Only</span></div>
           <h2 style="font-size:1.45rem; margin-bottom:0.35rem;" data-en="Committee Sign In" data-kn="ಸಮಿತಿ ಲಾಗಿನ್" data-hi="समिति लॉगिन">Committee Sign In</h2>
-          <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:1.35rem;" data-en="Enter your assigned Admin or Respected Member ID and Passcode to access approvals." data-kn="ಅನುಮೋದನೆಗಳನ್ನು ನಿರ್ವಹಿಸಲು ನಿಮ್ಮ ಆಡಳಿತ ಅಥವಾ ಗೌರವಾನ್ವಿತ ಸದಸ್ಯ ಐಡಿ ಮತ್ತು ಪಾಸ್‌ಕೋಡ್ ನಮೂದಿಸಿ." data-hi="स्वीकृति प्रबंधन के लिए अपनी एडमिन या सम्मानित सदस्य आईडी और पासकोड दर्ज करें।">Enter your assigned Admin or Respected Member ID and Passcode to access approvals.</p>
+          <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:1.35rem;" data-en="Enter your assigned Admin or Respected Member ID and Password to access approvals." data-kn="ಅನುಮೋದನೆಗಳನ್ನು ನಿರ್ವಹಿಸಲು ನಿಮ್ಮ ಆಡಳಿತ ಅಥವಾ ಗೌರವಾನ್ವಿತ ಸದಸ್ಯ ಐಡಿ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ." data-hi="स्वीकृति प्रबंधन के लिए अपनी एडमिन या सम्मानित सदस्य आईडी और पासवर्ड दर्ज करें।">Enter your assigned Admin or Respected Member ID and Password to access approvals.</p>
 
           <form id="admin-login-form" autocomplete="off" novalidate>
             <div class="form-group">
               <label for="admin-username" data-en="Member ID / Username *" data-kn="ಸದಸ್ಯ ಐಡಿ / ಯೂಸರ್‌ನೇಮ್ *" data-hi="सदस्य आईडी / यूज़रनेम *">Member ID / Username *</label>
-              <input type="text" id="admin-username" name="username" autocomplete="off" placeholder="e.g. admin or member1" required />
+              <input type="text" id="admin-username" name="username" autocomplete="off" placeholder="e.g. ADMIN or member1" required />
             </div>
             <div class="form-group">
-              <label for="admin-passcode" data-en="Passcode *" data-kn="ಪಾಸ್‌ಕೋಡ್ *" data-hi="पासकोड *">Passcode *</label>
+              <label for="admin-passcode" data-en="Password *" data-kn="ಪಾಸ್‌ವರ್ಡ್ *" data-hi="पासवर्ड *">Password *</label>
               <div style="position:relative; display:flex; align-items:center;">
-                <input type="password" id="admin-passcode" name="passcode" autocomplete="new-password" placeholder="Enter passcode" required style="padding-right:44px;" />
-                <button type="button" id="toggle-admin-pass" aria-label="Show or hide passcode" style="position:absolute; right:10px; background:none; border:none; color:var(--maroon-primary); cursor:pointer; padding:4px 6px; font-size:0.95rem;">
+                <input type="password" id="admin-passcode" name="passcode" autocomplete="new-password" placeholder="Enter password" required style="padding-right:44px;" />
+                <button type="button" id="toggle-admin-pass" aria-label="Show or hide password" style="position:absolute; right:10px; background:none; border:none; color:var(--maroon-primary); cursor:pointer; padding:4px 6px; font-size:0.95rem;">
                   <i class="fas fa-eye"></i>
                 </button>
               </div>
@@ -615,23 +615,23 @@
         <div class="admin-panel" id="admin-panel-members">
           <div style="margin-bottom:2rem;">
             <div class="admin-panel-head">
-              <h3><i class="fas fa-key" style="color:var(--gold-deep);"></i> Change My Passcode</h3>
+              <h3><i class="fas fa-key" style="color:var(--gold-deep);"></i> Change My Password</h3>
             </div>
             <form id="admin-change-pass-form" class="admin-member-form">
               <div>
-                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Current Passcode *</label>
-                <input type="password" name="current_pass" autocomplete="off" placeholder="Current passcode" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Current Password *</label>
+                <input type="password" name="current_pass" autocomplete="off" placeholder="Current password" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
               </div>
               <div>
-                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">New Passcode *</label>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">New Password *</label>
                 <input type="password" name="new_pass" autocomplete="new-password" placeholder="Min 4 characters" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
               </div>
               <div>
-                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Confirm New Passcode *</label>
-                <input type="password" name="confirm_pass" autocomplete="new-password" placeholder="Repeat new passcode" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Confirm New Password *</label>
+                <input type="password" name="confirm_pass" autocomplete="new-password" placeholder="Repeat new password" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
               </div>
               <div>
-                <button type="submit" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">Update Passcode</button>
+                <button type="submit" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">Update Password</button>
               </div>
             </form>
             <div id="admin-change-pass-error" class="kanike-field-error" role="alert" aria-live="polite"></div>
@@ -652,7 +652,7 @@
                 <input type="text" name="m_user" placeholder="e.g. member2" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
               </div>
               <div>
-                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Passcode *</label>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Password *</label>
                 <input type="text" name="m_pass" placeholder="Min 4 chars" required style="width:100%; padding:8px 10px; border:1px solid var(--border-gold-strong); border-radius:var(--radius-sm);" />
               </div>
               <div>
@@ -724,11 +724,11 @@
     <div class="footer-divider"></div>
     <div class="footer-bottom">
       <p>© <span class="footer-year"></span> Aadi Malaraya Daivasthana, Malarabeedu. All rights reserved.</p>
-      <div class="footer-bottom-links"><a href="contact.html">Contact</a> · <a href="admin.html">Admin Portal</a></div>
+      <div class="footer-bottom-links"><a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a> · <a href="contact.html" data-en="Contact" data-kn="ಸಂಪರ್ಕ" data-hi="संपर्क">Contact</a></div>
     </div>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="../js/main.js?v=53"></script>
+  <script src="../js/main.js?v=55"></script>
 </body>
 </html>

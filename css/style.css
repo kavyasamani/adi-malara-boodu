@@ -115,6 +115,18 @@ a:hover {
   color: var(--gold-deep);
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 2.5px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
 ul {
   list-style: none;
 }
@@ -564,7 +576,8 @@ p:last-child {
   transition: background var(--transition), color var(--transition);
 }
 
-.lang-option:hover {
+.lang-option:hover,
+.lang-option:focus-visible {
   background: rgba(201, 158, 44, 0.16);
   color: var(--gold-light);
 }
@@ -602,7 +615,9 @@ p:last-child {
   z-index: 1001;
 }
 
-.nav-item:hover .dropdown-menu {
+.nav-item:hover .dropdown-menu,
+.nav-item:focus-within .dropdown-menu,
+.nav-item.open .dropdown-menu {
   opacity: 1;
   visibility: visible;
   top: calc(100% + 4px);
@@ -618,7 +633,8 @@ p:last-child {
   transition: all var(--transition);
 }
 
-.dropdown-item:hover {
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
   color: var(--gold-light);
   background: rgba(201, 158, 44, 0.14);
   padding-left: 24px;
@@ -2188,7 +2204,6 @@ p:last-child {
 .footer {
   background: linear-gradient(180deg, var(--brown-deep) 0%, #140305 100%);
   border-top: 3px solid var(--gold-primary);
-  padding-bottom: 72px;
 }
 
 .footer-top {
@@ -2330,7 +2345,7 @@ p:last-child {
 }
 
 .footer-bottom {
-  padding: 18px 24px 24px;
+  padding: 18px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2609,10 +2624,6 @@ p:last-child {
 
   .occasion-item::before {
     left: -30px;
-  }
-
-  .footer {
-    padding-bottom: 64px;
   }
 
   .footer-bottom {

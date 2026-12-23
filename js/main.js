@@ -111,10 +111,56 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (langMenuBtn && langSwitcher) {
+    const langDropdown = langSwitcher.querySelector('.lang-dropdown');
     langMenuBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = langSwitcher.classList.toggle('open');
       langMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    langMenuBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        langSwitcher.classList.add('open');
+        langMenuBtn.setAttribute('aria-expanded', 'true');
+        const firstOpt = langSwitcher.querySelector('.lang-option');
+        if (firstOpt) firstOpt.focus();
+      } else if (e.key === 'Escape' && langSwitcher.classList.contains('open')) {
+        langSwitcher.classList.remove('open');
+        langMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    if (langDropdown) {
+      langDropdown.addEventListener('keydown', (e) => {
+        const opts = Array.from(langDropdown.querySelectorAll('.lang-option'));
+        const idx = opts.indexOf(document.activeElement);
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          langSwitcher.classList.remove('open');
+          langMenuBtn.setAttribute('aria-expanded', 'false');
+          langMenuBtn.focus();
+        } else if (e.key === 'ArrowDown' && opts.length) {
+          e.preventDefault();
+          opts[(idx + 1) % opts.length].focus();
+        } else if (e.key === 'ArrowUp' && opts.length) {
+          e.preventDefault();
+          opts[(idx - 1 + opts.length) % opts.length].focus();
+        } else if (e.key === 'Home' && opts.length) {
+          e.preventDefault();
+          opts[0].focus();
+        } else if (e.key === 'End' && opts.length) {
+          e.preventDefault();
+          opts[opts.length - 1].focus();
+        }
+      });
+    }
+
+    langSwitcher.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !langSwitcher.contains(e.relatedTarget)) {
+        langSwitcher.classList.remove('open');
+        langMenuBtn.setAttribute('aria-expanded', 'false');
+      }
     });
 
     document.addEventListener('click', (e) => {
@@ -132,6 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (langSwitcher && langMenuBtn) {
         langSwitcher.classList.remove('open');
         langMenuBtn.setAttribute('aria-expanded', 'false');
+        if (document.activeElement === opt) langMenuBtn.focus();
       }
     });
   });
@@ -230,6 +277,23 @@ document.addEventListener('DOMContentLoaded', function () {
         if (willOpen) item.classList.add('open');
       }
     });
+    link.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        item.classList.add('open');
+        const firstSub = item.querySelector('.dropdown-item');
+        if (firstSub) firstSub.focus();
+      } else if (e.key === 'Escape') {
+        item.classList.remove('open');
+        link.blur();
+      }
+    });
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        item.classList.remove('open');
+        link.focus();
+      }
+    });
   });
 
   if (navMenu) {
@@ -243,6 +307,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu && navMenu.classList.contains('open')) {
+      closeNav();
+      if (navToggle) navToggle.focus();
+    }
+  });
 
   window.addEventListener('resize', () => {
     if (window.innerWidth > 960 && navMenu && navMenu.classList.contains('open')) {
@@ -452,25 +523,44 @@ document.addEventListener('DOMContentLoaded', function () {
   const lightboxImg = document.querySelector('.lightbox img');
   const lightboxCaption = document.querySelector('.lightbox-caption');
   const lightboxClose = document.querySelector('.lightbox-close');
+  let lastFocusedBeforeLightbox = null;
+
+  function makeMediaCardsFocusable(root) {
+    (root || document).querySelectorAll('.gallery-item[data-src], .masonry-item[data-src], .jeern-img-item[data-src], .admin-photo-thumb[data-src]').forEach(el => {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+      if (!el.hasAttribute('aria-label')) {
+        const cap = el.getAttribute('data-caption-' + getSavedLang()) || el.getAttribute('data-caption-en') || el.dataset.caption || 'View image preview';
+        el.setAttribute('aria-label', cap);
+      }
+    });
+  }
+  makeMediaCardsFocusable(document);
 
   function openLightbox(src, caption) {
     if (!lightbox || !src) return;
+    lastFocusedBeforeLightbox = document.activeElement;
     if (lightboxImg) lightboxImg.src = src;
     if (lightboxCaption) lightboxCaption.textContent = caption || '';
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';
+    if (lightboxClose) setTimeout(() => lightboxClose.focus(), 40);
   }
 
   function closeLightbox() {
-    if (!lightbox) return;
+    if (!lightbox || !lightbox.classList.contains('active')) return;
     lightbox.classList.remove('active');
     document.body.style.overflow = '';
+    if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === 'function') {
+      lastFocusedBeforeLightbox.focus();
+      lastFocusedBeforeLightbox = null;
+    }
   }
 
   if (lightbox) {
     document.addEventListener('click', (e) => {
       if (e.target.closest('.gallery-user-remove')) return;
-      const item = e.target.closest('.gallery-item[data-src], .masonry-item[data-src], .jeern-img-item[data-src]');
+      const item = e.target.closest('.gallery-item[data-src], .masonry-item[data-src], .jeern-img-item[data-src], .admin-photo-thumb[data-src]');
       if (!item) return;
       const activeLang = getSavedLang();
       const cap =
@@ -481,14 +571,67 @@ document.addEventListener('DOMContentLoaded', function () {
       openLightbox(item.dataset.src, cap);
     });
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target.closest('.gallery-user-remove')) return;
+        const item = e.target.closest('.gallery-item[data-src], .masonry-item[data-src], .jeern-img-item[data-src], .admin-photo-thumb[data-src]');
+        if (item) {
+          e.preventDefault();
+          item.click();
+          return;
+        }
+      }
+      if (e.key === 'Escape') closeLightbox();
+    });
+
     if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
   }
+
+  /* Universal Keyboard Support: Tab, Enter/Space on custom dropzone, Arrow keys in tab/filter bars, Ctrl+Enter in textareas */
+  document.querySelectorAll('.gallery-dropzone').forEach(dz => {
+    if (!dz.hasAttribute('tabindex')) dz.setAttribute('tabindex', '0');
+    if (!dz.hasAttribute('role')) dz.setAttribute('role', 'button');
+    dz.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const forId = dz.getAttribute('for');
+        const fileEl = forId ? document.getElementById(forId) : dz.querySelector('input[type="file"]');
+        if (fileEl) fileEl.click();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const tabBtn = e.target.closest('.gallery-tab, .filter-btn, .exp-filter-btn, .admin-tab-btn, .admin-subfilter');
+    if (tabBtn && (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End')) {
+      const container = tabBtn.parentElement;
+      if (!container) return;
+      const peers = Array.from(container.querySelectorAll('button:not([disabled])')).filter(b => b.offsetParent !== null);
+      const idx = peers.indexOf(tabBtn);
+      if (idx === -1 || !peers.length) return;
+      e.preventDefault();
+      let nextIdx = idx;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % peers.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + peers.length) % peers.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = peers.length - 1;
+      peers[nextIdx].focus();
+      peers[nextIdx].click();
+      return;
+    }
+
+    if (e.target && e.target.tagName === 'TEXTAREA' && (e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      const form = e.target.closest('form');
+      if (form) {
+        e.preventDefault();
+        if (typeof form.requestSubmit === 'function') form.requestSubmit();
+        else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
+    }
+  });
 
   /* =========================================
      PROGRESS BAR ANIMATION
@@ -1496,6 +1639,8 @@ document.addEventListener('DOMContentLoaded', function () {
       fabIconEl.className = isOpen ? 'fas fa-times' : 'fas fa-comments';
       if (isOpen) {
         setTimeout(() => inputEl.focus(), 120);
+      } else if (win.contains(document.activeElement)) {
+        fab.focus();
       }
     }
 
@@ -2691,6 +2836,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
       const card = document.createElement('div');
       card.className = 'masonry-item user-uploaded-photo';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', fullCaption);
       card.dataset.cat = cat;
       card.dataset.src = photo.dataUrl;
       card.dataset.photoId = photo.id;
@@ -2935,14 +3083,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     async function ensureDefaultMembers() {
       let list = readStore(KEYS.members);
+      const credMigrated = localStorage.getItem('adi_malara_admin_cred_v2') === '1';
       if (!list.length) {
         list = [
           {
             id: 'MEM-ADMIN-1',
-            username: 'admin',
+            username: 'ADMIN',
             name: 'Daivasthana Admin',
             role: 'admin',
-            passHash: await hashPasscode('amb@admin2026'),
+            passHash: await hashPasscode('malar@2026'),
             protected: true
           },
           {
@@ -2955,6 +3104,29 @@ document.addEventListener('DOMContentLoaded', function () {
           }
         ];
         writeStore(KEYS.members, list);
+        localStorage.setItem('adi_malara_admin_cred_v2', '1');
+      } else if (!credMigrated) {
+        const newHash = await hashPasscode('malar@2026');
+        let foundAdmin = false;
+        list = list.map(m => {
+          if (m.id === 'MEM-ADMIN-1' || (m.username && m.username.toLowerCase() === 'admin')) {
+            foundAdmin = true;
+            return { ...m, username: 'ADMIN', passHash: newHash, protected: true };
+          }
+          return m;
+        });
+        if (!foundAdmin) {
+          list.unshift({
+            id: 'MEM-ADMIN-1',
+            username: 'ADMIN',
+            name: 'Daivasthana Admin',
+            role: 'admin',
+            passHash: newHash,
+            protected: true
+          });
+        }
+        writeStore(KEYS.members, list);
+        localStorage.setItem('adi_malara_admin_cred_v2', '1');
       }
       return list;
     }
@@ -3057,6 +3229,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const thumb = document.createElement('div');
         thumb.className = 'admin-photo-thumb masonry-item';
+        thumb.setAttribute('tabindex', '0');
+        thumb.setAttribute('role', 'button');
+        thumb.setAttribute('aria-label', photo.caption || 'View uploaded photo');
         thumb.dataset.src = photo.dataUrl;
         thumb.setAttribute('data-caption-en', photo.caption || 'Devotee Photo');
         const img = document.createElement('img');
@@ -3564,15 +3739,15 @@ document.addEventListener('DOMContentLoaded', function () {
         const curOk = me ? await verifyPasscode(curPass, me.passHash) : false;
 
         if (!curOk) {
-          if (changePassErr) { changePassErr.textContent = 'Current passcode is incorrect.'; changePassErr.classList.add('visible'); }
+          if (changePassErr) { changePassErr.textContent = 'Current password is incorrect.'; changePassErr.classList.add('visible'); }
           return;
         }
         if (newPass.length < 4) {
-          if (changePassErr) { changePassErr.textContent = 'New passcode must be at least 4 characters.'; changePassErr.classList.add('visible'); }
+          if (changePassErr) { changePassErr.textContent = 'New password must be at least 4 characters.'; changePassErr.classList.add('visible'); }
           return;
         }
         if (newPass !== confirmPass) {
-          if (changePassErr) { changePassErr.textContent = 'New passcode and confirmation do not match.'; changePassErr.classList.add('visible'); }
+          if (changePassErr) { changePassErr.textContent = 'New password and confirmation do not match.'; changePassErr.classList.add('visible'); }
           return;
         }
 
@@ -3581,7 +3756,7 @@ document.addEventListener('DOMContentLoaded', function () {
         writeStore(KEYS.members, updated);
         changePassForm.reset();
         if (changePassStatus) {
-          changePassStatus.textContent = 'Passcode updated successfully! Use your new passcode next time you sign in.';
+          changePassStatus.textContent = 'Password updated successfully! Use your new password next time you sign in.';
           changePassStatus.classList.add('visible');
         }
       });
@@ -3629,7 +3804,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!ok) {
           if (loginErrorEl) {
-            loginErrorEl.textContent = 'Invalid Member ID or Passcode. Please clear any autofilled text and enter your assigned credentials.';
+            loginErrorEl.textContent = 'Invalid Member ID or Password. Please clear any autofilled text and enter your assigned credentials.';
             loginErrorEl.classList.add('visible');
           }
           return;
