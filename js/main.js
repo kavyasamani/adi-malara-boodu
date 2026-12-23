@@ -1,5 +1,5 @@
 /**
- * ADI MALARA BOODU – ADI MALARAYA DAIVASTHANA
+ * AADI MALARA BOODU – AADI MALARAYA DAIVASTHANA
  * Main JavaScript (English / Kannada / Hindi Switcher, Navigation, Lightbox, Darshan Status)
  */
 
@@ -598,7 +598,7 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.setItem('adi_malara_inquiries', JSON.stringify(listQ.slice(0, 50)));
       } catch (storageErr) { /* ignore storage limits */ }
 
-      const subject = `Adi Malara Boodu Inquiry (${qryRefId}) - ${typeVal}`;
+      const subject = `Aadi Malara Boodu Inquiry (${qryRefId}) - ${typeVal}`;
       const bodyText = `Name: ${nameVal}\nPhone / WhatsApp: ${phoneVal}\nVisitor Email: ${emailVal}\nInquiry Type: ${typeVal}\n\nMessage:\n${msgVal}`;
       const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ADMIN_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
       const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
@@ -769,7 +769,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* =========================================
      GOOGLE MAPS DISTANCE & AUTO-DIRECTIONS
-     Destination: Adi Malara Boodu (Malaraya Aadisthana, Salethoor 574323)
+     Destination: Aadi Malara Boodu (Malaraya Aadisthana, Salethoor 574323)
      ========================================= */
   const DEST_LAT = 12.763126;
   const DEST_LNG = 75.006875;
@@ -848,7 +848,7 @@ document.addEventListener('DOMContentLoaded', function () {
             ? `ಗೂಗಲ್ ನಕ್ಷೆಯಲ್ಲಿ "${query}" ನಿಂದ ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು ದಿಕ್ಕುಗಳನ್ನು ತೆರೆಯಲಾಗಿದೆ.`
             : lang === 'hi'
             ? `गूगल मैप्स में "${query}" से मलारबीडु, सालेत्तूर का मार्ग खोल दिया गया है।`
-            : `Opened Google Maps directions from "${query}" to Adi Malara Boodu, Salethoor.`
+            : `Opened Google Maps directions from "${query}" to Aadi Malara Boodu, Salethoor.`
         );
       }
     } catch (e) {
@@ -857,7 +857,7 @@ document.addEventListener('DOMContentLoaded', function () {
           ? `ಗೂಗಲ್ ನಕ್ಷೆಯಲ್ಲಿ "${query}" ನಿಂದ ದಿಕ್ಕುಗಳನ್ನು ತೆರೆಯಲಾಗಿದೆ.`
           : lang === 'hi'
           ? `गूगल मैप्स में "${query}" से मार्ग खोल दिया गया है।`
-          : `Opened Google Maps directions from "${query}" to Adi Malara Boodu, Salethoor.`
+          : `Opened Google Maps directions from "${query}" to Aadi Malara Boodu, Salethoor.`
       );
     }
   }
@@ -933,13 +933,13 @@ document.addEventListener('DOMContentLoaded', function () {
     en: {
       fabLabel: 'Ask Temple Guide',
       title: 'Daivasthana Guide',
-      subtitle: 'Adi Malara Boodu Assistant',
+      subtitle: 'Aadi Malara Boodu Assistant',
       placeholder: 'Ask about timings, location, seva...',
       sendLabel: 'Send message',
       resetLabel: 'Reset chat',
       closeLabel: 'Close chat',
       welcome: [
-        'Namaskara! Welcome to Sri Adi Malara Boodu – Adi Malaraya Daivasthana, Malarabeedu, Salethoor.',
+        'Namaskara! Welcome to Sri Aadi Malara Boodu – Aadi Malaraya Daivasthana, Malarabeedu, Salethoor.',
         'How can I assist you today? You can ask about Tuesday Darshan & Pooja timings, directions, Sevas, Jeernoddhara updates, or annual Kola & Nema.'
       ],
       chips: [
@@ -953,7 +953,7 @@ document.addEventListener('DOMContentLoaded', function () {
         { query: 'Contact administration', label: '✉️ Contact' }
       ],
       fallback: [
-        'I can help you with information about Adi Malaraya Daivasthana — including Tuesday Pooja timings, directions to Salethoor, Sevas, Jeernoddhara updates, annual Kola/Nema, and administration contact.',
+        'I can help you with information about Aadi Malaraya Daivasthana — including Tuesday Pooja timings, directions to Salethoor, Sevas, Jeernoddhara updates, annual Kola/Nema, and administration contact.',
         'Try tapping one of the quick topics below, or reach out via our Contact page for specific inquiries.'
       ]
     },
@@ -1076,7 +1076,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ? 'ವಿಳಾಸ: ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು (ಮಲರಾಯ ಆದಿಸ್ಥಾನ), ಯೆನ್ಮೂರು, ಮಲಾರಬೀಡು, ಸಾಲೆತ್ತೂರು, ಬಂಟ್ವಾಳ ತಾಲೂಕು, ದಕ್ಷಿಣ ಕನ್ನಡ, ಕರ್ನಾಟಕ 574323.'
         : lang === 'hi'
         ? 'पता: श्री आदि मलार बूड़ू (मलराय आदिस्थान), येनमूर, मलारबीडु, सालेत्तूर, बंटवाल, दक्षिण कन्नड़, कर्नाटक 574323।'
-        : 'Address: Adi Malara Boodu (Malaraya Aadisthana), Yenmoor, Malarabeedu, Salethoor, Bantwal Taluk, Dakshina Kannada, Karnataka 574323.';
+        : 'Address: Aadi Malara Boodu (Malaraya Aadisthana), Yenmoor, Malarabeedu, Salethoor, Bantwal Taluk, Dakshina Kannada, Karnataka 574323.';
       const p2 = lang === 'kn'
         ? 'ಸಂಪರ್ಕ ಪುಟದಲ್ಲಿ ನಿಮ್ಮ ಊರನ್ನು ನಮೂದಿಸಿ ಅಂದಾಜು ರಸ್ತೆ ದೂರವನ್ನು ನೋಡಬಹುದು ಅಥವಾ ನೇರವಾಗಿ ಗೂಗಲ್ ನಕ್ಷೆ ತೆರೆಯಬಹುದು.'
         : lang === 'hi'
@@ -1174,12 +1174,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Annual Occasions / Kola / Nema / Paichil Nema / Festivals
-    if (hasAny(['paichil', 'kola', 'nema', 'festival', 'occasion', 'event', 'utsava', 'navratri', 'annasantarpana', 'december', '31', 'bhandara', 'uliyathadda', 'ಪೈಚಿಲ್', 'ಕೋಲ', 'ನೇಮ', 'ಉತ್ಸವ', 'ಹಬ್ಬ', 'ನವರಾತ್ರಿ', 'ಭಂಡಾರ', 'ಅನ್ನಸಂತರ್ಪಣೆ', 'पैचिल', 'कोला', 'नेमा', 'उत्सव', 'पर्व', 'त्योहार', 'दिसंबर'])) {
+    if (hasAny(['paichil', 'kola', 'nema', 'festival', 'occasion', 'event', 'utsava', 'navratri', 'annasantarpana', 'december', '31', 'bhandara', 'uliyathadka', 'uliyathadda', 'ಪೈಚಿಲ್', 'ಕೋಲ', 'ನೇಮ', 'ಉತ್ಸವ', 'ಹಬ್ಬ', 'ನವರಾತ್ರಿ', 'ಭಂಡಾರ', 'ಅನ್ನಸಂತರ್ಪಣೆ', 'पैचिल', 'कोला', 'नेमा', 'उत्सव', 'पर्व', 'त्योहार', 'दिसंबर'])) {
       const p1 = lang === 'kn'
-        ? 'ಮುಂಬರುವ ಮಹೋತ್ಸವ: ಕಾಲಾವಧಿ ಪೈಚಿಲ್ ನೇಮ — ದಿನಾಂಕ 31-12-2026ನೇ ಗುರುವಾರ, ಮಲಾರಬೀಡಿನ ಉಳಿಯತ್ತಡ್ಡದಲ್ಲಿ (ಶ್ರೀ ಆದಿ ಮಲರಾಯ ಕ್ಷೇತ್ರಾಭಿವೃದ್ಧಿ ಪ್ರತಿಷ್ಠಾನ (ರಿ.) ವತಿಯಿಂದ, ಬ್ರಹ್ಮಶ್ರೀ ಪದ್ಮನಾಭ ತಂತ್ರಿಗಳ ನಿರ್ದೇಶನದಲ್ಲಿ).'
+        ? 'ಮುಂಬರುವ ಮಹೋತ್ಸವ: ಕಾಲಾವಧಿ ಪೈಚಿಲ್ ನೇಮ — ದಿನಾಂಕ 31-12-2026ನೇ ಗುರುವಾರ, ಮಲಾರಬೀಡಿನ ಉಳಿಯತ್ತಡ್ಕದಲ್ಲಿ (ಶ್ರೀ ಆದಿ ಮಲರಾಯ ಕ್ಷೇತ್ರಾಭಿವೃದ್ಧಿ ಪ್ರತಿಷ್ಠಾನ (ರಿ.) ವತಿಯಿಂದ, ಬ್ರಹ್ಮಶ್ರೀ ಪದ್ಮನಾಭ ತಂತ್ರಿಗಳ ನಿರ್ದೇಶನದಲ್ಲಿ).'
         : lang === 'hi'
-        ? 'आगामी महोत्सव: कालावाधि पैचिल नेमा — गुरुवार, 31 दिसंबर 2026 को मलारबीडु के उलियत्तड्डा में (ब्रह्मश्री पद्मनाभ तंत्री जी के मार्गदर्शन में)।'
-        : 'Upcoming Event: Kalavadhi Paichil Nema on Thursday, 31 December 2026 (Dhanu Masa Day 15) at Uliyathadda, Malarabeedu, Salethoor (guided by Brahmashri Padmanabha Tantri).';
+        ? 'आगामी महोत्सव: कालावाधि पैचिल नेमा — गुरुवार, 31 दिसंबर 2026 को मलारबीडु के उलियत्तड्का में (ब्रह्मश्री पद्मनाभ तंत्री जी के मार्गदर्शन में)।'
+        : 'Upcoming Event: Kalavadhi Paichil Nema on Thursday, 31 December 2026 (Dhanu Masa Day 15) at Uliyathadka, Malarabeedu, Salethoor (guided by Brahmashri Padmanabha Tantri).';
       const p2 = lang === 'kn'
         ? 'ಕಾರ್ಯಕ್ರಮ: ಬೆಳಿಗ್ಗೆ 5:30 ಭಂಡಾರ ಹೊರಡುವಿಕೆ (ಮಲಾರಬೀಡು ಮತ್ತು ದೈಲ ಸ್ಥಾನ) | ಬೆಳಿಗ್ಗೆ 11:30 ಶ್ರೀ ಮಲರಾಯ ದೈವದ ನೇಮ, ಪ್ರಸಾದ ಮತ್ತು ಅನ್ನಸಂತರ್ಪಣೆ | ಮಧ್ಯಾಹ್ನ 3:00 ಶ್ರೀ ಪಿಲಿಚಾಮುಂಡಿ ದೈವದ ನೇಮ | ಸಂಜೆ 7:00 ಶ್ರೀ ಧೂಮಾವತಿ ಬಂಟ ದೈವದ ನೇಮ | ರಾತ್ರಿ 10:00 ಭಂಡಾರ ನಿರ್ಗಮನ.'
         : lang === 'hi'
@@ -1196,12 +1196,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // History / Heritage / Daiva / Tulunadu
-    if (hasAny(['history', 'heritage', 'daiva', 'malaraya', 'tulunadu', 'tulu', 'malara', 'boodu', 'tradition', 'about', 'ಇತಿಹಾಸ', 'ಪರಂಪರೆ', 'ದೈವ', 'ತುಳುನಾಡು', 'इतिहास', 'विरासत', 'दैव', 'तुलुनाडु', 'परंपरा'])) {
+    if (hasAny(['history', 'heritage', 'daiva', 'malaraya', 'aadi', 'tulunadu', 'tulu', 'malara', 'boodu', 'tradition', 'about', 'ಇತಿಹಾಸ', 'ಪರಂಪರೆ', 'ದೈವ', 'ತುಳುನಾಡು', 'इतिहास', 'विरासत', 'दैव', 'तुलुनाडु', 'परंपरा'])) {
       const p1 = lang === 'kn'
         ? 'ಶ್ರೀ ಆದಿ ಮಲಾರ ಬೂಡು ತುಳುನಾಡಿನ ಸಾಲೆತ್ತೂರು ಗ್ರಾಮದ ಮಲಾರಬೀಡಿನಲ್ಲಿರುವ ಪ್ರಾಚೀನ ಶ್ರೀ ಆದಿ ಮಲರಾಯ ದೈವಸ್ಥಾನವಾಗಿದೆ. ಇದು ತಲೆತಲಾಂತರಗಳಿಂದ ತುಳು ದೈವಾರಾಧನೆ, ಕೋಲ ಮತ್ತು ನೇಮ ಪರಂಪರೆಯನ್ನು ಸಂರಕ್ಷಿಸುತ್ತಿದೆ.'
         : lang === 'hi'
         ? 'श्री आदि मलार बूड़ू तुलुनाडु के सालेत्तूर ग्राम के मलारबीडु में स्थित प्राचीन श्री आदि मलराय दैवस्थान है, जो पीढ़ियों से तुलु दैवाराधना, कोला और नेमा की पवित्र परंपरा को संजोए हुए है।'
-        : 'Adi Malara Boodu is the ancient sacred seat of Adi Malaraya Daiva in Malarabeedu, Salethoor, Tulunadu — preserving generations of traditional Tulu Daiva worship, Paddanas, Kola, and Nema.';
+        : 'Aadi Malara Boodu is the ancient sacred seat of Aadi Malaraya Daiva in Malarabeedu, Salethoor, Tulunadu — preserving generations of traditional Tulu Daiva worship, Paddanas, Kola, and Nema.';
 
       return {
         paragraphs: [p1],
@@ -1475,11 +1475,11 @@ document.addEventListener('DOMContentLoaded', function () {
   const KANIKE_CONFIG = {
     // Administration: official/test UPI, WhatsApp & bank details
     upiId: 'kavyasamani17-1@okhdfcbank',
-    payeeName: 'Adi Malara Boodu',
+    payeeName: 'Aadi Malara Boodu',
     qrImagePath: '../images/kanike-qr.png?v=2',
     adminWhatsApp: '', // e.g. '9198XXXXXXXX' (country code + 10 digits) for 1-tap Admin WhatsApp approval
     emailWebhookUrl: '', // Optional Google Apps Script Web App URL to auto-email official receipt upon Admin approval
-    accountName: 'Sri Adi Malara Boodu – Adi Malaraya Daivasthana',
+    accountName: 'Sri Aadi Malara Boodu – Aadi Malaraya Daivasthana',
     bankBranch: '',   // e.g. 'State Bank of India, Salethoor Branch'
     accountNo: '',    // e.g. 'XXXXXXXXXXXX'
     ifsc: ''          // e.g. 'SBIN0000000'
@@ -1516,7 +1516,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <body>
   <div class="card">
     <div class="head">
-      <h1>Sri Adi Malara Boodu – Adi Malaraya Daivasthana</h1>
+      <h1>Sri Aadi Malara Boodu – Aadi Malaraya Daivasthana</h1>
       <p>Malarabeedu, Salethoor, Bantwal, Karnataka 574323 · E-Kanike Devotee Acknowledgement</p>
     </div>
     <table class="grid">
@@ -1555,11 +1555,11 @@ document.addEventListener('DOMContentLoaded', function () {
       doc.setTextColor(243, 226, 169);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(15);
-      doc.text('SRI ADI MALARA BOODU', 105, 26, { align: 'center' });
+      doc.text('SRI AADI MALARA BOODU', 105, 26, { align: 'center' });
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
       doc.setTextColor(252, 249, 242);
-      doc.text('Adi Malaraya Daivasthana · Malarabeedu, Salethoor, Karnataka 574323', 105, 33, { align: 'center' });
+      doc.text('Aadi Malaraya Daivasthana · Malarabeedu, Salethoor, Karnataka 574323', 105, 33, { align: 'center' });
       doc.setTextColor(223, 190, 130);
       doc.setFontSize(9);
       doc.text('E-KANIKE DEVOTEE ACKNOWLEDGEMENT RECEIPT', 105, 40, { align: 'center' });
@@ -1675,7 +1675,7 @@ document.addEventListener('DOMContentLoaded', function () {
         qrBox.innerHTML = '';
         const img = document.createElement('img');
         img.src = KANIKE_CONFIG.qrImagePath;
-        img.alt = 'Official Adi Malara Boodu UPI QR Code';
+        img.alt = 'Official Aadi Malara Boodu UPI QR Code';
         qrBox.appendChild(img);
         return;
       }
@@ -1827,7 +1827,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function buildAdminWhatsAppUrl(rec) {
       const approvalUrl = buildApprovalUrl(rec);
       const text =
-        `*Adi Malara Boodu – E-Kanike Verification Request*\n` +
+        `*Aadi Malara Boodu – E-Kanike Verification Request*\n` +
         `Ref ID: ${rec.refId}\n` +
         `Devotee: ${rec.name}\n` +
         `Contact: ${rec.contact}\n` +
@@ -2004,10 +2004,10 @@ document.addEventListener('DOMContentLoaded', function () {
       actions.appendChild(dlBtn);
 
       if (isValidEmail(rec.contact)) {
-        const mailSub = `Adi Malara Boodu – Official E-Kanike Receipt (${rec.refId})`;
+        const mailSub = `Aadi Malara Boodu – Official E-Kanike Receipt (${rec.refId})`;
         const mailBody =
           `Namaskara ${rec.name},\n\n` +
-          `Your E-Kanike offering to Sri Adi Malara Boodu – Adi Malaraya Daivasthana has been verified and approved by Administration.\n\n` +
+          `Your E-Kanike offering to Sri Aadi Malara Boodu – Aadi Malaraya Daivasthana has been verified and approved by Administration.\n\n` +
           `Reference ID: ${rec.refId}\n` +
           `Date: ${rec.dateStr}\n` +
           `Purpose: ${rec.purpose}\n` +
@@ -2015,7 +2015,7 @@ document.addEventListener('DOMContentLoaded', function () {
           `Payment Mode: ${rec.mode}\n` +
           `UTR / Ref: ${rec.utr}\n` +
           `Status: APPROVED BY DAIVASTHANA ADMINISTRATION\n\n` +
-          `May Sri Adi Malaraya Daiva bless you and your family.`;
+          `May Sri Aadi Malaraya Daiva bless you and your family.`;
         const emailBtn = document.createElement('a');
         emailBtn.className = 'btn btn-gold';
         emailBtn.style.padding = '8px 16px';
@@ -2028,7 +2028,7 @@ document.addEventListener('DOMContentLoaded', function () {
       } else if (isValidPhone(rec.contact)) {
         const digits = rec.contact.replace(/[^\d]/g, '');
         const devoteePhone = digits.length === 10 ? `91${digits}` : digits;
-        const confirmMsg = `Namaskara ${rec.name},\n\nYour E-Kanike offering of Rs. ${rec.amount} (Ref: ${rec.refId}, UTR: ${rec.utr}) for ${rec.purpose} at Sri Adi Malara Boodu has been verified & approved. Thank you!`;
+        const confirmMsg = `Namaskara ${rec.name},\n\nYour E-Kanike offering of Rs. ${rec.amount} (Ref: ${rec.refId}, UTR: ${rec.utr}) for ${rec.purpose} at Sri Aadi Malara Boodu has been verified & approved. Thank you!`;
         const devoteeWa = document.createElement('a');
         devoteeWa.className = 'btn btn-gold';
         devoteeWa.style.padding = '8px 16px';
@@ -2492,7 +2492,7 @@ document.addEventListener('DOMContentLoaded', function () {
         applyFilter(currentFilter);
 
         if (statusEl) {
-          const mailSubject = `Adi Malara Boodu Experience - ${exp.name}`;
+          const mailSubject = `Aadi Malara Boodu Experience - ${exp.name}`;
           const mailBody = `Name: ${exp.name}\n\nExperience:\n${exp.message}`;
           const mailHref = `mailto:kavyasamani1@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
           statusEl.innerHTML = '';
@@ -3158,8 +3158,8 @@ document.addEventListener('DOMContentLoaded', function () {
           actions.appendChild(pdfBtn);
 
           if (isValidEmail(rec.contact)) {
-            const mailSub = `Adi Malara Boodu – Official E-Kanike Receipt (${rec.refId})`;
-            const mailBody = `Namaskara ${rec.name},\n\nYour E-Kanike offering of Rs. ${rec.amount} (Ref: ${rec.refId}, UTR: ${rec.utr}) for ${rec.purpose} has been verified and approved by Administration.\n\nMay Sri Adi Malaraya Daiva bless you and your family.`;
+            const mailSub = `Aadi Malara Boodu – Official E-Kanike Receipt (${rec.refId})`;
+            const mailBody = `Namaskara ${rec.name},\n\nYour E-Kanike offering of Rs. ${rec.amount} (Ref: ${rec.refId}, UTR: ${rec.utr}) for ${rec.purpose} has been verified and approved by Administration.\n\nMay Sri Aadi Malaraya Daiva bless you and your family.`;
             const mailA = document.createElement('a');
             mailA.className = 'admin-btn-neutral';
             mailA.target = '_blank';
@@ -3170,7 +3170,7 @@ document.addEventListener('DOMContentLoaded', function () {
           } else if (isValidPhone(rec.contact)) {
             const digits = rec.contact.replace(/[^\d]/g, '');
             const waPhone = digits.length === 10 ? `91${digits}` : digits;
-            const waMsg = `Namaskara ${rec.name}, your E-Kanike offering of Rs. ${rec.amount} (Ref: ${rec.refId}, UTR: ${rec.utr}) at Sri Adi Malara Boodu has been verified & approved. Thank you!`;
+            const waMsg = `Namaskara ${rec.name}, your E-Kanike offering of Rs. ${rec.amount} (Ref: ${rec.refId}, UTR: ${rec.utr}) at Sri Aadi Malara Boodu has been verified & approved. Thank you!`;
             const waA = document.createElement('a');
             waA.className = 'admin-btn-neutral';
             waA.target = '_blank';
@@ -3287,10 +3287,10 @@ document.addEventListener('DOMContentLoaded', function () {
           mailA.className = 'admin-btn-neutral';
           mailA.target = '_blank';
           mailA.rel = 'noopener noreferrer';
-          const mailSub = `Re: Adi Malara Boodu – ${qry.inquiry_type || 'Inquiry'} (${qry.id || ''})`;
+          const mailSub = `Re: Aadi Malara Boodu – ${qry.inquiry_type || 'Inquiry'} (${qry.id || ''})`;
           const mailBody = status === 'approved'
-            ? `Namaskara ${qry.name},\n\nYour inquiry (${qry.id || ''}) regarding ${qry.inquiry_type || 'Daivasthana'} has been reviewed and approved by Adi Malara Boodu Administration.\n\nMay Sri Adi Malaraya Daiva bless you and your family.`
-            : `Namaskara ${qry.name},\n\nRegarding your inquiry (${qry.id || ''}) at Sri Adi Malara Boodu:`;
+            ? `Namaskara ${qry.name},\n\nYour inquiry (${qry.id || ''}) regarding ${qry.inquiry_type || 'Daivasthana'} has been reviewed and approved by Aadi Malara Boodu Administration.\n\nMay Sri Aadi Malaraya Daiva bless you and your family.`
+            : `Namaskara ${qry.name},\n\nRegarding your inquiry (${qry.id || ''}) at Sri Aadi Malara Boodu:`;
           mailA.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(qry.email)}&su=${encodeURIComponent(mailSub)}&body=${encodeURIComponent(mailBody)}`;
           mailA.innerHTML = '<i class="fas fa-envelope"></i> Reply Email';
           actions.appendChild(mailA);
@@ -3304,8 +3304,8 @@ document.addEventListener('DOMContentLoaded', function () {
           waA.target = '_blank';
           waA.rel = 'noopener noreferrer';
           const waText = status === 'approved'
-            ? `Namaskara ${qry.name}, your inquiry (${qry.id || ''}) for ${qry.inquiry_type || 'Daivasthana'} at Sri Adi Malara Boodu has been approved by Administration.`
-            : `Namaskara ${qry.name}, regarding your inquiry (${qry.id || ''}) at Sri Adi Malara Boodu:`;
+            ? `Namaskara ${qry.name}, your inquiry (${qry.id || ''}) for ${qry.inquiry_type || 'Daivasthana'} at Sri Aadi Malara Boodu has been approved by Administration.`
+            : `Namaskara ${qry.name}, regarding your inquiry (${qry.id || ''}) at Sri Aadi Malara Boodu:`;
           waA.href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`;
           waA.innerHTML = '<i class="fab fa-whatsapp"></i> Reply WhatsApp';
           actions.appendChild(waA);
