@@ -182,6 +182,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (navToggle) navToggle.classList.remove('open');
     if (navMenu) navMenu.classList.remove('open');
     if (navOverlay) navOverlay.classList.remove('active');
+    document.querySelectorAll('.nav-item.has-dropdown.open').forEach(el => el.classList.remove('open'));
     document.body.style.overflow = '';
   }
 
@@ -192,9 +193,29 @@ document.addEventListener('DOMContentLoaded', function () {
     link.addEventListener('click', (e) => {
       if (window.innerWidth <= 820) {
         e.preventDefault();
-        item.classList.toggle('open');
+        const willOpen = !item.classList.contains('open');
+        navItems.forEach(other => other.classList.remove('open'));
+        if (willOpen) item.classList.add('open');
       }
     });
+  });
+
+  if (navMenu) {
+    navMenu.querySelectorAll('a').forEach(a => {
+      const parentLi = a.closest('.nav-item.has-dropdown');
+      const isDropdownParent = parentLi && a.classList.contains('nav-link');
+      if (!isDropdownParent) {
+        a.addEventListener('click', () => {
+          if (window.innerWidth <= 820) closeNav();
+        });
+      }
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 820 && navMenu && navMenu.classList.contains('open')) {
+      closeNav();
+    }
   });
 
   function updateActiveNavLink() {
@@ -215,9 +236,25 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* =========================================
-     SCROLL REVEAL ANIMATION
+     SCROLL REVEAL & MOBILE VIDEO INLINE PLAYBACK
      ========================================= */
+  document.querySelectorAll('video').forEach(v => {
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+  });
+
   const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  function revealVisibleInViewport() {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    reveals.forEach(el => {
+      if (el.classList.contains('visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh + 80) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -226,9 +263,11 @@ document.addEventListener('DOMContentLoaded', function () {
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
 
     reveals.forEach(el => revealObserver.observe(el));
+    window.addEventListener('scroll', revealVisibleInViewport, { passive: true });
+    setTimeout(revealVisibleInViewport, 250);
   } else {
     reveals.forEach(el => el.classList.add('visible'));
   }

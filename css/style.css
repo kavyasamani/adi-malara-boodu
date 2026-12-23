@@ -73,6 +73,8 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   scroll-padding-top: 108px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -83,6 +85,7 @@ body {
   color: var(--cream);
   background-color: var(--maroon-deep);
   overflow-x: hidden;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -358,7 +361,7 @@ p:last-child {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 1000;
+  z-index: 1002;
   transition: all var(--transition);
 }
 
@@ -2425,7 +2428,7 @@ p:last-child {
   background: rgba(34, 5, 8, 0.97);
   backdrop-filter: blur(8px);
   border-top: 2px solid var(--gold-primary);
-  padding: 8px 6px;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
 }
 
 .mobile-bottom-actions {
@@ -2466,7 +2469,7 @@ p:last-child {
   :root { --section-pad: 52px; }
 
   body {
-    padding-bottom: 64px;
+    padding-bottom: 68px;
   }
 
   .mobile-bottom-bar {
@@ -2478,8 +2481,26 @@ p:last-child {
     right: 18px;
   }
 
+  .navbar-main {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(180deg, rgba(59, 5, 11, 0.99) 0%, rgba(34, 5, 8, 0.99) 100%);
+  }
+
+  .navbar-inner {
+    padding: 8px 14px;
+    gap: 0.6rem;
+  }
+
+  .brand-emblem {
+    width: 40px;
+    height: 40px;
+  }
+
   .nav-toggle {
     display: flex;
+    position: relative;
+    z-index: 1004;
   }
 
   .nav-menu {
@@ -2489,16 +2510,17 @@ p:last-child {
     width: 82%;
     max-width: 340px;
     height: 100vh;
+    height: 100dvh;
     background: linear-gradient(180deg, var(--maroon-deep), var(--brown-deep));
     flex-direction: column;
     align-items: flex-start;
-    padding: 96px 24px 32px;
+    padding: 88px 20px 96px;
     gap: 0.25rem;
     transition: right var(--transition);
     overflow-y: auto;
     border-left: 2px solid var(--gold-primary);
-    box-shadow: -10px 0 36px rgba(0, 0, 0, 0.45);
-    z-index: 1001;
+    box-shadow: -10px 0 36px rgba(0, 0, 0, 0.55);
+    z-index: 1003;
   }
 
   .nav-menu.open {
@@ -2573,17 +2595,94 @@ p:last-child {
   }
 }
 
+@media (max-width: 600px) {
+  .lang-switch-btn > span {
+    display: none;
+  }
+
+  .lang-switch-btn {
+    padding: 5px 10px;
+    font-size: 0.74rem;
+    gap: 5px;
+  }
+
+  .directions-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .directions-controls .btn {
+    width: 100%;
+  }
+
+  #admin-payment-search {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
 @media (max-width: 540px) {
   .navbar-top {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
+    padding: 5px 10px;
+  }
+
+  .navbar-inner {
+    padding: 8px 12px;
+    gap: 0.45rem;
+  }
+
+  .brand-emblem {
+    width: 36px;
+    height: 36px;
   }
 
   .brand-name {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
   }
 
   .brand-sub {
-    font-size: 0.68rem;
+    font-size: 0.64rem;
+    max-width: 138px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+    padding: 0.72rem 1.15rem;
+  }
+
+  .hero-content {
+    padding: 120px 16px 64px;
+  }
+
+  .page-header {
+    padding: 126px 16px 54px;
+  }
+
+  .kanike-panel,
+  .kanike-card,
+  .contact-form,
+  .directions-card,
+  .experience-submit-wrap,
+  .admin-panel,
+  .admin-login-card,
+  .paichil-home-card {
+    padding: 1.35rem 1.05rem;
+  }
+
+  .kanike-bank-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .kanike-bank-val {
+    text-align: left;
   }
 
   .highlights-grid,
@@ -2618,7 +2717,7 @@ p:last-child {
   position: fixed;
   bottom: 24px;
   right: 22px;
-  z-index: 1005;
+  z-index: 997;
   display: inline-flex;
   align-items: center;
   gap: 8px;
