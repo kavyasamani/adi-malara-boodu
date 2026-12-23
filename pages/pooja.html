@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=28" />
+  <link rel="stylesheet" href="../css/style.css?v=30" />
   <style>
     .pooja-page { padding: var(--section-pad) 0; }
 
@@ -181,12 +181,20 @@
     }
 
     @media (max-width: 768px) {
-      .timings-header-row,
-      .timings-row { grid-template-columns: 1fr 1.2fr; }
-      .timings-header-row span:nth-child(3),
-      .timings-header-row span:nth-child(4),
+      .timings-header-row { display: none; }
+      .timings-row {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+        padding: 1rem 1.1rem;
+      }
       .timings-row .t-desc,
-      .timings-row .t-status { display: none; }
+      .timings-row .t-status {
+        display: block;
+      }
+      .timings-row .t-status {
+        justify-self: start;
+        margin-top: 0.25rem;
+      }
       .seva-grid, .info-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -217,7 +225,13 @@
               <li><a href="history.html#traditions" class="dropdown-item" data-en="Traditions & Culture" data-kn="ಪರಂಪರೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ" data-hi="परंपरा और संस्कृति">Traditions &amp; Culture</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a href="gallery.html" class="nav-link" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="gallery.html" class="nav-link"><span data-en="Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Gallery</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="gallery.html#photos" class="dropdown-item" data-en="Photos" data-kn="ಛಾಯಾಚಿತ್ರಗಳು" data-hi="फ़ोटो">Photos</a></li>
+              <li><a href="gallery.html#videos" class="dropdown-item" data-en="Videos" data-kn="ವೀಡಿಯೊಗಳು" data-hi="वीडियो">Videos</a></li>
+            </ul>
+          </li>
           <li class="nav-item has-dropdown">
             <a href="pooja.html" class="nav-link active"><span data-en="Worship" data-kn="ಆರಾಧನೆ" data-hi="पूजा और सेवा">Worship</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
             <ul class="dropdown-menu">
@@ -499,7 +513,7 @@
             <ul>
               <li><a href="../index.html">Home</a></li>
               <li><a href="history.html">Our History</a></li>
-              <li><a href="gallery.html">Photo Gallery</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
               <li><a href="pooja.html">Pooja Timings</a></li>
               <li><a href="occasions.html">Annual Occasions</a></li>
               <li><a href="jeernodhara.html">Jeernoddhara</a></li>
@@ -529,6 +543,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=50"></script>
+  <script src="../js/main.js?v=52"></script>
 </body>
 </html>

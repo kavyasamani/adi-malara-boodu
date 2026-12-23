@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Photo and Video Gallery of Aadi Malara Boodu – Aadi Malaraya Daivasthana. View old temple photographs, Jeernoddhara renovation progress, festivals, and video darshan." />
-  <title>Photo Gallery | Aadi Malara Boodu – Aadi Malaraya Daivasthana</title>
+  <title>Gallery | Aadi Malara Boodu – Aadi Malaraya Daivasthana</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=28" />
+  <link rel="stylesheet" href="../css/style.css?v=30" />
   <style>
     .filter-bar {
       display: flex;
@@ -309,7 +309,13 @@
               <li><a href="history.html#traditions" class="dropdown-item" data-en="Traditions & Culture" data-kn="ಪರಂಪರೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ" data-hi="परंपरा और संस्कृति">Traditions &amp; Culture</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a href="gallery.html" class="nav-link active" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="gallery.html" class="nav-link active"><span data-en="Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Gallery</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="gallery.html#photos" class="dropdown-item" data-en="Photos" data-kn="ಛಾಯಾಚಿತ್ರಗಳು" data-hi="फ़ोटो">Photos</a></li>
+              <li><a href="gallery.html#videos" class="dropdown-item" data-en="Videos" data-kn="ವೀಡಿಯೊಗಳು" data-hi="वीडियो">Videos</a></li>
+            </ul>
+          </li>
           <li class="nav-item has-dropdown">
             <a href="pooja.html" class="nav-link"><span data-en="Worship" data-kn="ಆರಾಧನೆ" data-hi="पूजा और सेवा">Worship</span> <i class="fas fa-chevron-down" style="font-size:0.6rem;"></i></a>
             <ul class="dropdown-menu">
@@ -349,7 +355,7 @@
     <div class="breadcrumb">
       <a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a>
       <span>›</span>
-      <span data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</span>
+      <span data-en="Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Gallery</span>
     </div>
   </div>
 
@@ -364,6 +370,7 @@
         </p>
       </div>
 
+      <div id="photos"></div>
       <div class="filter-bar reveal">
         <button class="filter-btn active" data-filter="all" data-en="All Photos &amp; Videos" data-kn="ಎಲ್ಲಾ ಚಿತ್ರಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು" data-hi="सभी फोटो और वीडियो">All Photos &amp; Videos</button>
         <button class="filter-btn" data-filter="old-daivastana" data-en="1. Old Daivasthana Photos &amp; Videos" data-kn="1. ಹಳೆಯ ದೈವಸ್ಥಾನದ ಚಿತ್ರಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು" data-hi="1. प्राचीन दैवस्थान फोटो और वीडियो">1. Old Daivasthana Photos &amp; Videos</button>
@@ -471,6 +478,7 @@
       </div>
 
       <!-- Video & YouTube Section -->
+      <div id="videos"></div>
       <div id="youtube" style="margin-top:3.5rem;">
         <div class="section-title reveal">
           <span class="title-top kannada" data-en="Video Gallery" data-kn="ವೀಡಿಯೊ ದರ್ಶನ ಮತ್ತು ಕಾಮಗಾರಿ" data-hi="वीडियो दर्शन एवं कार्य">Video Gallery</span>
@@ -764,7 +772,7 @@
             <ul>
               <li><a href="../index.html" data-en="Home" data-kn="ಮುಖಪುಟ" data-hi="मुख्य पृष्ठ">Home</a></li>
               <li><a href="history.html" data-en="Our History" data-kn="ಇತಿಹಾಸ" data-hi="हमारा इतिहास">Our History</a></li>
-              <li><a href="gallery.html" data-en="Photo Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Photo Gallery</a></li>
+              <li><a href="gallery.html" data-en="Gallery" data-kn="ಗ್ಯಾಲರಿ" data-hi="गैलरी">Gallery</a></li>
               <li><a href="pooja.html" data-en="Pooja Timings" data-kn="ಪೂಜೆ ವೇಳಾಪಟ್ಟಿ" data-hi="पूजा का समय">Pooja Timings</a></li>
               <li><a href="jeernodhara.html" data-en="Jeernoddhara" data-kn="ಜೀರ್ಣೋದ್ಧಾರ" data-hi="जीर्णोद्धार">Jeernoddhara</a></li>
             </ul>
@@ -792,6 +800,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=50"></script>
+  <script src="../js/main.js?v=52"></script>
 </body>
 </html>

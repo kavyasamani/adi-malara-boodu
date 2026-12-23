@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const link = item.querySelector('.nav-link');
     if (!link) return;
     link.addEventListener('click', (e) => {
-      if (window.innerWidth <= 820) {
+      if (window.innerWidth <= 960) {
         e.preventDefault();
         const willOpen = !item.classList.contains('open');
         navItems.forEach(other => other.classList.remove('open'));
@@ -206,14 +206,14 @@ document.addEventListener('DOMContentLoaded', function () {
       const isDropdownParent = parentLi && a.classList.contains('nav-link');
       if (!isDropdownParent) {
         a.addEventListener('click', () => {
-          if (window.innerWidth <= 820) closeNav();
+          if (window.innerWidth <= 960) closeNav();
         });
       }
     });
   }
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 820 && navMenu && navMenu.classList.contains('open')) {
+    if (window.innerWidth > 960 && navMenu && navMenu.classList.contains('open')) {
       closeNav();
     }
   });
@@ -1311,6 +1311,7 @@ document.addEventListener('DOMContentLoaded', function () {
     fab.setAttribute('aria-controls', 'temple-chatbot-window');
     fab.innerHTML = '<span class="chatbot-fab-icon"><i class="fas fa-comments"></i></span><span class="chatbot-fab-label"></span>';
 
+    const logoSrc = isSubPage ? '../images/logo.png' : 'images/logo.png';
     const win = document.createElement('section');
     win.id = 'temple-chatbot-window';
     win.className = 'chatbot-window';
@@ -1319,7 +1320,7 @@ document.addEventListener('DOMContentLoaded', function () {
     win.innerHTML = `
       <header class="chatbot-header">
         <div class="chatbot-header-info">
-          <div class="chatbot-avatar" aria-hidden="true">🪔</div>
+          <div class="chatbot-avatar" aria-hidden="true"><img src="${logoSrc}" alt="" /></div>
           <div style="min-width:0;">
             <div class="chatbot-title"></div>
             <div class="chatbot-subtitle">
@@ -1333,6 +1334,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <button type="button" class="chatbot-icon-btn" data-chatbot-close><i class="fas fa-times"></i></button>
         </div>
       </header>
+      <div class="chatbot-blessing-strip">॥ ಶ್ರೀ ಆದಿ ಮಲರಾಯ ಪ್ರಸನ್ನ ॥</div>
       <div class="chatbot-messages" aria-live="polite"></div>
       <div class="chatbot-quick-replies"></div>
       <form class="chatbot-input-area">
